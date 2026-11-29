@@ -32,9 +32,10 @@
 // decoração, sem ilha. O `data-reveal` do H2 não veio: precisa da ilha
 // `Reveals`, e o estado neutro (visível) é o correto sem ela.
 import Link from "next/link";
-import { ROTA_PORTAO, CTA_WHATSAPP_FALAR } from "@/lib/nav";
+import { ROTA_PORTAO, CTA_WHATSAPP_FALAR, ROTA_FORMULARIO, CTA_FORMULARIO } from "@/lib/nav";
 import { CTA_FINAL } from "@/content/landing-v3";
 import { IconeWhats } from "@/components/athos/IconeWhats";
+import { FORMULARIO_ATIVO } from "@/lib/contato";
 import "./CtaConversa.css";
 
 export type CtaConversaProps = {
@@ -73,6 +74,12 @@ export function CtaConversa({
             {CTA_WHATSAPP_FALAR}
           </Link>
           <p>{whats}</p>
+          {/* A 2ª porta, em tom de apoio (§53 do mapa): pra quem não usa WhatsApp. */}
+          {FORMULARIO_ATIVO && (
+            <p className="cta-conversa-form">
+              <Link href={ROTA_FORMULARIO}>{CTA_FORMULARIO} →</Link>
+            </p>
+          )}
         </div>
       </div>
     </section>

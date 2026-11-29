@@ -459,6 +459,7 @@ a.carta-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(2
 }
 .btn-wa:hover { background: #1a2742; transform: translateY(-2px); }
 .cta .sub { font-size: var(--corpo-2); margin: 1rem auto 0; color: var(--corpo); max-width: 30rem; }
+.cta .cta-form a { color: var(--corpo); text-decoration: underline; text-underline-offset: 3px; }
 
 /* assinatura "quem assina" — hoje só na /sobre (saiu do CTA por decisão do dono) */
 .assin { display: flex; align-items: center; gap: 1rem; justify-content: center; margin-top: 2.2rem; }

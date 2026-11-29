@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { panoTiraOs, panoCta } from "@/lib/athos/panos";
 import { WHATS_LABEL, ENDERECO, CNPJ, SOCIAIS, FATOS } from "@/lib/site";
-import { ROTA_PORTAO, WA_PADRAO, SUB_WHATS } from "@/lib/nav";
+import { ROTA_PORTAO, WA_PADRAO, SUB_WHATS, ROTA_FORMULARIO, CTA_FORMULARIO } from "@/lib/nav";
+import { FORMULARIO_ATIVO } from "@/lib/contato";
 
 /**
  * Faixa de pano — HTML estático do servidor, zero JS. O número de colunas é do
@@ -94,6 +95,12 @@ export function CtaConversa({
           FALAR NO WHATSAPP&nbsp;&nbsp;→
         </Link>
         <p className="sub">{sub}</p>
+        {/* A 2ª porta, em tom de apoio (rizzo-os → SITE_MANIFESTO_MAPA §53). */}
+        {FORMULARIO_ATIVO && (
+          <p className="sub cta-form">
+            <Link href={ROTA_FORMULARIO}>{CTA_FORMULARIO} →</Link>
+          </p>
+        )}
       </div>
     </section>
   );

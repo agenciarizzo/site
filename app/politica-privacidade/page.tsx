@@ -19,6 +19,7 @@ import { panoPrivacidade } from "@/lib/athos/panos";
 import { ENDERECO, CNPJ, WHATS_LABEL, GA4_ID, META_PIXEL_ID, BING_UET_ID, SITE_URL } from "@/lib/site";
 import { ROTA_PORTAO } from "@/lib/nav";
 import { ogDaRota } from "@/lib/og-rota";
+import { FORMULARIO_ATIVO } from "@/lib/contato";
 
 export const metadata: Metadata = {
   title: "Política de privacidade e termos de uso",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 const WA = "Olá! Tenho uma dúvida sobre privacidade e dados no site da agência.";
-const ATUALIZADO = "1 de outubro de 2026";
+const ATUALIZADO = "29 de novembro de 2026";
 
 export default function PrivacidadePage() {
   const faixa = panoPrivacidade();
@@ -47,9 +48,10 @@ export default function PrivacidadePage() {
               <span className="acento">e termos de uso.</span>
             </h1>
             <p className="lede">
-              Este site não tem formulário, cadastro nem login: não pedimos seu nome, seu e-mail nem seu telefone. O que
-              existe é medição de audiência e de anúncio. E é isso que esta página descreve, item por item, sem
-              generalidade.
+              {FORMULARIO_ATIVO
+                ? "Este site não tem cadastro nem login. O único lugar onde pedimos seu nome e seu e-mail é o formulário de contato, e só se você decidir usá-lo. Fora dele, o que existe é medição de audiência e de anúncio."
+                : "Este site não tem formulário, cadastro nem login: não pedimos seu nome, seu e-mail nem seu telefone. O que existe é medição de audiência e de anúncio."}{" "}
+              E é isso que esta página descreve, item por item, sem generalidade.
             </p>
           </div>
         </section>
@@ -72,8 +74,9 @@ export default function PrivacidadePage() {
 
             <h2 className="sec">O que este site coleta</h2>
             <p>
-              Nada é coletado por meio de formulário, porque não existe formulário. O que roda é o seguinte, e apenas
-              o seguinte:
+              {FORMULARIO_ATIVO
+                ? "Fora do formulário de contato (descrito mais abaixo, em seção própria), o que roda é o seguinte, e apenas o seguinte:"
+                : "Nada é coletado por meio de formulário, porque não existe formulário. O que roda é o seguinte, e apenas o seguinte:"}
             </p>
 
             <h3 className="legal-h3">1 · Google Analytics 4 ({GA4_ID})</h3>
@@ -189,12 +192,27 @@ export default function PrivacidadePage() {
               pode pedir a exclusão desse histórico pelo mesmo canal.
             </p>
 
+            {FORMULARIO_ATIVO && (
+              <>
+            <h2 className="sec">Quando você usa o formulário de contato</h2>
+            <p>
+              O formulário da página de contato pede nome, e-mail e a sua mensagem; telefone e nome da clínica ou da
+              empresa são opcionais. Ao enviar, esses dados viram um e-mail para a nossa equipe comercial, que responde
+              por e-mail. O envio passa pela Resend, o serviço que entrega os e-mails da agência. Nada disso alimenta
+              lista de envio, newsletter ou anúncio: é usado só para responder ao seu contato e, se a conversa seguir,
+              para a proposta. A mensagem fica na nossa caixa de e-mail pelo tempo em que a relação comercial exigir,
+              e você pode pedir a exclusão pelo canal indicado no início desta página. Não escreva dado de saúde no
+              formulário.
+            </p>
+              </>
+            )}
+
             <h2 className="sec">Por que tratamos esses dados</h2>
             <p>
               Medição de audiência e de anúncio, para entender quais conteúdos são úteis e para não gastar verba de
               publicidade no escuro. A base legal é o <b>legítimo interesse</b> (art. 7º, IX, da LGPD), limitado ao
               mínimo necessário: nada disso é usado para criar perfil de saúde, para decisão automatizada sobre você ou
-              para revenda. Quando você inicia uma conversa, passamos a tratar seus dados de contato para{" "}
+              para revenda. Quando você inicia uma conversa{FORMULARIO_ATIVO ? " ou envia o formulário" : ""}, passamos a tratar seus dados de contato para{" "}
               <b>negociação e execução de contrato</b> (art. 7º, V).
             </p>
 
@@ -213,6 +231,11 @@ export default function PrivacidadePage() {
               <li>
                 <b>Vercel</b>: hospedagem do site, registros técnicos de acesso e a sigla do estado (item 8).
               </li>
+              {FORMULARIO_ATIVO && (
+                <li>
+                  <b>Resend</b>: entrega do e-mail gerado pelo formulário de contato.
+                </li>
+              )}
             </ul>
             <p>
               Esses fornecedores podem tratar os dados fora do Brasil, conforme as políticas deles.{" "}

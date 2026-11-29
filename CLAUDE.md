@@ -71,7 +71,14 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    `data-wa` do botão e o portão o resgata (`GuardaOrigem`). Em Ads/Meta, **conversão
    é `whatsapp_click` (disparado DENTRO do portão)**; `portao_whatsapp` é passo de
    funil e **não pode ser marcado como conversão** — é justamente o clique que um robô
-   de campanha dá. Sem formulário, sem simulador de proposta.
+   de campanha dá. Sem simulador de proposta. **Segunda porta: o formulário de
+   contato** (dono, 2026-11-29 · rizzo-os → `SITE_MANIFESTO_MAPA.md` §53: "tem empresa
+   que se comunica apenas assim") — UM só, em `/contato#formulario`
+   (`components/ar/contato/FormularioContato.tsx` → `app/api/contato/route.ts` →
+   e-mail pelo Resend pro comercial), sem JS no cliente; os fechos de página linkam
+   pra ele DEPOIS do WhatsApp, em tom de apoio (`ROTA_FORMULARIO` em `lib/nav.ts`).
+   Conversão: `formulario_contato` (só quando o e-mail saiu). Formulário que pede
+   preço/orçamento ou dado de saúde continua proibido.
 5. **SSG puro, zero `"use client"`** salvo necessidade real justificada. Toda página:
    `metadata` + canonical + JSON-LD (cartas = Article + FAQPage; org SEM
    aggregateRating).
