@@ -1,4 +1,7 @@
-// Contato — sem formulário: a conversa começa no WhatsApp (decisão do §8 do mapa).
+// Contato — duas portas desde 2026-11-29 (rizzo-os → SITE_MANIFESTO_MAPA §53):
+// o WhatsApp do Mateus e o FORMULÁRIO (`FormularioContato`), lado a lado no
+// corpo da página. Antes era só o WhatsApp (§8 e §52 do mapa); o dono pediu o
+// formulário porque "tem empresa que se comunica apenas assim".
 //
 // Layout do redesenho (rizzo-os → docs/SITE_HUB_CONTATO_MOLDE_MAPA.md):
 // `PanoHeader` no lugar da antiga `Band` + hero — mesma faixa de hoje
@@ -17,6 +20,8 @@ import { Rodape } from "@/components/ar/home/Fecho";
 import { TopoDg } from "@/components/ar/TopoDg";
 import { PanoHeader } from "@/components/secoes/PanoHeader";
 import { CtaConversa } from "@/components/CtaConversa";
+import { FormularioContato } from "@/components/ar/contato/FormularioContato";
+import { FORMULARIO_ATIVO } from "@/lib/contato";
 import { ENDERECO, WHATS_LABEL, FATOS } from "@/lib/site";
 import { ogDaRota } from "@/lib/og-rota";
 
@@ -52,6 +57,7 @@ export default function ContatoPage() {
       />
       <main>
         <section className="contato-corpo" data-topo="escuro">
+          <div className="contato-texto">
           <p className="contato-lede">
             Uma conversa pelo WhatsApp com o Mateus: ele entende o momento da sua clínica, confere se a vaga
             da sua especialidade na sua cidade está aberta e monta o escopo com você, sem compromisso.
@@ -68,6 +74,8 @@ export default function ContatoPage() {
               no RizzoOS, esteja você em Anápolis ou em qualquer outro estado.
             </p>
           </div>
+          </div>
+          {FORMULARIO_ATIVO && <FormularioContato waText={WA} />}
         </section>
 
         {/* O mesmo letreiro de /clientes e /portfolio (`.dg .autoridade`/`.marquee`,

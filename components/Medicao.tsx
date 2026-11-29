@@ -162,6 +162,22 @@ const CONVERSAO_CTA = `
       uet('whatsapp_click', 'conversao');
     }
   }, true);
+  // 2026-11-29 — a 2ª porta (rizzo-os → SITE_MANIFESTO_MAPA §53): o formulário de
+  // /contato posta em /api/contato, que só devolve pra '/contato#enviado' quando o
+  // e-mail SAIU. É conversão (como o whatsapp_click), contada uma vez por sessão
+  // pra recarregar a página não somar de novo.
+  try{
+    if (window.location.pathname === '/contato' && window.location.hash === '#enviado' && !sessionStorage.getItem('ar_form_enviado')) {
+      sessionStorage.setItem('ar_form_enviado', '1');
+      var pf = { pagina: '/contato' };
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'formulario_contato', formulario: pf });
+      if (typeof window.gtag === 'function') window.gtag('event', 'formulario_contato', pf);
+      if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
+      window.uetq = window.uetq || [];
+      window.uetq.push('event', 'formulario_contato', { event_category: 'conversao', event_label: '/contato' });
+    }
+  }catch(err){}
 })();
 `;
 

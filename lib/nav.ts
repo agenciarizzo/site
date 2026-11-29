@@ -20,6 +20,12 @@
 /** A tela anti-robô. Todo caminho pro WhatsApp passa por aqui. */
 export const ROTA_PORTAO = "/whatsapp";
 
+/** O formulário de contato (2026-11-29, rizzo-os → SITE_MANIFESTO_MAPA §53):
+ *  a segunda porta, pra quem não usa WhatsApp. Mora em /contato; os fechos de
+ *  página e o menu linkam pra cá, sempre DEPOIS do WhatsApp, em tom de apoio. */
+export const ROTA_FORMULARIO = "/contato#formulario";
+export const CTA_FORMULARIO = "Prefere escrever? Mande uma mensagem pelo formulário";
+
 /** Política de privacidade — linkada do rodapé e do aviso de consentimento. */
 export const ROTA_PRIVACIDADE = "/politica-privacidade";
 
