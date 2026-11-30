@@ -88,6 +88,11 @@ export function Topo({ waText, rota }: { waText: string; rota?: string }) {
                 <Link href="/rizzoos" aria-current={atual("/rizzoos")}>
                   RizzoOS
                 </Link>
+                {/* O Blog (as notícias do dia) estava só no rodapé e o dono o deu por
+                    sumido (2026-11-30): entra no menu, depois do RizzoOS. */}
+                <Link href="/blog" aria-current={atual("/blog")}>
+                  Blog
+                </Link>
                 <Link href="/sobre" aria-current={atual("/sobre")}>
                   Sobre
                 </Link>

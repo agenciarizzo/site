@@ -85,7 +85,7 @@ export default function LinksPage() {
     isPartOf: { "@type": "WebSite", name: "Agência Rizzo Marketing Médico Digital", url: SITE_URL },
     publisher: { "@id": `${SITE_URL}/#organizacao` },
   };
-  const destinos = [ITEM_PORTFOLIO, ITEM_BLOG, ...MENU_TOPO];
+  const destinos = [ITEM_PORTFOLIO, ITEM_BLOG, ...MENU_TOPO.filter((i) => i.href !== ITEM_BLOG.href)];
 
   return (
     <div className="dg lk">

@@ -42,6 +42,8 @@ export const MENU_TOPO: readonly ItemMenu[] = [
   { href: "/marketing-medico", rotulo: "Marketing médico" },
   { href: "/clientes", rotulo: "Clientes" },
   { href: "/rizzoos", rotulo: "RizzoOS" },
+  // 2026-11-30: o Blog estava só no rodapé e o dono o deu por sumido.
+  { href: "/blog", rotulo: "Blog" },
   { href: "/sobre", rotulo: "Sobre" },
 ];
 
