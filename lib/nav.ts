@@ -53,7 +53,7 @@ export const CTA_WHATSAPP = "WhatsApp";
  *  protótipos de página). Consumido por `components/CtaConversa.tsx`. */
 export const CTA_WHATSAPP_FALAR = "Falar no WhatsApp";
 /** A linha de apoio sob o botão do fecho de página (`CtaConversa` do Athos). */
-export const SUB_WHATS = "Uma conversa de 15 minutos com o Mateus sobre a sua clínica. E a gente já confere se a sua vaga está aberta.";
+export const SUB_WHATS = "Uma conversa de 15 minutos com o Mateus sobre a sua clínica, sem compromisso.";
 
 /**
  * Texto que abre a conversa quando a pessoa chega no portão sem origem

@@ -7,7 +7,7 @@
 // a do protótipo, `data-screen-label` por `data-screen-label`:
 //
 //   01 hero · 01b autoridade · 01c pôster · 01c2 método local · 01d histórico
-//   local · 02 clientes · 03 exclusividade · 04 serviços · 05 pacotes · 06
+//   local · 02 clientes · [03 exclusividade saiu em 2026-11-30] · 04 serviços · 05 pacotes · 06
 //   cases · 07 resultado · 08 RizzoOS · 09 depoimentos · 10 sobre · 12 cidades
 //   · 12b especialidades · vinheta · 13 portfólio · 14 FAQ · 15 CTA + rodapé.
 //
@@ -25,7 +25,7 @@
 // (uma por vazio, depois de um bloco de prova — components/ar/home/Chamada.tsx).
 import "./cidade-molde.css";
 import { Topo } from "@/components/ar/home/Topo";
-import { Autoridade, Clientes, Exclusividade } from "@/components/ar/home/Prova";
+import { Autoridade, Clientes } from "@/components/ar/home/Prova";
 import { Servicos } from "@/components/ar/home/Oferta";
 import { Cases, Resultado } from "@/components/ar/home/Cases";
 import { RizzoOS } from "@/components/ar/home/RizzoOS";
@@ -131,9 +131,6 @@ export function CidadeMolde({ c }: { c: Cidade }) {
       <MetodoLocal c={c} />
       <HistoricoLocal c={c} grupos={grupos} total={n.clientes} />
       <Clientes />
-      {/* Os tweaks do protótipo DESTA cidade (D5): o pano Athos da exclusividade
-          e o add-on de captação só onde a praça tem equipe — content/cidades.ts. */}
-      <Exclusividade waText={waVaga} pano={c.exclusividade} />
       <Servicos />
       <Cases />
       <Resultado />

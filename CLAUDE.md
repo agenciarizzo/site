@@ -13,6 +13,12 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    si — proibido no copy público: "manifesto", "carta(s)" como autorreferência, "sem
    proposta", "SEO programático", "tags", seeds/nomes de pano. A voz aponta pro mundo
    do médico. CFM-safe: zero promessa de resultado, zero número inventado.
+   **Zero promessa de exclusividade** (dono, 2026-11-30 · rizzo-os →
+   `SITE_MANIFESTO_MAPA.md`, § "Sem exclusividade"): nada de "um cliente por especialidade",
+   "sua vaga está aberta?", "não atendemos concorrente direto". A carteira ativa
+   já tem dois clientes da mesma especialidade na mesma praça e os contratos não
+   têm a cláusula. `scripts/checar-exclusividade.mjs` reprova o build se o HTML
+   gerado prometer.
 2. **Panos SEMPRE pelo motor** (`lib/athos/athosPatterns.js` — cópia VERBATIM do
    rizzo-os; nunca editar a geometria aqui). Todo pano declarado em
    `lib/athos/panos.ts` com pattern + 1–2 cores + escala + seed (A1/A3); **A2 é
@@ -30,12 +36,8 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    `assertA2` não roda nele), `trevo` continua fora, e fundo navy segue exclusivo do
    bloco RizzoOS. Fora desses dois arquivos, A2 é lei como sempre foi. O caminho
    derivado (`chave` → `panoDe`) continua existindo neles como fallback.
-   **Mesma exceção, mesma origem, na seção Exclusividade das páginas de praça
-   (fatia 4, 2026-09-20):** o pano das quadras segue o `exclElemento` e os pares
-   `exclAntes`/`exclDepois` que o protótipo de CADA cidade declara
-   (`content/cidades.ts` → `exclusividade`; tabela `PARES_EXCLUSIVIDADE` em
-   `lib/ar/conquista.mjs`, verbatim do `data-props`) — "branco · amarelo"
-   inclusive. A home segue no par da casa.
+   (A seção Exclusividade, que tinha a mesma exceção com o pano das quadras de
+   `lib/ar/conquista.mjs`, saiu do site inteiro em 2026-11-30: ver regra 1.)
    **Cada página com o SEU pano, sem repetir** (mesma régua da fila de e-mails —
    rizzo-os → `ACESSO_MENU_CLIENTE_MAPA.md` §D.7): a distribuição roda de uma vez
    sobre `ROTAS_COM_PANO` e só repete motivo depois de gastar a biblioteca inteira,
@@ -119,8 +121,7 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    pra home justamente por não terem; `/marketing-medico-sao-paulo` (2026-09-20) é a
    terceira praça porque passa (URL nova, sem histórico — sem 301).
    **Os tweaks de cada praça são os do SEU protótipo** (`Pagina Cidade -
-   <cidade>.dc.html` › `data-props`, D5): hero (`tweaks`), exclusividade
-   (`exclusividade`), mapa (`mapa`) e captação (`captacao`) moram no registro da
+   <cidade>.dc.html` › `data-props`, D5): hero (`tweaks`), mapa (`mapa`) e captação (`captacao`) moram no registro da
    cidade; o sorteio por slug de `lib/tweaks.mjs` só vale pra praça que não declara.
    O elemento `paulista` (banda em Z, `lib/ar/heroGeo.mjs`) só em São Paulo. **O mapa
    do pôster é uma imagem por praça** (`public/mapas/<mapa>-{largo,alto}.webp`),

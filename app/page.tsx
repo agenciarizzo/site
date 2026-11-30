@@ -7,7 +7,8 @@
 // e é por isso que a página não tinha relação com o desenho.
 //
 // OS 17 BLOCOS, na ordem fixa da §2 do README (não alterar):
-//   0 topo pílula · 1 hero · 2 autoridade · 3 clientes · 4 exclusividade ·
+//   0 topo pílula · 1 hero · 2 autoridade · 3 clientes · [4 exclusividade saiu
+//   em 2026-11-30: o dono retirou a promessa, rizzo-os → SITE_MANIFESTO_MAPA] ·
 //   5 serviços · 6 pacotes · 7 cases · 8 resultado · 9 RizzoOS · 10 depoimentos ·
 //   11 sobre · 12 cidades + especialidades · 13 vinheta · 14 portfólio ·
 //   15 FAQ · 16 CTA + rodapé.
@@ -31,7 +32,7 @@ import "./home-diagonal.css";
 import { HOME_META, WA_HOME, PORTFOLIO_MODO } from "@/content/home";
 import { Topo } from "@/components/ar/home/Topo";
 import { Hero } from "@/components/ar/home/Hero";
-import { Autoridade, Clientes, Exclusividade } from "@/components/ar/home/Prova";
+import { Autoridade, Clientes } from "@/components/ar/home/Prova";
 import { Servicos } from "@/components/ar/home/Oferta";
 import { Cases, Resultado } from "@/components/ar/home/Cases";
 import { RizzoOS } from "@/components/ar/home/RizzoOS";
@@ -56,7 +57,6 @@ export default function Home() {
       <Hero waText={WA_HOME} />
       <Autoridade />
       <Clientes />
-      <Exclusividade waText={WA_HOME} />
       <Servicos />
       <Cases />
       <Resultado />

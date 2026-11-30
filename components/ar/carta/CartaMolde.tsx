@@ -9,7 +9,7 @@
 // cidade-molde"):
 //
 //   topo · hero · autoridade · pôster · método · histórico local · clientes ·
-//   chamada · exclusividade · serviços · pacotes · RizzoOS · chamada ·
+//   chamada · serviços · pacotes · RizzoOS · chamada ·
 //   depoimentos · sobre · cidades+especialidades · vinheta · portfólio ·
 //   FAQ · quando NÃO · CTA · rodapé · motor
 //
@@ -58,7 +58,7 @@ import "../../../app/home-diagonal.css";
 import "@/components/ar/cidade/cidade-molde.css";
 import "./carta-molde.css";
 import { Topo } from "@/components/ar/home/Topo";
-import { Autoridade, Clientes, Exclusividade } from "@/components/ar/home/Prova";
+import { Autoridade, Clientes } from "@/components/ar/home/Prova";
 import { Servicos } from "@/components/ar/home/Oferta";
 import { RizzoOS } from "@/components/ar/home/RizzoOS";
 import { Depoimentos, Sobre, Cidades, Vinheta } from "@/components/ar/home/Casa";
@@ -169,7 +169,6 @@ export function CartaMolde({ c, m }: { c: Carta; m: MoldeCarta }) {
           no hospital-molde: no cidade-molde ela seguia os Cases, que não
           entram aqui, e depois dos Pacotes o "desta lista" ficava sem lista. */}
       <Chamada texto="O seu caso pode ser o próximo desta lista." waText={c.waText} />
-      <Exclusividade waText={c.waText} />
       <Servicos />
       {/* `c.os` (B1): o parágrafo que a carta já publicava sobre o RizzoOS,
           lido do registro, nunca reescrito — a faixa entre a Chamada e o

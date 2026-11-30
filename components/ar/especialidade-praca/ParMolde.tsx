@@ -7,7 +7,7 @@
 // lugar do método e o pôster com o mapa da praça quando ela tem:
 //
 //   topo · hero · faixa · autoridade · o que muda · pôster · histórico local ·
-//   clientes · chamada · exclusividade · serviços · pacotes · RizzoOS ·
+//   clientes · chamada · serviços · pacotes · RizzoOS ·
 //   chamada · depoimentos · sobre · cidades+especialidades · vinheta ·
 //   portfólio · CTA · rodapé · motor
 //
@@ -39,7 +39,7 @@ import Link from "next/link";
 import { Band } from "@/components/athos/Athos";
 import { panoFaixa } from "@/lib/athos/panos";
 import { Topo } from "@/components/ar/home/Topo";
-import { Autoridade, Clientes, Exclusividade } from "@/components/ar/home/Prova";
+import { Autoridade, Clientes } from "@/components/ar/home/Prova";
 import { Servicos } from "@/components/ar/home/Oferta";
 import { RizzoOS } from "@/components/ar/home/RizzoOS";
 import { Depoimentos, Sobre, Cidades, Vinheta } from "@/components/ar/home/Casa";
@@ -49,7 +49,6 @@ import { Motor } from "@/components/ar/home/Motor";
 import { CtaConversa } from "@/components/CtaConversa";
 import { PortfolioPraca } from "@/components/ar/cidade/PortfolioPraca";
 import { MapaPraca } from "@/components/ar/cidade/MapaPraca";
-import { BlocoExclusividade } from "@/components/secoes/BlocoExclusividade";
 import { HeroMolde, PosterMolde, HistoricoMolde, interpolar } from "@/components/ar/carta/secoes";
 import { tweaksDe } from "@/lib/tweaks.mjs";
 import { alcanceDaCasa } from "@/lib/praca";
@@ -146,9 +145,7 @@ export function ParMolde({
       <Autoridade />
       {/* "O que muda": o `intro` do par menos o último parágrafo (que vira o
           corpo do pôster). O layout é o de duas colunas do `cid-met`: a esquerda
-          fixa ao rolar (rótulo, H2 e o caminho pra página-mãe), a direita o texto.
-          O `BlocoExclusividade` mora aqui e hoje renderiza nulo: só aparece no dia
-          em que existir uma cláusula real (D6 do mapa da taxonomia). */}
+          fixa ao rolar (rótulo, H2 e o caminho pra página-mãe), a direita o texto. */}
       <section className="cid-met par-muda" aria-labelledby="h-muda" data-topo="escuro">
         <div className="cid-met-esq">
           <div>
@@ -167,7 +164,6 @@ export function ParMolde({
               {p}
             </p>
           ))}
-          <BlocoExclusividade e={e} praca={praca} />
         </div>
       </section>
       <PosterMolde
@@ -187,7 +183,6 @@ export function ParMolde({
       {/* A chamada vem DEPOIS de uma lista de nomes (o mural de clientes),
           mesma régua do carta-molde e do especialidade-molde. */}
       <Chamada texto="O seu caso pode ser o próximo desta lista." waText={wa} />
-      <Exclusividade waText={wa} />
       <Servicos />
       <RizzoOS />
       <Chamada texto="É isso rodando na sua clínica, com a sua marca." waText={wa} />

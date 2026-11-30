@@ -7,7 +7,7 @@
 // OUTRO protótipo do pacote velho ("AR Home Visual"), que não é esta peça.
 //
 // O QUE MORA AQUI: só o que é da HOME. Tudo que é da AGÊNCIA (pacotes, cases,
-// FAQ, métricas, depoimentos, atributos, sobre, exclusividade, vinheta, CTA)
+// FAQ, métricas, depoimentos, atributos, sobre, vinheta, CTA)
 // mora em `content/landing-v3.ts` e é o MESMO dado da landing de praça — a home
 // e a landing são a mesma peça no Design, e o site não pode divergir de si
 // mesmo sobre preço, fidelidade ou posse dos ativos.
@@ -194,7 +194,7 @@ export const SOBRE_HOME = {
     depois: ".",
   },
   pilares: [
-    { num: "01", t: "Especialização exclusiva", d: "100% focados em marketing médico, com equipe de vivência hospitalar real e conhecimento profundo do CFM." },
+    { num: "01", t: "Especialização em saúde", d: "100% focados em marketing médico, com equipe de vivência hospitalar real e conhecimento profundo do CFM." },
     { num: "02", t: "Rigor de hospital certificado", d: "O método vem de um hospital certificado ONA/ISO, onde o fundador foi gerente de comunicação, e a aprovação de conteúdo é em um toque no RizzoOS." },
     { num: "03", t: "Resultados medidos", d: "259 médicos, clínicas e hospitais em 21 estados, com cases documentados conta a conta." },
   ],

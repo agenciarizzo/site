@@ -15,17 +15,10 @@ interface LinhaSnapshot {
 
 const LINHAS = snapshot.linhas as LinhaSnapshot[];
 
-/**
- * Vaga estreita (§6.1): existe cliente ATIVO com exclusividade CONTRATADA neste
- * (eixo, praça)? Hoje sempre `false` — `exclusividade_contratada` é `false` em
- * toda a base (medido: 0 de 70). O bloco de exclusividade (D6, §6.2) só renderiza
- * quando isto vira `true` — nem "livre" nem "fechada" aparece antes disso.
- */
-export function vagaFechada(especialidadeSlug: string, pracaSlug: string): boolean {
-  return LINHAS.some(
-    (l) => l.especialidadeSlug === especialidadeSlug && l.pracaSlug === pracaSlug && l.status === "active" && l.exclusividadeContratada,
-  );
-}
+// `vagaFechada()` (a "vaga estreita" do §6.1) saiu em 2026-11-30 com o
+// BlocoExclusividade: a agência não promete exclusividade (rizzo-os →
+// SITE_MANIFESTO_MAPA.md, § "Sem exclusividade"). O arquivo fica com a prova larga, que é vínculo
+// por especialidade, não promessa.
 
 export interface ClienteProva {
   nome: string;

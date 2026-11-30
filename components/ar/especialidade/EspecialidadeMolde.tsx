@@ -12,7 +12,7 @@
 // conteúdo raso da régua §3.3, §⚖️).
 //
 //   topo · hero · autoridade · pôster · método · histórico local · clientes ·
-//   chamada · exclusividade · serviços · pacotes · RizzoOS · chamada ·
+//   chamada · serviços · pacotes · RizzoOS · chamada ·
 //   depoimentos · sobre · cidades+especialidades · vinheta · portfólio ·
 //   CTA · rodapé · motor
 //
@@ -50,7 +50,7 @@ import "./especialidade-molde.css";
 import { Band } from "@/components/athos/Athos";
 import { panoEspecialidade } from "@/lib/athos/panos";
 import { Topo } from "@/components/ar/home/Topo";
-import { Autoridade, Clientes, Exclusividade } from "@/components/ar/home/Prova";
+import { Autoridade, Clientes } from "@/components/ar/home/Prova";
 import { Servicos } from "@/components/ar/home/Oferta";
 import { RizzoOS } from "@/components/ar/home/RizzoOS";
 import { Depoimentos, Sobre, Cidades, Vinheta } from "@/components/ar/home/Casa";
@@ -184,7 +184,6 @@ export function EspecialidadeMolde({ e, m }: { e: PaginaEspecialidade; m: MoldeE
       {/* A chamada vem DEPOIS de uma lista de nomes (o mural de clientes),
           mesma régua do carta-molde. */}
       <Chamada texto="O seu caso pode ser o próximo desta lista." waText={e.waText} />
-      <Exclusividade waText={e.waText} />
       <Servicos />
       <RizzoOS />
       <Chamada texto="É isso rodando na sua clínica, com a sua marca." waText={e.waText} />

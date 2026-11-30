@@ -18,5 +18,4 @@ export const SECOES_PRACA = [
   { id: "hero", componente: "HeroPraca", descricao: "H1 + kicker geolocalizado, no padrão do HeroGeo" },
   { id: "prova-local", componente: "ProvaLocalPecas", descricao: "Peças do acervo filtradas pela praça (prova larga)" },
   { id: "quem-atende", componente: "QuemAtendeAqui", descricao: "Clientes ativos do eixo na praça (banco real, prova larga)" },
-  { id: "exclusividade", componente: "BlocoExclusividade", descricao: "Só renderiza com cláusula real (§6.2/D6) — hoje: nunca" },
 ] as const;

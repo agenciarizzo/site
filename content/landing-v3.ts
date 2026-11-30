@@ -392,7 +392,7 @@ export const SOBRE = {
   texto:
     "Raphael Rizzo foi gerente de comunicação de hospital por cinco anos (de 2007 a 2012), na época das certificações ONA e ISO, e desde então só trabalha com saúde. É daí que vem o rigor da casa: marketing seguro, ético e medido.",
   pilares: [
-    { num: "01", t: "Especialização exclusiva", d: "100% em marketing médico, com equipe de vivência hospitalar real e conhecimento do CFM." },
+    { num: "01", t: "Especialização em saúde", d: "100% em marketing médico, com equipe de vivência hospitalar real e conhecimento do CFM." },
     { num: "02", t: "Rigor de hospital certificado", d: "O método vem de um hospital certificado ONA/ISO, onde o fundador foi gerente de comunicação, e a aprovação de conteúdo é em um toque no RizzoOS." },
     { num: "03", t: "Resultados medidos", d: "259 médicos, clínicas e hospitais em 21 estados, com cases documentados conta a conta." },
   ],
@@ -487,18 +487,6 @@ export const CIDADES_HOME: string[] = [
   "Belo Horizonte",
 ];
 
-/* ──────────────────────────────────────────────────────── exclusividade ──── */
-
-export const EXCLUSIVIDADE = {
-  kicker: "Exclusividade",
-  titulo: "Um cliente por especialidade em cada cidade",
-  texto:
-    "Não atendemos dois concorrentes diretos na mesma praça. Quando um ortopedista de joelho na Asa Sul fecha com a gente, a vaga de ortopedia de joelho na Asa Sul fecha junto. A estratégia continua sendo sua, e é por isso que a primeira conversa começa conferindo se a sua vaga está aberta.",
-  cta: "Conferir se a minha vaga está aberta",
-  sem: { t: "Sem agência", d: "Verba espalhada em público disperso. Ninguém encaixa." },
-  com: { t: "Com agência", d: "O médico certo na busca exata do paciente. Encaixe de alta afinidade." },
-};
-
 /* ───────────────────────────────────────────────────────────── atributos ─── */
 
 /**
@@ -531,7 +519,7 @@ export const ATRIBUTOS: Atributo[] = [
 /* ─────────────────────────────────────────────────────────────────── FAQ ─── */
 
 /**
- * As 12 perguntas do protótipo (§44.21). São a FONTE das respostas da home,
+ * As perguntas do protótipo (§44.21; eram 12, a do concorrente saiu em 2026-11-30). São a FONTE das respostas da home,
  * que reusa 5 delas — a mesma resposta nas duas páginas, pra o site nunca
  * divergir de si mesmo sobre preço, fidelidade, posse e troca de agência.
  *
@@ -541,7 +529,6 @@ export const ATRIBUTOS: Atributo[] = [
 export const FAQ = [
   { p: "Como fica a conformidade com o CFM?", r: "Toda peça é revisada contra a Resolução CFM nº 2.336/2023 antes de ir pra aprovação: sem promessa de resultado, sem sensacionalismo, sem “antes e depois” fora das condições da resolução. E nada é publicado sem a sua aprovação no RizzoOS." },
   { p: "Vocês atendem hospitais e redes de saúde?", r: "Sim. Hospital Daher, Hospital de Olhos Sobradinho, Hospital de Olhos do DF e CBCOR estão na carteira, e o fundador foi gerente de comunicação de um hospital certificado ONA/ISO. Campanha por linha de serviço, multicanal e por unidade é rotina." },
-  { p: "Vocês atendem o meu concorrente?", r: "Não. Um cliente por especialidade em cada cidade. Se a sua vaga estiver ocupada, a gente avisa na primeira conversa." },
   { p: "Quanto tempo até os primeiros contatos?", r: "Com Google Ads, os primeiros contatos costumam chegar nos primeiros 30 dias. Site, SEO e conteúdo são de médio prazo: 3 a 6 meses pra ganhar consistência." },
   { p: "Qual é o investimento?", r: "Depende do escopo: as frentes, a cidade e a verba de anúncio. Numa conversa de 15 minutos no WhatsApp, o Mateus entende o momento da clínica e monta o escopo com você." },
   { p: "Oferecem garantia de resultados?", r: "Não. Resultado depende de verba, praça, concorrência e da agenda do médico. O que existe é processo: toda peça revisada pelas normas do CFM, nada publicado sem a aprovação do médico, contatos e investimento visíveis no RizzoOS, e três meses de ativação pra sair sem ônus se não fizer sentido." },
@@ -561,13 +548,13 @@ export const FAQ = [
  * FIXO da praça; quem o monta é o componente, com o nome da cidade.
  */
 export const VINHETA = {
-  antes: "Sua vaga ainda está",
-  acento: "aberta?",
+  // Até 2026-11-30 a pergunta era "Sua vaga ainda está aberta?": saiu com a
+  // promessa de exclusividade (rizzo-os → SITE_MANIFESTO_MAPA.md, § "Sem exclusividade"). A
+  // pergunta nova aponta pro paciente, não pra agência.
+  antes: "Quem procura a sua especialidade",
+  acento: "encontra você?",
   wa: (cidade: string) =>
-    `Olá! Vim da página de ${cidade} no site da agência e quero saber se a vaga da minha especialidade em ${cidade} está aberta.`,
-  /** A home não tem praça no texto — a pergunta é a mesma, sem a cidade. */
-  waGeral:
-    "Olá! Vim do site da agência e quero saber se a vaga da minha especialidade na minha cidade está aberta.",
+    `Olá! Vim da página de ${cidade} no site da agência e quero conversar sobre a minha clínica em ${cidade}.`,
 };
 
 /* ──────────────────────────────────────────────────────────── CTA final ──── */
@@ -577,7 +564,7 @@ export const CTA_FINAL = {
   // não fala mais de proposta nem de calculadora; a conversa é com o Mateus.
   titulo: "Vamos falar da sua clínica?",
   acento: "O Mateus responde no WhatsApp.",
-  whats: "Uma conversa de 15 minutos sobre a sua clínica. E a gente já confere se a sua vaga está aberta.",
+  whats: "Uma conversa de 15 minutos sobre a sua clínica, sem compromisso.",
 };
 
 /* ─────────────────────────────────────────── RizzoOS e portfólio da praça ── */

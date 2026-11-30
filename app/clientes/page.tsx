@@ -222,7 +222,7 @@ export default function ClientesPage() {
             <Link className="cli-cta-btn" href={ROTA_PORTAO} data-wa={WA}>
               Falar no WhatsApp <span aria-hidden>→</span>
             </Link>
-            <p>Uma conversa de 15 minutos sobre a sua clínica. E a gente já confere se a sua vaga está aberta.</p>
+            <p>Uma conversa de 15 minutos sobre a sua clínica, sem compromisso.</p>
           </div>
         </section>
       </main>

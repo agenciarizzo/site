@@ -1,15 +1,18 @@
-// 2 · AUTORIDADE · 3 · CLIENTES · 4 · EXCLUSIVIDADE — "AR Home Diagonal".
+// 2 · AUTORIDADE · 3 · CLIENTES — "AR Home Diagonal".
 //
-// A tríade que abre a página depois do hero: o que a casa é (letreiro amarelo),
-// quem já confiou (as marcas reais, em letreiro duplo sobre chumbo) e a promessa
-// que separa a agência das outras (um cliente por especialidade em cada cidade).
+// O par que abre a página depois do hero: o que a casa é (letreiro amarelo) e
+// quem já confiou (as marcas reais, em letreiro duplo sobre chumbo).
+//
+// O bloco 4 · EXCLUSIVIDADE (a "conquista de território", com o pano das
+// quadras de lib/ar/conquista.mjs) saiu em 2026-11-30: o dono retirou a
+// promessa de exclusividade de tudo da agência, porque a carteira já tem dois
+// clientes da mesma especialidade na mesma praça e os contratos não têm a
+// cláusula (rizzo-os → SITE_MANIFESTO_MAPA.md, § "Sem exclusividade").
 import Link from "next/link";
-import { ROTA_PORTAO } from "@/lib/nav";
-import { ATRIBUTOS, EXCLUSIVIDADE } from "@/content/landing-v3";
+import { ATRIBUTOS } from "@/content/landing-v3";
 import { CARTEIRA, OCULTOS } from "@/content/carteira";
 import { chave } from "@/content/portfolio";
 import { logoDe } from "@/lib/logos";
-import { quadras, PARES_EXCLUSIVIDADE } from "@/lib/ar/conquista.mjs";
 
 /**
  * "Remova por completo logos que não ficam boas em P&B" (cliente, 14/09) — e a
@@ -186,90 +189,6 @@ export function Clientes() {
       <Link className="clientes-link" href="/clientes">
         Ver a lista completa de clientes <span aria-hidden className="ouro">→</span>
       </Link>
-    </section>
-  );
-}
-
-/* ───────────────────────────────────────────────────── 4 · exclusividade ── */
-
-/**
- * 4 · EXCLUSIVIDADE — porte do artifact (18/09, §45.3): a "conquista de
- * território". O fundo é uma cidade vista de cima (quadras de 104px, geradas
- * em `lib/ar/conquista.mjs` com a seed do protótipo); conforme a seção é
- * rolada, as quadras viram do canto inferior direito pro superior esquerdo —
- * o mapa vai sendo ocupado. Por cima, o cartão chumbo com a promessa.
- *
- * Camadas (§45.2): o DESENHO (quadras, cores, cartão) é do canvas; o
- * COMPORTAMENTO é do repo — o motor escreve UM número por quadro
- * (`--conq` na seção) e cada quadra decide sozinha, em CSS, se já foi
- * conquistada (`--o`, a ordem dela). Zero leitura de layout por quadra.
- *
- * Par de cores: o canvas nasce com "branco · amarelo" antes da conquista
- * (triângulo amarelo sobre papel). A casa não põe amarelo sobre papel
- * (regra 2 do CLAUDE.md, A2), então o "antes" usa o par vizinho do próprio
- * canvas, "branco · grafite"; o "depois" ("amarelo · branco") fica como no
- * canvas. É uma troca de duas cores no CSS se o cliente preferir o original.
- *
- * `pano` (fatia 4, D5): a página de praça passa os tweaks do SEU protótipo —
- * `exclElemento` (o azulejo Athos da quadra, ou o "paulista" em SP) e os
- * pares `exclAntes`/`exclDepois` — e a seção segue o `data-props` da cidade
- * (lib/ar/conquista.mjs). Sem `pano`, é a home de sempre.
- */
-export type PanoExclusividade = { elemento: string; antes: string; depois: string };
-
-export function Exclusividade({ waText, pano }: { waText: string; pano?: PanoExclusividade }) {
-  const antes = pano ? PARES_EXCLUSIVIDADE[pano.antes as keyof typeof PARES_EXCLUSIVIDADE] : undefined;
-  const depois = pano ? PARES_EXCLUSIVIDADE[pano.depois as keyof typeof PARES_EXCLUSIVIDADE] : undefined;
-  const paleta =
-    antes && depois
-      ? ({
-          "--q-fundo": antes.fundo,
-          "--q-arte": antes.arte,
-          "--q-bloco": antes.bloco,
-          "--q-fundo-2": depois.fundo,
-          "--q-arte-2": depois.arte,
-          "--q-bloco-2": depois.bloco,
-        } as React.CSSProperties)
-      : undefined;
-  return (
-    <section className="exclusividade" aria-labelledby="h-vaga" data-topo="escuro" data-conquista style={paleta} data-excl-pano={pano?.elemento}>
-      <div className="excl-quadras" aria-hidden>
-        {quadras(undefined, undefined, pano).map((q, i) => (
-          <div
-            className="quadra"
-            key={i}
-            style={
-              {
-                "--clip": q.clip,
-                ...(q.rot ? { "--rot": `${q.rot}deg` } : {}),
-                ...(q.arteAntes ? { "--arte-a": q.arteAntes, "--arte-d": q.arteDepois } : {}),
-              } as React.CSSProperties
-            }
-          >
-            <i className="q-bloco" />
-            <i className="q-arte" />
-            <b className="q-depois" style={{ "--o": q.ordem } as React.CSSProperties}>
-              <i className="q-bloco" />
-              <i className="q-arte" />
-            </b>
-          </div>
-        ))}
-      </div>
-      <div className="excl-cartao">
-        <div>
-          <p className="excl-kicker">{EXCLUSIVIDADE.kicker}</p>
-          <h2 id="h-vaga" data-reveal>
-            {EXCLUSIVIDADE.titulo}
-          </h2>
-        </div>
-        <div>
-          <p className="excl-texto">{EXCLUSIVIDADE.texto}</p>
-          <Link className="excl-link" href={ROTA_PORTAO} data-wa={waText}>
-            <i aria-hidden />
-            {EXCLUSIVIDADE.cta} →
-          </Link>
-        </div>
-      </div>
     </section>
   );
 }

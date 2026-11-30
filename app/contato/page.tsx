@@ -59,8 +59,8 @@ export default function ContatoPage() {
         <section className="contato-corpo" data-topo="escuro">
           <div className="contato-texto">
           <p className="contato-lede">
-            Uma conversa pelo WhatsApp com o Mateus: ele entende o momento da sua clínica, confere se a vaga
-            da sua especialidade na sua cidade está aberta e monta o escopo com você, sem compromisso.
+            Uma conversa pelo WhatsApp com o Mateus: ele entende o momento da sua clínica e monta o escopo
+            com você, sem compromisso.
           </p>
           <div className="contato-onde">
             <h2 className="h2">Onde estamos</h2>

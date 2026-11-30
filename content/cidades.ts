@@ -118,7 +118,7 @@ export interface Cidade {
   unidade?: string;
   /** O recorte que os números do pôster contam. Ausente = só a própria cidade. */
   alcance?: Alcance;
-  /** As 5 perguntas da praça (seção 14 do molde). Ausente = a FAQ compartilhada da agência. */
+  /** As perguntas da praça (seção 14 do molde). Ausente = a FAQ compartilhada da agência. */
   faq?: { p: string; r: string }[];
 
   /* ── Os TWEAKS FIXOS do protótipo de cada praça (rodada de 2026-09-20 — D5,
@@ -133,13 +133,6 @@ export interface Cidade {
    * azulejos da praça no lugar (o checar-praca.mjs cobra que as imagens existam).
    */
   mapa?: string;
-  /**
-   * O pano da seção 03 (exclusividade): `exclElemento` · `exclAntes` ·
-   * `exclDepois` do protótipo desta cidade — um motivo do motor Athos (ou
-   * "paulista", só em São Paulo) e dois pares de lib/ar/conquista.mjs
-   * (`PARES_EXCLUSIVIDADE`). Ausente = o pano da home.
-   */
-  exclusividade?: { elemento: string; antes: string; depois: string };
   /**
    * O add-on de captação presencial — só nas praças com equipe (Brasília,
    * Goiânia): entra no letreiro de adicionais da página, na 6ª posição, como
@@ -287,14 +280,10 @@ export const CIDADES: Cidade[] = [
       "Parauapebas",
       "Marabá",
     ],
-    // As 5 perguntas da praça — escritas pra Goiânia (fatia 4, D4 do doc-mapa:
+    // As perguntas da praça (eram 5; a da exclusividade saiu em 2026-11-30) — escritas pra Goiânia (fatia 4, D4 do doc-mapa:
     // a voz é da agência; a régua de comprimento é o molde do handoff). CFM:
     // zero promessa de resultado, zero número que a carteira não sustente.
     faq: [
-      {
-        p: "Vocês já atendem outro médico da minha especialidade em Goiânia?",
-        r: "Pode ser, e a resposta vem na primeira conversa. A régua é um cliente por especialidade em cada cidade: se a sua vaga estiver ocupada, a gente diz antes de qualquer proposta, em vez de você descobrir isso depois.",
-      },
       {
         p: "Minha clínica fica no interior de Goiás, no Tocantins ou no sul do Pará. Faz sentido?",
         r: "Faz. Rio Verde, Uruaçu, Ceres, Mineiros, Araguaína, Parauapebas e Marabá já estão na carteira. A rotina é remota, com aprovação das peças no RizzoOS, e a campanha é desenhada pro raio real de cada cidade, não pro estado inteiro.",
@@ -313,10 +302,9 @@ export const CIDADES: Cidade[] = [
       },
     ],
     // Os tweaks FIXOS do protótipo desta praça (`Pagina Cidade - Goiania.dc.html`,
-    // data-props): hero em `deco` sobre xadrez, só ouro; exclusividade em
-    // `virgula`; o mapa da praça; e a captação, porque a equipe grava aqui.
+    // data-props): hero em `deco` sobre xadrez, só ouro; o mapa da
+    // praça; e a captação, porque a equipe grava aqui.
     tweaks: { elemento: "deco", pano: "xadrez", cores: "ouro", seed: 28, abertura: "sequencia" },
-    exclusividade: { elemento: "virgula", antes: "branco · amarelo", depois: "amarelo · branco" },
     mapa: "goiania",
     captacao: {
       curto: "Captação Goiânia",
@@ -475,12 +463,8 @@ export const CIDADES: Cidade[] = [
       { especialidade: "Odontologia", areasCarteira: ["Odontologia"], clientes: [] },
     ],
     waText: "Olá! Vi a página de Brasília no site da agência e quero conversar sobre a minha clínica.",
-    // As 5 perguntas da praça — escritas pra Brasília (fatia 4, D4 do doc-mapa).
+    // As perguntas da praça (eram 5; a da exclusividade saiu em 2026-11-30) — escritas pra Brasília (fatia 4, D4 do doc-mapa).
     faq: [
-      {
-        p: "Vocês atendem o meu concorrente em Brasília?",
-        r: "A régua é um cliente por especialidade em cada praça. Se a sua vaga estiver ocupada, a gente avisa na primeira conversa, antes de qualquer proposta. É assim que a exclusividade continua valendo pra quem já está com a gente.",
-      },
       {
         p: "Vocês atendem hospitais e redes com mais de uma unidade?",
         r: "Sim. Hospital Daher, Hospital de Olhos Sobradinho, Hospital de Olhos do DF e CBCOR estão na carteira, e o fundador foi gerente de comunicação de um hospital certificado ONA/ISO. Rede com mais de um endereço ganha um perfil no Google por unidade e campanha por linha de serviço.",
@@ -515,11 +499,10 @@ export const CIDADES: Cidade[] = [
       "Águas Lindas",
     ],
     // Os tweaks FIXOS do protótipo desta praça (`Pagina Cidade - Brasilia.dc.html`,
-    // data-props): hero em `elos` sobre bloco, só cinza; exclusividade em `elos`;
+    // data-props): hero em `elos` sobre bloco, só cinza;
     // o mapa do DF; e a captação, porque a equipe grava aqui. (Até a fatia 4
     // valia o padrão de fábrica do README da landing v3 — triangulo/canto.)
     tweaks: { elemento: "elos", pano: "bloco", cores: "cinza", seed: 32, abertura: "sequencia" },
-    exclusividade: { elemento: "elos", antes: "branco · amarelo", depois: "amarelo · grafite" },
     mapa: "brasilia",
     captacao: {
       curto: "Captação Brasília",
@@ -553,7 +536,7 @@ export const CIDADES: Cidade[] = [
     lede:
       "Paulista, Itaim, Moema, Perdizes e o ABC, mas também Campinas, Sorocaba, Piracicaba, Bauru, Araçatuba e o Vale do Paraíba: a maior praça médica do país pede recorte por bairro e por especialidade. Site, Google, Meta e vídeo por uma única equipe, dentro do CFM.",
     posicao: [
-      "Em São Paulo ninguém atravessa a cidade para uma consulta. Quem busca um especialista pesquisa pelo bairro onde consegue chegar em 20 minutos, e a exclusividade aqui é por bairro. No interior, a lógica volta a ser a da cidade: Campinas, Sorocaba, Piracicaba, Bauru, Araçatuba e o Vale do Paraíba recebem paciente da região inteira.",
+      "Em São Paulo ninguém atravessa a cidade para uma consulta. Quem busca um especialista pesquisa pelo bairro onde consegue chegar em 20 minutos, e a campanha aqui é desenhada por bairro. No interior, a lógica volta a ser a da cidade: Campinas, Sorocaba, Piracicaba, Bauru, Araçatuba e o Vale do Paraíba recebem paciente da região inteira.",
       "É a praça com mais especialista por quilômetro quadrado do país, e isso muda a conta: aparecer “em São Paulo” não diz nada para quem mora em Perdizes e trabalha na Paulista. O paciente digita a especialidade com o nome do bairro, abre o mapa, confere avaliação, convênio e endereço. E a decisão acontece nesse caminho, antes de qualquer contato. Site, perfil no Google e campanha precisam falar o bairro que ele digita, não a cidade inteira.",
       "E existe a segunda porta, que cresce todo mês: as inteligências artificiais. Cada vez mais gente pergunta ao ChatGPT ou ao Gemini quem procurar no Itaim ou em Campinas para um problema específico. A resposta é montada com o que essas máquinas conseguem ler: site rápido, dados organizados por especialidade e endereço, conteúdo verdadeiro publicado com constância. Numa praça deste tamanho, é aí que a diferença aparece.",
     ],
@@ -627,12 +610,8 @@ export const CIDADES: Cidade[] = [
       "São José dos Campos",
       "Pindamonhangaba",
     ],
-    // As 5 perguntas do registro do handoff (`cidades.js` › saopaulo › faq).
+    // As perguntas do registro do handoff (eram 5; a da exclusividade saiu em 2026-11-30) (`cidades.js` › saopaulo › faq).
     faq: [
-      {
-        p: "Vocês atendem o meu concorrente em São Paulo?",
-        r: "Não no mesmo bairro. Um cliente por especialidade em cada bairro. Se a sua vaga estiver ocupada, a gente avisa na primeira conversa.",
-      },
       {
         p: "Minha clínica fica no interior. Vocês atendem?",
         r: "Sim. Campinas, Sorocaba, Piracicaba, Bauru, Araçatuba, São José dos Campos e Pindamonhangaba já estão na carteira. A rotina é remota, com aprovação no RizzoOS.",
@@ -651,11 +630,10 @@ export const CIDADES: Cidade[] = [
       },
     ],
     // Os tweaks FIXOS do protótipo (`Pagina Cidade - Sao Paulo.dc.html`,
-    // data-props): o elemento "paulista" no hero E na exclusividade (a banda em
+    // data-props): o elemento "paulista" no hero (a banda em
     // Z da calçada — só aqui), o mapa da zona oeste (`saopaulo-oeste`, como o
     // protótipo escolhe pra este slug). Sem captação: aqui é sob demanda.
     tweaks: { elemento: "paulista", pano: "xadrez", cores: "cinza · ouro", seed: 28, abertura: "sequencia" },
-    exclusividade: { elemento: "paulista", antes: "branco · grafite", depois: "amarelo · grafite" },
     mapa: "saopaulo-oeste",
   },
 ];

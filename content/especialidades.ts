@@ -52,7 +52,7 @@ export interface PaginaEspecialidade {
   /**
    * Slug do eixo em `public.specialties` (F2 taxonomia), quando diverge de `slug`
    * (a última parte da ROTA da página). Rizzo-os → docs/TAXONOMIA_PRACAS_SITE_MAPA.md
-   * §26.3: `clientesDaProvaLarga()`/`vagaFechada()` leem o eixo pra casar com
+   * §26.3: `clientesDaProvaLarga()` lê o eixo pra casar com
    * `content/clientes-snapshot.json#especialidadeSlug` — nas 5 páginas onde a rota
    * é mais curta/genérica que o nome do eixo no banco (ex.: rota `urologia`, eixo
    * `urologia-e-andrologia`), usar `slug` ali erra o cliente. Ausente = usa `slug`

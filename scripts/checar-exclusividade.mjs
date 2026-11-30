@@ -1,16 +1,12 @@
-// Gate de build da exclusividade — rizzo-os → docs/TAXONOMIA_PRACAS_SITE_MAPA.md
-// §6.3 + §11-6: "reprova o build se alguma página afirmar exclusividade para um
-// par (eixo, praça) que o snapshot não sustenta."
-//
-// Regra em SQL (§6.1 do mapa): vaga fechada = existe cliente com status='active'
-// E exclusividade_contratada=true, no mesmo (eixo, praça). Hoje, com
-// exclusividade_contratada=false em toda a base, NENHUM par está fechado — e a
-// decisão D6 (§6.2) é que o bloco de exclusividade NÃO RENDERIZA onde não há
-// cláusula: nem "livre", nem "fechada", nada (§⚖️: ausência honesta > presença
-// defeituosa). Por isso o contrato de página é um ATRIBUTO, não prosa: o bloco,
-// quando existe, marca `data-exclusividade-eixo` / `data-exclusividade-praca` /
-// `data-exclusividade-status="livre|fechada"` no HTML. Bloco ausente = nenhum
-// atributo — e é o estado esperado de toda página hoje.
+// Gate de build da exclusividade. Nasceu do rizzo-os →
+// docs/TAXONOMIA_PRACAS_SITE_MAPA.md §6.3 + §11-6 ("reprova o build se alguma
+// página afirmar exclusividade para um par (eixo, praça) que o snapshot não
+// sustenta"). Desde 2026-11-30 a régua é mais dura: a agência não promete
+// exclusividade em página nenhuma, com ou sem lastro (SITE_MANIFESTO_MAPA.md, § "Sem exclusividade").
+// Vigia duas coisas:
+//   B1 · todo `eixoSlug` declarado existe no snapshot (vínculo por especialidade);
+//   B2 · nenhum HTML gerado declara exclusividade (atributo) nem a promete no
+//        texto (exclusividade, "sua vaga", concorrente direto, um por especialidade).
 //
 // Roda DEPOIS do `next build`, no mesmo padrão do checar-navegacao.mjs: a fonte
 // da verdade é o HTML gerado em .next/server/app, nunca uma lista paralela.
@@ -29,7 +25,7 @@ if (!existsSync(snapshotPath)) {
 const { linhas } = JSON.parse(readFileSync(snapshotPath, "utf8"));
 
 // ── B1 (§26.3/§28 do mapa): todo `eixoSlug` DECLARADO em content/especialidades.ts
-// precisa existir em alguma linha do snapshot — senão QuemAtendeAqui/BlocoExclusividade
+// precisa existir em alguma linha do snapshot — senão QuemAtendeAqui
 // casariam com um eixo que o banco não conhece, e a seção sumiria em silêncio (§⚖️),
 // exatamente o defeito que esta fatia cura. Só valida quem DECLARA o campo — página
 // sem `eixoSlug` continua usando `slug`, como sempre (comportamento intacto).
@@ -70,13 +66,6 @@ const { linhas } = JSON.parse(readFileSync(snapshotPath, "utf8"));
   }
 }
 
-/** §6.1 do mapa, aplicado ao snapshot congelado. */
-function vagaFechada(especialidadeSlug, pracaSlug) {
-  return linhas.some(
-    (l) => l.especialidadeSlug === especialidadeSlug && l.pracaSlug === pracaSlug && l.status === "active" && l.exclusividadeContratada === true,
-  );
-}
-
 if (!existsSync(raizApp)) {
   console.error("checar-exclusividade: .next/server/app não existe — rode depois do `next build`.");
   process.exit(1);
@@ -91,31 +80,45 @@ const htmls = [];
   }
 })(raizApp);
 
-const ATRIBUTO = /data-exclusividade-eixo="([^"]+)"\s+data-exclusividade-praca="([^"]+)"\s+data-exclusividade-status="([^"]+)"/g;
+// ── 2026-11-30: a agência NÃO promete exclusividade (rizzo-os →
+// SITE_MANIFESTO_MAPA.md, § "Sem exclusividade"). O dono retirou a promessa de tudo: a carteira
+// ativa já tem dois clientes de oftalmologia e dois de otorrino em Brasília, e
+// os contratos não têm a cláusula. Antes, este gate aceitava uma declaração de
+// exclusividade COM lastro no snapshot (o BlocoExclusividade, que nunca chegou a
+// renderizar); agora qualquer declaração reprova, com ou sem lastro, e o texto
+// da promessa também. A parte de cima (B1, o vínculo eixoSlug × snapshot) segue
+// igual: é a régua de vínculo por especialidade, não a promessa.
+const ATRIBUTO = /data-exclusividade-[a-z]+=/g;
+const PROMESSA = [
+  /exclusividade/i,
+  /\b(?:sua|minha) vaga\b/i,
+  /vaga da (?:sua|minha) especialidade/i,
+  /concorrentes? diretos?/i,
+  /um cliente por especialidade/i,
+  /atendem o meu concorrente/i,
+];
 
 let violacoes = 0;
-let declaracoes = 0;
 for (const arquivo of htmls) {
   const html = readFileSync(arquivo, "utf8");
-  for (const m of html.matchAll(ATRIBUTO)) {
-    declaracoes++;
-    const [, eixo, praca, statusDeclarado] = m;
-    const real = vagaFechada(eixo, praca) ? "fechada" : "livre";
-    if (statusDeclarado !== real) {
-      console.error(
-        `✗ ${arquivo.replace(process.cwd(), "")}: declara exclusividade "${statusDeclarado}" para (${eixo}, ${praca}), mas o snapshot sustenta "${real}".`,
-      );
+  const rel = arquivo.replace(process.cwd(), "");
+  if (ATRIBUTO.test(html)) {
+    console.error(`✗ ${rel}: declara exclusividade (atributo data-exclusividade-*).`);
+    violacoes++;
+  }
+  ATRIBUTO.lastIndex = 0;
+  for (const re of PROMESSA) {
+    const m = html.match(re);
+    if (m) {
+      const i = m.index ?? 0;
+      console.error(`✗ ${rel}: promessa de exclusividade no texto ("${html.slice(Math.max(0, i - 60), i + 60).replace(/\s+/g, " ")}").`);
       violacoes++;
     }
   }
 }
 
 if (violacoes > 0) {
-  console.error(`\nExclusividade divergente: ${violacoes} declaração(ões) sem lastro no snapshot — build reprovado.`);
+  console.error(`\nExclusividade: ${violacoes} ocorrência(s) — a agência não promete exclusividade (2026-11-30) — build reprovado.`);
   process.exit(1);
 }
-console.log(
-  declaracoes === 0
-    ? "✓ Exclusividade: nenhuma página declara vaga (esperado — 0 cláusulas ativas na base hoje, §6.2/D6)."
-    : `✓ Exclusividade: ${declaracoes} declaração(ões), todas com lastro no snapshot.`,
-);
+console.log(`✓ Exclusividade: nenhuma das ${htmls.length} páginas promete exclusividade, vaga ou concorrente fora (2026-11-30).`);

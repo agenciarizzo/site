@@ -1,6 +1,6 @@
 // 15 · FAQ · 16 · CTA FINAL + RODAPÉ — "AR Home Diagonal".
 //
-// A FAQ são as 12 perguntas do protótipo com as MESMAS respostas da landing de
+// A FAQ são as perguntas do protótipo (11 desde 2026-11-30) com as MESMAS respostas da landing de
 // praça — o site não pode divergir de si mesmo sobre preço, fidelidade, posse
 // dos ativos ou troca de agência. SEM `FAQPage` no JSON-LD (§44.21-8): marcar a
 // mesma FAQ em duas páginas produz duplicata.
