@@ -69,6 +69,22 @@ export const VIDEOS_CASA = {
       sha256: "c4431161b5a52c703e8430dd6ea6e10a523b4db7bdb3774db0b4b5593f91f553",
     },
   },
+  // 2026-11-30 — pedido do cliente: "coloca vídeo novo". O mais recente da casa,
+  // aprovado (17/11) e publicado no Instagram: o RizzoOS em 30 s, na página /rizzoos.
+  // rizzo-os → docs/AR_VEO_RIZZOOS_MAPA.md e SITE_MANIFESTO_MAPA §54.
+  "rizzoos-voz-raphael": {
+    mp4: "/video/casa/rizzoos-voz-raphael.mp4",
+    webm: "/video/casa/rizzoos-voz-raphael.webm",
+    poster: "/video/casa/rizzoos-voz-raphael.webp",
+    alt: "Vídeo de 30 segundos do RizzoOS: a peça chega pronta e é aprovada no celular, o relatório do mês vem resumido e a TV da recepção entra no ar com um toque",
+    largura: 720,
+    altura: 1280,
+    segundos: 31,
+    origem: {
+      arquivo: "rizzo-os/videos/ar-veo-rizzoos/entrega/ar-veo-rizzoos-r1.mp4",
+      sha256: "2b9bc494f3ec848d62012e93f65f0f0a3141f939c14860d7cd60ecc9b9cc8af0",
+    },
+  },
 } satisfies Record<string, VideoCasa>;
 
 export type IdVideoCasa = keyof typeof VIDEOS_CASA;
