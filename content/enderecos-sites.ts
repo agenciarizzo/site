@@ -56,7 +56,6 @@ export const ENDERECOS_SITES: EnderecoSite[] = [
   { peca: "ECOA Otorrinolaringologia", site: "https://www.ecoaotorrinolaringologia.com.br", fonte: "Vercel ec (clients EC sem endereço)" },
   { peca: "Clínica de Otorrino da Asa Norte", site: "https://clinicadeotorrino.med.br", fonte: "clients ON · Vercel on" },
   { peca: "Angiomedi – Centro Integrado de Angiologia", site: "https://angiomedi.com.br", fonte: "clients AG · Vercel ag" },
-  { peca: "Dr. Luciano Morais", site: "https://www.drlucianomorais.com.br", fonte: "clients LM · Vercel lm" },
   { peca: "Cardio Clinic", site: "https://cardioclinicparauapebas.com.br", fonte: "clients CD · Vercel cd" },
   { peca: "Dra. Valéria Campos", site: "https://dravaleriacampos.com.br", fonte: "Vercel vl (sem linha em clients, §50.1)" },
   { peca: "Dra. Daniela Machado", site: "https://dradanielamachado.com.br", fonte: "clients DM · Vercel dm" },
@@ -65,4 +64,15 @@ export const ENDERECOS_SITES: EnderecoSite[] = [
   { peca: "Clínica Medicina da Dor", site: "https://www.medicinador.com.br", fonte: "clients NA · Vercel na" },
   { peca: "Dra. Marina Gressler", site: "https://dramarinagressleruro.com", fonte: "Vercel mg (clients MG sem endereço)" },
   { peca: "Meta Vita", site: "https://institutometavita.com.br", fonte: "Vercel ol (omarloyola.com.br aponta pra ele)" },
+  // Rodada 30 (2026-11-30), conferidos no mesmo dia: cadastro (clients.wordpress_url),
+  // 200 no endereço final, servido pela Vercel do time e com o crédito da agência.
+  { peca: "Dr. Antônio Vieira", site: "https://consultorioantoniovieira.com.br", fonte: "clients AV · Vercel av" },
+  { peca: "Bonvena", site: "https://bonvena.med.br", fonte: "clients BV · Vercel bv" },
+  { peca: "Dr. Felipe Mendonça", site: "https://drfelipevascular.com.br", fonte: "clients FM · Vercel fm" },
+  { peca: "Dra. Janina Huguenin", site: "https://janinahuguenin.com.br", fonte: "clients JH · Vercel jh" },
+  { peca: "Dra. Patrícia Ferreira", site: "https://patriciaferreiradermato.com.br", fonte: "clients PA · Vercel pa" },
+  { peca: "Vascular Brasília – Cirurgia Vascular e Endovascular", site: "https://vascularbrasilia.com.br", fonte: "clients VB · Vercel vb" },
+  // O Dr. Luciano Morais saiu desta lista em 30/11 a pedido do cliente ("coloca link
+  // externo nos sites novos no ar, menos Luciano Morais"; status inactive no cadastro).
+  // A peça dele continua no portfólio pelo nome (regra 9), sem link.
 ];
