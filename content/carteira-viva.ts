@@ -184,4 +184,16 @@ export const CARTEIRA_VIVA: ClienteVivo[] = [
     origem:
       "Cadastro do RizzoOS (tabela clients): sigla JB, name e fantasy_name \"Dr. Juliano Borges\", Oftalmologia, Imperatriz/MA, status active (cadastro de 2026-10-28). Fora das 4 listas do repo. A arte (site www.drjulianoborgesoft.com.br, projeto Vercel jb) assina Dr. Juliano Borges, Oftalmologista em Imperatriz no h1 e no <title>",
   },
+  // Rodada 30 (2026-11-30): casas com site no ar entregue pela casa, ativas no
+  // cadastro do RizzoOS e fora das 4 listas do repo (rizzo-os → SITE_MANIFESTO_MAPA §54).
+  {
+    nome: "Dr. Antônio Vieira",
+    origem:
+      "Cadastro do RizzoOS (tabela clients): sigla AV, Dr. Antônio Vieira, status active, wordpress_url https://consultorioantoniovieira.com.br. Site novo no ar pela casa (projeto av do time rizzoos na Vercel, repo agenciarizzo/AV), psiquiatria em Belo Horizonte/MG",
+  },
+  {
+    nome: "Dra. Patrícia Ferreira",
+    origem:
+      "Cadastro do RizzoOS (tabela clients): sigla PA, Dra. Patrícia Ferreira, status active, wordpress_url https://patriciaferreiradermato.com.br. Site novo no ar pela casa (projeto pa do time rizzoos na Vercel, repo agenciarizzo/PA), dermatologia em Goiânia/GO",
+  },
 ];

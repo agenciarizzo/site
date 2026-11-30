@@ -2617,6 +2617,96 @@ export const PORTFOLIO: PecaPortfolio[] = [
     origem:
       "Vercel: projeto homero-ribeiro (drhomeroribeiro.com.br), deploy de produção dpl_CDmhzKsugWagsjsVmP7uRrohnFXF = githubCommitSha a0175aa; repo agenciarizzo/dominancia-urologia-dr-homero (buildado do clone, vite + prerender). O logo e o <title> assinam Homero Ribeiro, urologia e andrologia, CRM-DF 15092; mesma grafia de content/carteira.ts",
   },
+  // ── Rodada 30 (2026-11-30) — os sites entregues desde a rodada 29 ──────────────
+  // Pedido do cliente (29/11): "renova o portfólio. coloca link externo nos sites
+  // novos no ar". Os projetos do time rizzoos na Vercel com domínio próprio servido
+  // pela Vercel, crédito da agência no HTML e sem peça de site aqui. Fora, com
+  // motivo: São Bernardo (Cloudflare, sem o crédito da agência) e CRH Nefro (ainda
+  // no servidor antigo, LiteSpeed). rizzo-os → docs/SITE_MANIFESTO_MAPA.md §54.
+  {
+    cliente: "Dr. Antônio Vieira",
+    contexto: "Site para psiquiatria · Belo Horizonte",
+    espec: "Psiquiatria",
+    servico: "Site",
+    praca: "Belo Horizonte/MG",
+    imagem: "/portfolio/marketing-medico-psiquiatria-belo-horizonte-site.webp",
+    largura: 1200,
+    altura: 1500,
+    alt: "Janela de navegador e celular com a home do site do Dr. Antônio Vieira, psiquiatra em Belo Horizonte",
+    cartas: ["site-seo", "clinicas-e-consultorios"],
+    origem:
+      "Vercel: projeto av (consultorioantoniovieira.com.br), deploy de produção dpl_7FFc6aGVJwHJY24uXw64NfjVMVkD = githubCommitSha 95c5668; repo agenciarizzo/AV. Capturado do domínio no ar (scripts/compor-peca-site.mjs), com o relógio do navegador em 20/01/2027 10h, em 30/11/2026. O <title> assina Dr. Antônio Vieira | Psiquiatra em Belo Horizonte; no cadastro do RizzoOS, sigla AV, ativo",
+  },
+  {
+    cliente: "Bonvena",
+    contexto: "Site para medicina reprodutiva e endometriose · Brasília",
+    espec: "Saúde da Mulher",
+    servico: "Site",
+    praca: "Brasília/DF",
+    imagem: "/portfolio/marketing-clinica-medicina-reprodutiva-brasilia-site.webp",
+    largura: 1200,
+    altura: 1500,
+    alt: "Janela de navegador e celular com a home do site da Bonvena, medicina reprodutiva e centro de referência em endometriose em Brasília",
+    cartas: ["site-seo", "clinicas-e-consultorios"],
+    origem:
+      "Vercel: projeto bv (bonvena.med.br), deploy de produção dpl_HxCgMgMhnPrVGBRgKJoUcqfBuX2W = githubCommitSha 210143a; repo agenciarizzo/bv. Capturado do domínio no ar (scripts/compor-peca-site.mjs), com o relógio do navegador em 20/01/2027 10h, em 30/11/2026. O <title> assina Medicina reprodutiva em Brasília | Sejam bem-vindos à BONVENA!; no cadastro do RizzoOS, sigla BV, ativo",
+  },
+  {
+    cliente: "Dr. Felipe Mendonça",
+    contexto: "Site para cirurgia vascular e endovascular · Goiânia",
+    espec: "Angiologia e Vascular",
+    servico: "Site",
+    praca: "Goiânia/GO",
+    imagem: "/portfolio/marketing-medico-cirurgia-vascular-goiania-site.webp",
+    largura: 1200,
+    altura: 1500,
+    alt: "Janela de navegador e celular com a home do site do Dr. Felipe Mendonça, cirurgião vascular e endovascular em Goiânia",
+    cartas: ["site-seo", "clinicas-e-consultorios"],
+    origem:
+      "Vercel: projeto fm (drfelipevascular.com.br), deploy de produção dpl_4oVJNuqPjokUGoh8FdmZVEDmcjC4 = githubCommitSha 347281a; repo agenciarizzo/fm. Capturado do domínio no ar (scripts/compor-peca-site.mjs), com o relógio do navegador em 20/01/2027 10h, em 30/11/2026. O <title> assina Dr. Felipe Mendonça | Cirurgia Vascular em Goiânia; no cadastro do RizzoOS, sigla FM, ativo",
+  },
+  {
+    cliente: "Dra. Janina Huguenin",
+    contexto: "Site para cirurgia oncológica · Rio de Janeiro",
+    espec: "Oncologia",
+    servico: "Site",
+    praca: "Rio de Janeiro/RJ",
+    imagem: "/portfolio/marketing-medico-cirurgia-oncologica-rio-de-janeiro-site.webp",
+    largura: 1200,
+    altura: 1500,
+    alt: "Janela de navegador e celular com a home do site da Dra. Janina Huguenin, cirurgiã oncológica no Rio de Janeiro",
+    cartas: ["site-seo", "clinicas-e-consultorios"],
+    origem:
+      "Vercel: projeto jh (janinahuguenin.com.br), deploy de produção dpl_DpLpSfKrAooxKUer6wZicnyxxTD7 = githubCommitSha 2daf493; repo agenciarizzo/JH. Capturado do domínio no ar (scripts/compor-peca-site.mjs), com o relógio do navegador em 20/01/2027 10h, em 30/11/2026. O <title> assina Cirurgia oncológica no Rio de Janeiro | Dra. Janina Huguenin; no cadastro do RizzoOS, sigla JH, ativo",
+  },
+  {
+    cliente: "Dra. Patrícia Ferreira",
+    contexto: "Site para dermatologia clínica e estética · Goiânia",
+    espec: "Dermatologia",
+    servico: "Site",
+    praca: "Goiânia/GO",
+    imagem: "/portfolio/marketing-medico-dermatologia-goiania-site.webp",
+    largura: 1200,
+    altura: 1500,
+    alt: "Janela de navegador e celular com a home do site da Dra. Patrícia Ferreira, dermatologista em Goiânia",
+    cartas: ["site-seo", "clinicas-e-consultorios"],
+    origem:
+      "Vercel: projeto pa (patriciaferreiradermato.com.br), deploy de produção dpl_CCS6pftgQoDaeN2K942hDVZijaHx = githubCommitSha 043a786; repo agenciarizzo/PA. Capturado do domínio no ar (scripts/compor-peca-site.mjs), com o relógio do navegador em 20/01/2027 10h, em 30/11/2026. O <title> assina Dermatologista em Goiânia | Dra. Patrícia Ferreira; no cadastro do RizzoOS, sigla PA, ativo",
+  },
+  {
+    cliente: "Vascular Brasília – Cirurgia Vascular e Endovascular",
+    contexto: "Site para clínica de cirurgia vascular e endovascular · Brasília",
+    espec: "Angiologia e Vascular",
+    servico: "Site",
+    praca: "Brasília/DF",
+    imagem: "/portfolio/marketing-clinica-cirurgia-vascular-brasilia-site.webp",
+    largura: 1200,
+    altura: 1500,
+    alt: "Janela de navegador e celular com a home do site da Vascular Brasília, cirurgia vascular e endovascular no Distrito Federal",
+    cartas: ["site-seo", "clinicas-e-consultorios"],
+    origem:
+      "Vercel: projeto vb (vascularbrasilia.com.br), deploy de produção dpl_Gjy1TZYuKM98KoQu7aWQMWRNcNMk = githubCommitSha f055e16; repo agenciarizzo/VB. Capturado do domínio no ar (scripts/compor-peca-site.mjs), com o relógio do navegador em 20/01/2027 10h, em 30/11/2026. O <title> assina Vascular Brasília | Cirurgia Vascular no DF; no cadastro do RizzoOS, sigla VB, ativo",
+  },
   // ── Rodada 29 (2026-11-04) — os sites entregues desde a rodada 27 ──────────────
   // Pedido do cliente: "atualizar portfólio de sites da agência rizzo". Os 12 projetos
   // da Vercel com domínio próprio servido pela Vercel que ainda não estavam aqui, mais

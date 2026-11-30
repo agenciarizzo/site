@@ -28,6 +28,7 @@ import { Topo } from "@/components/ar/home/Topo";
 import { Rodape } from "@/components/ar/home/Fecho";
 import { Ceu, CicloCombinado, Faq, FatosTarja, Filme, FimDoRastro, Franqueza, Frases, Preco, Tese } from "@/components/ar/rizzoos/Secoes";
 import { MotorVoo } from "@/components/ar/rizzoos/MotorVoo";
+import { VideoOs } from "@/components/ar/rizzoos/VideoOs";
 import { HERO_OS, PITCH } from "@/content/rizzoos";
 import { SITE_URL, ORG_REF } from "@/lib/site";
 
@@ -73,6 +74,7 @@ export default function RizzoOsPage() {
         <Ceu waText={WA} />
         <Filme />
         <FimDoRastro />
+        <VideoOs />
         <Frases />
         <FatosTarja />
         <Tese />

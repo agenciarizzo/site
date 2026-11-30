@@ -9,6 +9,24 @@ Aberto em 2026-08-23, na entrega **F1 · SEO técnico** (rizzo-os →
 
 ---
 
+## [K-11] Os 4 vídeos da casa sem página própria (régua "um vídeo, uma página")
+
+- **Estado (30/11):** o site não declara `VideoObject` em lugar nenhum (o
+  `par-jsonld.ts` tira vídeo de propósito: o acervo não guarda a data de
+  publicação). Os 4 vídeos da casa (`content/videos-casa.ts`) tocam dentro das
+  páginas (home, cartas, /rizzoos), e nenhum tem página própria. Não há erro no
+  Search Console a corrigir: o vídeo só não aparece na busca de vídeos.
+- **Por que não decidi:** página por vídeo é rota nova (sitemap, menu, OG, trilha)
+  para 4 peças, e 2 delas (Duas Marchas, sete sites) são anúncio, não conteúdo.
+- **Minha recomendação:** fazer quando houver 6 ou mais vídeos de conteúdo (a
+  linha narrada dos mapas é a candidata): `/videos/<slug>` com o player antes do
+  `<h1>`, `uploadDate` com `-03:00` e `author` Person em linha, e a `/videos` como
+  `ItemList`. Até lá, os vídeos seguem só dentro das páginas.
+- **Custo de não decidir:** os vídeos não entram na aba Vídeos do Google.
+- **Prazo sugerido:** junto com a próxima leva de vídeos de conteúdo.
+
+---
+
 ## [I-01] Bing mostra 1 domínio de referência, e 36 sites de cliente linkam pra cá
 
 - **Estado (medido em 2026-11-25, HTML servido de 41 sites do cadastro):** 36 têm o
