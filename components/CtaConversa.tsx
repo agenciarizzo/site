@@ -32,7 +32,7 @@
 // decoração, sem ilha. O `data-reveal` do H2 não veio: precisa da ilha
 // `Reveals`, e o estado neutro (visível) é o correto sem ela.
 import Link from "next/link";
-import { ROTA_PORTAO, CTA_WHATSAPP_FALAR, ROTA_FORMULARIO, CTA_FORMULARIO } from "@/lib/nav";
+import { ROTA_PORTAO, CTA_WHATSAPP_FALAR, ROTA_FORMULARIO, CTA_FORMULARIO, ROTA_PROPOSTA, CTA_PROPOSTA } from "@/lib/nav";
 import { CTA_FINAL } from "@/content/landing-v3";
 import { IconeWhats } from "@/components/athos/IconeWhats";
 import { FORMULARIO_ATIVO } from "@/lib/contato";
@@ -80,6 +80,10 @@ export function CtaConversa({
               <Link href={ROTA_FORMULARIO}>{CTA_FORMULARIO} →</Link>
             </p>
           )}
+          {/* A proposta por e-mail, no app (rizzo-os → FUNIL_ENTRADA_MAPA §22): também em tom de apoio. */}
+          <p className="cta-conversa-form">
+            <Link href={ROTA_PROPOSTA}>{CTA_PROPOSTA} →</Link>
+          </p>
         </div>
       </div>
     </section>

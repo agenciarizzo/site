@@ -8,8 +8,11 @@
 // próximo import de protótipo do Claude Design, que ainda as desenha.
 //
 // O que ele prova, no HTML GERADO de TODA página:
-//   1. Zero âncora de proposta: nem `data-cta="proposta"`, nem `href` pro
-//      `/proposta` do app.
+//   1. Zero âncora de proposta: nem `data-cta="proposta"`, e `href` pro `/proposta`
+//      SÓ o do app (`ROTA_PROPOSTA` em lib/nav.ts, a "proposta por e-mail": a pessoa
+//      marca o que quer e o valor chega no e-mail, nunca na tela, FUNIL_ENTRADA_MAPA
+//      §22). Qualquer outro `/proposta` (outro host, `/proposta/...`, âncora de
+//      calculadora) segue reprovado.
 //   2. Zero texto da porta fria ou da tabela: "Montar proposta", "preço aberto",
 //      "calculadora", "CHs" e a seção `id="pacotes"`.
 //   3. Zero `wa.me` direto (regra 4: todo WhatsApp passa pelo portão).
@@ -36,7 +39,9 @@ if (htmls.length === 0) {
 
 const PROIBIDOS = [
   [/data-cta="proposta"/, 'âncora `data-cta="proposta"`'],
-  [/href="[^"]*agenciarizzo\.com\.br\/proposta/, "link pro /proposta do app"],
+  // `/proposta` só no endereço exato do app (sem subcaminho): o resto é a porta fria de volta.
+  [/href="(?!https:\/\/app\.agenciarizzo\.com\.br\/proposta")[^"]*agenciarizzo\.com\.br\/proposta/, "link pro /proposta fora do endereço da porta por e-mail"],
+  [/href="https:\/\/app\.agenciarizzo\.com\.br\/proposta[^"]/, "link pro /proposta do app com subcaminho ou parâmetro (preço aberto?)"],
   [/id="pacotes"/, "a seção de Pacotes"],
   [/href=["'][^"']*wa\.me|https?:\/\/wa\.me/, "link direto pro wa.me (regra 4)"],
 ];

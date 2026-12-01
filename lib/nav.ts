@@ -26,6 +26,13 @@ export const ROTA_PORTAO = "/whatsapp";
 export const ROTA_FORMULARIO = "/contato#formulario";
 export const CTA_FORMULARIO = "Prefere escrever? Mande uma mensagem pelo formulário";
 
+/** A proposta por e-mail (2026-12-01, rizzo-os → FUNIL_ENTRADA_MAPA §22): outra porta de apoio, no app.
+ *  A pessoa marca o que quer, deixa os dados e a proposta chega no e-mail dela. O valor NUNCA aparece
+ *  no site nem na tela do app antes do e-mail. Fica sempre DEPOIS do WhatsApp, com menos destaque.
+ *  `scripts/checar-porta-unica.mjs` aceita SÓ este endereço como link pro /proposta. */
+export const ROTA_PROPOSTA = "https://app.agenciarizzo.com.br/proposta";
+export const CTA_PROPOSTA = "Receber uma proposta por e-mail";
+
 /** Política de privacidade — linkada do rodapé e do aviso de consentimento. */
 export const ROTA_PRIVACIDADE = "/politica-privacidade";
 

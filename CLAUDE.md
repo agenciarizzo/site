@@ -60,27 +60,32 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    font-weight não é vigiado pelo gate; confira por grep antes de somar peso novo).
    Degrau novo só com motivo, declarado no `:root`. Teal é acento raro (A11):
    headline, links e foco — rótulo e kicker são cinza, como o eyebrow do e-mail.
-4. **PORTA ÚNICA: o WhatsApp do Mateus** (dono, 2026-11-19 · rizzo-os →
-   `SITE_MANIFESTO_MAPA.md` §52; antes eram duas portas, `FUNIL_ENTRADA_MAPA.md` §5).
-   **Zero preço no site**: nem "Montar proposta" (a calculadora do app), nem tabela de
-   Pacotes/CHs, nem "preço aberto"; `scripts/checar-porta-unica.mjs` reprova o build.
-   Registro único da porta + do menu do topo: **`lib/nav.ts`** — item de menu, rótulo
-   de CTA e rota do portão entram AÍ, nunca no componente. A porta é o WhatsApp
-   `(62) 99258-6600` com **texto pré-preenchido POR PÁGINA** — é a atribuição.
-   **NENHUM link do site aponta direto pro `wa.me`:** todo caminho passa pelo portão
-   anti-robô **`/whatsapp`** (`noindex, nofollow` + `Disallow` no robots.txt), que só
-   revela o destino depois da confirmação humana — o texto da página viaja no
-   `data-wa` do botão e o portão o resgata (`GuardaOrigem`). Em Ads/Meta, **conversão
-   é `whatsapp_click` (disparado DENTRO do portão)**; `portao_whatsapp` é passo de
-   funil e **não pode ser marcado como conversão** — é justamente o clique que um robô
-   de campanha dá. Sem simulador de proposta. **Segunda porta: o formulário de
-   contato** (dono, 2026-11-29 · rizzo-os → `SITE_MANIFESTO_MAPA.md` §53: "tem empresa
-   que se comunica apenas assim") — UM só, em `/contato#formulario`
-   (`components/ar/contato/FormularioContato.tsx` → `app/api/contato/route.ts` →
-   e-mail pelo Resend pro comercial), sem JS no cliente; os fechos de página linkam
-   pra ele DEPOIS do WhatsApp, em tom de apoio (`ROTA_FORMULARIO` em `lib/nav.ts`).
-   Conversão: `formulario_contato` (só quando o e-mail saiu). Formulário que pede
-   preço/orçamento ou dado de saúde continua proibido.
+4. **PORTA PRINCIPAL: o WhatsApp do Mateus; DUAS portas de apoio, sem preço** (dono,
+   2026-11-19 · rizzo-os → `SITE_MANIFESTO_MAPA.md` §52; a 2ª porta §53; a 3ª
+   `FUNIL_ENTRADA_MAPA.md` §22, 2026-12-01). **Zero preço no site**: nem "Montar proposta"
+   (a calculadora com valor), nem tabela de Pacotes/CHs, nem "preço aberto";
+   `scripts/checar-porta-unica.mjs` reprova o build. Registro único das portas + do menu do
+   topo: **`lib/nav.ts`** — item de menu, rótulo de CTA e rota entram AÍ, nunca no
+   componente. **A porta principal é o WhatsApp** `(62) 99258-6600` com **texto
+   pré-preenchido POR PÁGINA** — é a atribuição. **NENHUM link do site aponta direto pro
+   `wa.me`:** todo caminho passa pelo portão anti-robô **`/whatsapp`** (`noindex, nofollow`
+   + `Disallow` no robots.txt), que só revela o destino depois da confirmação humana — o
+   texto da página viaja no `data-wa` do botão e o portão o resgata (`GuardaOrigem`). Em
+   Ads/Meta, **conversão é `whatsapp_click` (disparado DENTRO do portão)**;
+   `portao_whatsapp` é passo de funil e **não pode ser marcado como conversão** — é
+   justamente o clique que um robô de campanha dá. **Apoio 1: o formulário de contato**
+   (dono, 2026-11-29 · §53: "tem empresa que se comunica apenas assim") — UM só, em
+   `/contato#formulario` (`components/ar/contato/FormularioContato.tsx` →
+   `app/api/contato/route.ts` → e-mail pelo Resend pro comercial), sem JS no cliente
+   (`ROTA_FORMULARIO`). **Apoio 2: "Receber uma proposta por e-mail"** (`ROTA_PROPOSTA` →
+   `https://app.agenciarizzo.com.br/proposta`): a pessoa marca BLOCOS (nunca item com
+   quantidade), deixa os dados, e a proposta chega no e-mail dela — o valor aparece lá,
+   **nunca no site e nunca na tela do app antes do e-mail**. Os fechos de página linkam as
+   duas DEPOIS do WhatsApp, em tom de apoio (menos destaque; link de texto, nunca botão
+   cheio). O gate aceita `/proposta` SÓ nesse endereço exato (sem subcaminho nem
+   parâmetro). Conversões: `formulario_contato` (só quando o e-mail saiu); a da proposta
+   é medida no app. Formulário que pede preço/orçamento ou dado de saúde continua
+   proibido.
 5. **SSG puro, zero `"use client"`** salvo necessidade real justificada. Toda página:
    `metadata` + canonical + JSON-LD (cartas = Article + FAQPage; org SEM
    aggregateRating).
