@@ -78,12 +78,12 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    `/contato#formulario` (`components/ar/contato/FormularioContato.tsx` →
    `app/api/contato/route.ts` → e-mail pelo Resend pro comercial), sem JS no cliente
    (`ROTA_FORMULARIO`). **Apoio 2: "Receber uma proposta por e-mail"** (`ROTA_PROPOSTA` →
-   `https://app.agenciarizzo.com.br/proposta`): a pessoa marca BLOCOS (nunca item com
+   `https://app.agenciarizzo.com.br/proposta`, com a UTM fixa `utm_source=site&utm_medium=porta_proposta`): a pessoa marca BLOCOS (nunca item com
    quantidade), deixa os dados, e a proposta chega no e-mail dela — o valor aparece lá,
    **nunca no site e nunca na tela do app antes do e-mail**. Os fechos de página linkam as
    duas DEPOIS do WhatsApp, em tom de apoio (menos destaque; link de texto, nunca botão
-   cheio). O gate aceita `/proposta` SÓ nesse endereço exato (sem subcaminho nem
-   parâmetro). Conversões: `formulario_contato` (só quando o e-mail saiu); a da proposta
+   cheio). O gate aceita `/proposta` SÓ nesse endereço exato (sem subcaminho; a
+   única query aceita é a UTM fixa). Conversões: `formulario_contato` (só quando o e-mail saiu); a da proposta
    é medida no app. Formulário que pede preço/orçamento ou dado de saúde continua
    proibido.
 5. **SSG puro, zero `"use client"`** salvo necessidade real justificada. Toda página:

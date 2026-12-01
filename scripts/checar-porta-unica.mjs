@@ -40,8 +40,8 @@ if (htmls.length === 0) {
 const PROIBIDOS = [
   [/data-cta="proposta"/, 'âncora `data-cta="proposta"`'],
   // `/proposta` só no endereço exato do app (sem subcaminho): o resto é a porta fria de volta.
-  [/href="(?!https:\/\/app\.agenciarizzo\.com\.br\/proposta")[^"]*agenciarizzo\.com\.br\/proposta/, "link pro /proposta fora do endereço da porta por e-mail"],
-  [/href="https:\/\/app\.agenciarizzo\.com\.br\/proposta[^"]/, "link pro /proposta do app com subcaminho ou parâmetro (preço aberto?)"],
+  // Única query aceita: a UTM fixa de `ROTA_PROPOSTA` (no HTML o `&` sai como `&amp;`).
+  [/href="(?!https:\/\/app\.agenciarizzo\.com\.br\/proposta(?:\?utm_source=site&(?:amp;)?utm_medium=porta_proposta)?")[^"]*agenciarizzo\.com\.br\/proposta/, "link pro /proposta fora do endereço da porta por e-mail (subcaminho ou parâmetro: preço aberto?)"],
   [/id="pacotes"/, "a seção de Pacotes"],
   [/href=["'][^"']*wa\.me|https?:\/\/wa\.me/, "link direto pro wa.me (regra 4)"],
 ];
