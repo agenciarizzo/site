@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { panoTiraOs, panoCta } from "@/lib/athos/panos";
 import { WHATS_LABEL, ENDERECO, CNPJ, SOCIAIS, FATOS } from "@/lib/site";
-import { ROTA_PORTAO, WA_PADRAO, SUB_WHATS, ROTA_FORMULARIO, CTA_FORMULARIO } from "@/lib/nav";
+import { ROTA_PORTAO, WA_PADRAO, SUB_WHATS, ROTA_FORMULARIO, CTA_FORMULARIO, ROTA_PROPOSTA, CTA_PROPOSTA } from "@/lib/nav";
 import { FORMULARIO_ATIVO } from "@/lib/contato";
 
 /**
@@ -101,6 +101,10 @@ export function CtaConversa({
             <Link href={ROTA_FORMULARIO}>{CTA_FORMULARIO} →</Link>
           </p>
         )}
+        {/* A proposta por e-mail, no app (rizzo-os → FUNIL_ENTRADA_MAPA §22): também em tom de apoio. */}
+        <p className="sub cta-form">
+          <Link href={ROTA_PROPOSTA}>{CTA_PROPOSTA} →</Link>
+        </p>
       </div>
     </section>
   );
