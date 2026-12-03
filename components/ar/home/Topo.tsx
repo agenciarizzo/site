@@ -9,10 +9,11 @@
 // partir do `data-topo` de cada `<section>`): sobre fundo escuro o logo e os
 // contornos ficam claros.
 //
-// PORTA ÚNICA (2026-11-19, rizzo-os → SITE_MANIFESTO_MAPA §52): a pílula
-// amarela, o item amarelo do menu e o botão da barra do polegar levam TODOS ao
-// WhatsApp do Mateus, por `ROTA_PORTAO` (`/whatsapp`) com o texto da página no
-// `data-wa`. A porta de proposta (calculadora com preço) saiu do site. O
+// AS DUAS PORTAS (de novo desde 2026-12-03, dono): a pílula amarela, o item
+// amarelo do menu e o botão da barra do polegar são a proposta do app
+// (`PortaProposta`, `data-cta="proposta"`); o WhatsApp do Mateus é o ícone
+// redondo, por `ROTA_PORTAO` (`/whatsapp`) com o texto da página no `data-wa`.
+// Nas rotas de `ROTAS_SO_WHATSAPP` (D12) tudo isso volta a ser WhatsApp. O
 // protótipo linka `wa.me` direto em 3 lugares; aqui não existe nenhum — o
 // portão anti-robô é regra da casa, não do Design.
 //
@@ -25,6 +26,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROTA_PORTAO, ROTAS_SO_WHATSAPP } from "@/lib/nav";
 import { PortaProposta } from "@/components/PortaProposta";
+import { IconeWhats } from "@/components/athos/IconeWhats";
 import { IconesSociais } from "@/components/athos/IconesSociais";
 import { CARTAS_MIDIA, CARTAS_SEGMENTO } from "@/content/cartas";
 import { CIDADES } from "@/content/cidades";
@@ -53,11 +55,23 @@ export function Topo({ waText, rota }: { waText: string; rota?: string }) {
         {/* Redes da agência (seo-manutencao §K-1): na barra a partir de 600px; no
             telefone não cabem ao lado do WhatsApp e do Menu e moram no painel. */}
         <IconesSociais className="topo-redes" />
-        {/* Porta única: a pílula É o WhatsApp do Mateus, pelo portão
-            (rizzo-os → SITE_MANIFESTO_MAPA §52). */}
-        <Link className="topo-cta" href={ROTA_PORTAO} data-wa={waText}>
-          WhatsApp <span aria-hidden>→</span>
-        </Link>
+        {/* Na barra (dono, 2026-12-03): a pílula amarela é a proposta e o WhatsApp
+            vira o ícone redondo, sempre pelo portão. Nas rotas só WhatsApp (D12)
+            a pílula volta a ser o WhatsApp e o ícone sai. */}
+        {soWhats ? (
+          <Link className="topo-cta" href={ROTA_PORTAO} data-wa={waText}>
+            WhatsApp <span aria-hidden>→</span>
+          </Link>
+        ) : (
+          <>
+            <PortaProposta className="topo-cta" />
+            <Link className="topo-zap" href={ROTA_PORTAO} data-wa={waText} aria-label="Falar no WhatsApp">
+              <span className="zap">
+                <IconeWhats />
+              </span>
+            </Link>
+          </>
+        )}
 
         {/* HOTFIX (produção travada): era um `<details>` cujo painel tapava o
             próprio `<summary>` — medido: `elementFromPoint` no botão devolvia
@@ -103,11 +117,20 @@ export function Topo({ waText, rota }: { waText: string; rota?: string }) {
                 <Link href="/contato" aria-current={atual("/contato")}>
                   Contato
                 </Link>
-                <Link className="amarelo" href={ROTA_PORTAO} data-wa={waText}>
-                  Falar no WhatsApp →
-                </Link>
-                {/* A porta secundária (2026-12-03), depois do WhatsApp. */}
-                {!soWhats && <PortaProposta />}
+                {/* O item amarelo é a proposta (dono, 2026-12-03); o WhatsApp vira
+                    item comum. Nas rotas só WhatsApp (D12), o amarelo é ele. */}
+                {soWhats ? (
+                  <Link className="amarelo" href={ROTA_PORTAO} data-wa={waText}>
+                    Falar no WhatsApp →
+                  </Link>
+                ) : (
+                  <>
+                    <Link href={ROTA_PORTAO} data-wa={waText}>
+                      Falar no WhatsApp
+                    </Link>
+                    <PortaProposta className="amarelo" />
+                  </>
+                )}
                 <IconesSociais className="menu-redes" />
               </div>
               {/* Achado #1 (§44.24): os 40 links da parede única estouravam o
@@ -193,9 +216,21 @@ export function Topo({ waText, rota }: { waText: string; rota?: string }) {
       {/* A barra do polegar — só no celular (ver `app/home-diagonal.css`).
           A classe é `polegar`: `barra` é a barra do gráfico dos cases. */}
       <div className="polegar">
-        <Link className="btn" href={ROTA_PORTAO} data-wa={waText}>
-          Falar no WhatsApp <span aria-hidden>→</span>
-        </Link>
+        {soWhats ? (
+          <Link className="btn" href={ROTA_PORTAO} data-wa={waText}>
+            Falar no WhatsApp <span aria-hidden>→</span>
+          </Link>
+        ) : (
+          <>
+            {/* Como na barra do topo: o WhatsApp em ícone, a proposta em botão. */}
+            <Link className="topo-zap" href={ROTA_PORTAO} data-wa={waText} aria-label="Falar no WhatsApp">
+              <span className="zap">
+                <IconeWhats />
+              </span>
+            </Link>
+            <PortaProposta className="btn" />
+          </>
+        )}
       </div>
     </header>
   );

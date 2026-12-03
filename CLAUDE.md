@@ -64,10 +64,13 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    `SITE_MANIFESTO_MAPA.md` §52; antes eram duas portas, `FUNIL_ENTRADA_MAPA.md` §5).
    **"Montar proposta" voltou em 2026-12-03 (dono) como porta SECUNDÁRIA**: o link
    pro qualificador do app (`PROPOSTA_URL` em `lib/site.ts`, `data-cta="proposta"`,
-   sempre pelo componente `components/PortaProposta.tsx`), um degrau abaixo do
-   WhatsApp, no menu, nos heróis, nas chamadas, nos fechos e nos rodapés; a barra do
-   topo e a do polegar seguem só com o WhatsApp, e as rotas de `ROTAS_SO_WHATSAPP`
-   (`lib/nav.ts`, hoje a rede hospitalar, D12) não têm proposta nenhuma.
+   sempre pelo componente `components/PortaProposta.tsx`). **Nas barras** (topo,
+   barra fixa do celular, topo Athos) e no item amarelo do menu aberto, a proposta é
+   a pílula/botão e o WhatsApp vira **ícone** redondo, sempre pelo portão (dono,
+   2026-12-03). **No corpo** (heróis, chamadas, fechos, rodapés) o WhatsApp segue
+   como botão principal e a proposta fica um degrau abaixo. As rotas de
+   `ROTAS_SO_WHATSAPP` (`lib/nav.ts`, hoje a rede hospitalar, D12) não têm proposta
+   nenhuma: lá a pílula volta a ser o WhatsApp.
    **Zero preço no site**: o preço mora só no app. Nem tabela de Pacotes/CHs, nem
    "preço aberto", nem "calculadora"; `scripts/checar-porta-unica.mjs` reprova o build.
    Registro único da porta + do menu do topo: **`lib/nav.ts`** — item de menu, rótulo

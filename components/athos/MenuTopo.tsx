@@ -27,6 +27,7 @@
 // igual já acontece no rodapé. Política de privacidade/termos ficam de fora.
 import Image from "next/image";
 import Link from "next/link";
+import { PortaProposta } from "@/components/PortaProposta";
 import { IconesSociais } from "@/components/athos/IconesSociais";
 import { MENU_TOPO, ROTA_PORTAO, CTA_WHATSAPP } from "@/lib/nav";
 import { IconeWhats } from "./IconeWhats";
@@ -35,18 +36,19 @@ import { CIDADES } from "@/content/cidades";
 import { CARTAS_MIDIA, CARTAS_SEGMENTO } from "@/content/cartas";
 import { COMBOS } from "@/content/combos";
 
-/** Porta única desde 2026-11-19 (rizzo-os → SITE_MANIFESTO_MAPA §52): só o
- *  WhatsApp do Mateus. Antes eram os dois botões, iguais no topo, na barra fixa do celular e no hero da home
- *  (§43 do mapa) — um lugar só, os MESMOS registries (`lib/nav.ts`/`lib/site.ts`). */
+/** As duas portas, iguais no topo e na barra fixa do celular (§43 do mapa): o
+ *  WhatsApp do Mateus em ícone e a proposta do app em botão (dono, 2026-12-03;
+ *  porta única de 2026-11-19 a 2026-12-03, §52). Um lugar só, os MESMOS
+ *  registries (`lib/nav.ts`/`lib/site.ts`). */
 export function Acoes({ waText }: { waText: string }) {
   return (
     <>
       {/* `data-wa` = o texto que a conversa abre; quem o entrega ao portão é o
           guarda de origem (components/GuardaOrigem.tsx). */}
-      <Link className="btn-zap" href={ROTA_PORTAO} data-wa={waText}>
+      <Link className="btn-zap" href={ROTA_PORTAO} data-wa={waText} aria-label={`Falar no ${CTA_WHATSAPP}`}>
         <IconeWhats />
-        {CTA_WHATSAPP}
       </Link>
+      <PortaProposta className="btn-proposta" />
     </>
   );
 }
