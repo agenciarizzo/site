@@ -3939,3 +3939,62 @@ body:has(.portao-v3) .consent {
   }
 }
 
+
+/* ═══════════════════════════════════════════════════ parceria SBH ═══ */
+/* Dono, 2026-12-03: seção azul com a parceria com o Sindicato Brasiliense de
+   Hospitais. O azul é o MARINHO DA MARCA DO SBH (#211261, `--color-marinho`
+   do portal agenciarizzo/bh), não o navy da casa (exclusivo do RizzoOS,
+   regra 2). Amarelo só sobre o escuro (A2). */
+.dg .sbh {
+  --sbh-marinho: #211261;
+  background: var(--sbh-marinho);
+  color: var(--papel);
+  padding: clamp(56px, 8vw, 112px) var(--lado);
+}
+.dg .sbh-caixa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.dg .sbh-logo {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+.dg .sbh .rot {
+  color: rgba(244, 239, 230, 0.72);
+  margin-bottom: 18px;
+}
+.dg .sbh .h2 {
+  color: var(--papel);
+}
+.dg .sbh-lede {
+  margin: 22px 0 0;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(244, 239, 230, 0.82);
+}
+.dg .sbh-link {
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 26px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--amarelo);
+}
+.dg .sbh-link:hover,
+.dg .sbh-link:focus-visible {
+  color: var(--papel);
+}
+@media (max-width: 759px) {
+  .dg .sbh-caixa {
+    grid-template-columns: 1fr;
+  }
+  .dg .sbh-logo {
+    max-width: 260px;
+  }
+}

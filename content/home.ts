@@ -506,3 +506,25 @@ export const RODAPE = {
   /** Os 3 selos com link (content/landing-v3.ts → SELOS; §44.21-4 revogado pelo cliente em 2026-09-20). */
   selos: SELOS,
 };
+
+/**
+ * A parceria com o SBH (dono, 2026-12-03): seção azul da home, no MARINHO DA
+ * MARCA DO SBH (#211261, o `--color-marinho` do portal `agenciarizzo/bh`), não
+ * no navy da casa, que segue exclusivo do bloco RizzoOS (regra 2). Fatos da
+ * página da agência no próprio portal do sindicato (sbhdf.org.br/sbh_plus/
+ * agencia-rizzo/): parceria desde 2012. O link abre o portal em nova aba.
+ */
+export const SBH_PARCERIA = {
+  kicker: "Parceria institucional",
+  titulo: "Agência parceira do Sindicato Brasiliense de Hospitais",
+  acento: "desde 2012.",
+  texto:
+    "O SBH representa hospitais, casas de saúde e clínicas do Distrito Federal. A parceria está registrada no portal do sindicato.",
+  link: { rotulo: "Ver a parceria no portal do SBH", href: "https://sbhdf.org.br/sbh_plus/agencia-rizzo/" },
+  logo: {
+    src: "/parceiros/sbh-horizontal-branco.svg",
+    alt: "SBH, Sindicato Brasiliense de Hospitais, Casas de Saúde e Clínicas",
+    w: 924,
+    h: 122,
+  },
+};

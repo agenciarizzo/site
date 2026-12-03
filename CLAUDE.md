@@ -34,7 +34,11 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    Continua proibido como **texto** sobre papel (regra do próprio handoff), o motor
    `athosPatterns.js` continua verbatim (a tabela de paletas mora no componente,
    `assertA2` não roda nele), `trevo` continua fora, e fundo navy segue exclusivo do
-   bloco RizzoOS. Fora desses dois arquivos, A2 é lei como sempre foi. O caminho
+   bloco RizzoOS. Fora desses dois arquivos, A2 é lei como sempre foi.
+   **Azul do SBH (dono, 2026-12-03):** a seção da parceria com o Sindicato
+   Brasiliense de Hospitais na home (`components/ar/home/Parceria.tsx`) usa o
+   marinho DA MARCA DO SBH (`#211261`, o do portal `agenciarizzo/bh`), não o navy
+   da casa: é a cor do parceiro, só nessa seção, e o navy segue exclusivo do RizzoOS. O caminho
    derivado (`chave` → `panoDe`) continua existindo neles como fallback.
    (A seção Exclusividade, que tinha a mesma exceção com o pano das quadras de
    `lib/ar/conquista.mjs`, saiu do site inteiro em 2026-11-30: ver regra 1.)

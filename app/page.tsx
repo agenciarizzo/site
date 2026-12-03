@@ -40,6 +40,7 @@ import { Depoimentos, Sobre, Cidades, Vinheta } from "@/components/ar/home/Casa"
 import { Portfolio, cenasDoPortfolio, pecasDoPortfolio } from "@/components/ar/home/Portfolio";
 import { Faq, CtaFinal, Rodape } from "@/components/ar/home/Fecho";
 import { Chamada } from "@/components/ar/home/Chamada";
+import { ParceriaSbh } from "@/components/ar/home/Parceria";
 import { Motor } from "@/components/ar/home/Motor";
 import { ogDaRota } from "@/lib/og-rota";
 
@@ -67,6 +68,7 @@ export default function Home() {
       <Chamada texto="É isso rodando na sua clínica, com a sua marca." waText={WA_HOME} />
       <Depoimentos />
       <Sobre />
+      <ParceriaSbh />
       <Cidades waText={WA_HOME} />
       <Vinheta waText={WA_HOME} />
       <Portfolio />
