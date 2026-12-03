@@ -37,9 +37,13 @@ export function wa(text: string): string {
   return `https://wa.me/${WHATS_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
-// A 2ª porta do funil (`PROPOSTA_URL`, o qualificador com preço no app) saiu do
-// site em 2026-11-19: porta única, o WhatsApp do Mateus (rizzo-os →
-// SITE_MANIFESTO_MAPA §52). Não recriar a constante sem decisão do dono.
+/**
+ * 2ª porta do funil: o qualificador 24/7 que mora no APP, não no site (o site
+ * continua SSG puro e só aponta; o preço fica lá, nunca aqui). Saiu em
+ * 2026-11-19 (porta única, §52) e voltou em 2026-12-03 por decisão do dono,
+ * SECUNDÁRIA ao WhatsApp do Mateus, que segue sendo o botão principal.
+ */
+export const PROPOSTA_URL = "https://app.agenciarizzo.com.br/proposta";
 
 /**
  * Onde o portão registra o par `{código → gclid}` (CRM_PLUGADO_MAPA §3, Trilho A.4).

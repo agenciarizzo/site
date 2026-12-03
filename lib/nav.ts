@@ -5,11 +5,13 @@
 // entra ADICIONANDO uma linha em `MENU_TOPO` (ou nenhuma, se ela vive só no
 // rodapé-mapa) — ninguém mexe no componente pra publicar página.
 //
-// PORTA ÚNICA desde 2026-11-19 (pedido do dono · rizzo-os → SITE_MANIFESTO_MAPA
-// §52): a única conversão do site é o WhatsApp do Mateus, (62) 99258-6600, e ele
-// passa OBRIGATORIAMENTE pelo portão. A porta fria "montar proposta" (a
-// calculadora com preço, no app) e a tabela de Pacotes saíram do site inteiro;
-// `scripts/checar-porta-unica.mjs` reprova o build se alguma voltar.
+// A porta principal é o WhatsApp do Mateus, (62) 99258-6600, e ela passa
+// OBRIGATORIAMENTE pelo portão. Porta única de 2026-11-19 a 2026-12-03 (§52);
+// em 2026-12-03 o dono trouxe de volta o "Montar proposta" (o qualificador do
+// app, `PROPOSTA_URL`) como porta SECUNDÁRIA: link de apoio ao lado do
+// WhatsApp, nunca no lugar dele. O preço continua só no app: a tabela de
+// Pacotes, "preço aberto" e "calculadora" seguem fora do site, e
+// `scripts/checar-porta-unica.mjs` reprova o build se voltarem.
 //
 // O portão (`/whatsapp`) é a tela anti-robô: NENHUM link do site aponta direto
 // pro `wa.me`. O motivo é campanha paga (PMax/Demand Gen), onde clique de robô
@@ -25,6 +27,14 @@ export const ROTA_PORTAO = "/whatsapp";
  *  página e o menu linkam pra cá, sempre DEPOIS do WhatsApp, em tom de apoio. */
 export const ROTA_FORMULARIO = "/contato#formulario";
 export const CTA_FORMULARIO = "Prefere escrever? Mande uma mensagem pelo formulário";
+
+/**
+ * Rotas SÓ WHATSAPP: zero porta de proposta, topo, menu e rodapé inclusive.
+ * O caso que a abriu (rizzo-os → docs/CAPITULO_HOSPITALAR_MAPA.md, D1 → D12):
+ * o "Montar proposta" leva à calculadora de PACOTE DE CLÍNICA, e o gestor de
+ * um hospital não tem o que fazer com ela. Rota fora desta lista não muda.
+ */
+export const ROTAS_SO_WHATSAPP: readonly string[] = ["/cartas/rede-hospitalar"];
 
 /** Política de privacidade — linkada do rodapé e do aviso de consentimento. */
 export const ROTA_PRIVACIDADE = "/politica-privacidade";
@@ -49,6 +59,8 @@ export const MENU_TOPO: readonly ItemMenu[] = [
 
 /** Rótulos dos CTAs — um lugar só, pra não divergirem entre topo, barra e fecho. */
 export const CTA_WHATSAPP = "WhatsApp";
+/** A porta secundária (2026-12-03): o qualificador do app, `PROPOSTA_URL`. */
+export const CTA_PROPOSTA = "Montar proposta";
 /** O rótulo do fecho do handoff do Claude Design (seção "15 CTA" dos
  *  protótipos de página). Consumido por `components/CtaConversa.tsx`. */
 export const CTA_WHATSAPP_FALAR = "Falar no WhatsApp";

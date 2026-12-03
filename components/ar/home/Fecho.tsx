@@ -9,8 +9,9 @@
 // cumpre "nenhuma página inacessível" (`scripts/checar-navegacao.mjs`) junto com
 // o menu — por isso as colunas carregam o inventário, não os 4 links do desenho.
 import Link from "next/link";
+import { PortaProposta } from "@/components/PortaProposta";
 import Image from "next/image";
-import { ITEM_ATALHOS, ITEM_BLOG, ROTA_PORTAO } from "@/lib/nav";
+import { ITEM_ATALHOS, ITEM_BLOG, ROTA_PORTAO, ROTAS_SO_WHATSAPP } from "@/lib/nav";
 import { IconesSociais } from "@/components/athos/IconesSociais";
 import { FAQ, CTA_FINAL } from "@/content/landing-v3";
 import { RODAPE, ESPECIALIDADES_HOME } from "@/content/home";
@@ -50,13 +51,17 @@ export function CtaFinal({ waText }: { waText: string }) {
       <h2 id="h-cta" className="h2" data-reveal>
         {CTA_FINAL.titulo} {CTA_FINAL.acento}
       </h2>
-      {/* Porta única: o WhatsApp do Mateus (rizzo-os → SITE_MANIFESTO_MAPA §52). */}
+      {/* A porta principal é o WhatsApp do Mateus; a secundária (2026-12-03) é a proposta no app. */}
       <div className="cta-grade">
         <div>
           <Link className="btn cta-escuro" href={ROTA_PORTAO} data-wa={waText}>
             Falar no WhatsApp <span aria-hidden>→</span>
           </Link>
           <p>{CTA_FINAL.whats}</p>
+        </div>
+        <div>
+          <PortaProposta className="btn-linha" />
+          <p>{CTA_FINAL.proposta}</p>
         </div>
       </div>
     </section>
@@ -68,7 +73,10 @@ export function CtaFinal({ waText }: { waText: string }) {
  * a atribuição é por página). Sem ele o portão cai no `WA_PADRAO` e o rodapé
  * some do relatório, que era o caso em todas as 5 páginas que o usam.
  */
-export function Rodape({ waText }: { waText?: string; /** sem uso desde a porta única (§52); mantido pros chamadores */ rota?: string }) {
+export function Rodape({ waText, rota }: { waText?: string; rota?: string }) {
+  // Rotas só WhatsApp (D12, `ROTAS_SO_WHATSAPP`): o "Montar proposta" da coluna
+  // Agência sai. Sem `rota`, ou com rota fora da lista, ele aparece.
+  const soWhats = rota !== undefined && ROTAS_SO_WHATSAPP.includes(rota);
   return (
     <footer className="rodape" data-topo="claro">
       <div className="rodape-grade">
@@ -154,6 +162,11 @@ export function Rodape({ waText }: { waText?: string; /** sem uso desde a porta 
             <li>
               <Link href="/contato">Contato</Link>
             </li>
+            {!soWhats && (
+              <li>
+                <PortaProposta seta={false} />
+              </li>
+            )}
             <li>
               <Link href={ITEM_ATALHOS.href}>{ITEM_ATALHOS.rotulo}</Link>
             </li>

@@ -60,10 +60,16 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    font-weight não é vigiado pelo gate; confira por grep antes de somar peso novo).
    Degrau novo só com motivo, declarado no `:root`. Teal é acento raro (A11):
    headline, links e foco — rótulo e kicker são cinza, como o eyebrow do e-mail.
-4. **PORTA ÚNICA: o WhatsApp do Mateus** (dono, 2026-11-19 · rizzo-os →
+4. **PORTA PRINCIPAL: o WhatsApp do Mateus** (dono, 2026-11-19 · rizzo-os →
    `SITE_MANIFESTO_MAPA.md` §52; antes eram duas portas, `FUNIL_ENTRADA_MAPA.md` §5).
-   **Zero preço no site**: nem "Montar proposta" (a calculadora do app), nem tabela de
-   Pacotes/CHs, nem "preço aberto"; `scripts/checar-porta-unica.mjs` reprova o build.
+   **"Montar proposta" voltou em 2026-12-03 (dono) como porta SECUNDÁRIA**: o link
+   pro qualificador do app (`PROPOSTA_URL` em `lib/site.ts`, `data-cta="proposta"`,
+   sempre pelo componente `components/PortaProposta.tsx`), um degrau abaixo do
+   WhatsApp, no menu, nos heróis, nas chamadas, nos fechos e nos rodapés; a barra do
+   topo e a do polegar seguem só com o WhatsApp, e as rotas de `ROTAS_SO_WHATSAPP`
+   (`lib/nav.ts`, hoje a rede hospitalar, D12) não têm proposta nenhuma.
+   **Zero preço no site**: o preço mora só no app. Nem tabela de Pacotes/CHs, nem
+   "preço aberto", nem "calculadora"; `scripts/checar-porta-unica.mjs` reprova o build.
    Registro único da porta + do menu do topo: **`lib/nav.ts`** — item de menu, rótulo
    de CTA e rota do portão entram AÍ, nunca no componente. A porta é o WhatsApp
    `(62) 99258-6600` com **texto pré-preenchido POR PÁGINA** — é a atribuição.
@@ -73,7 +79,8 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    `data-wa` do botão e o portão o resgata (`GuardaOrigem`). Em Ads/Meta, **conversão
    é `whatsapp_click` (disparado DENTRO do portão)**; `portao_whatsapp` é passo de
    funil e **não pode ser marcado como conversão** — é justamente o clique que um robô
-   de campanha dá. Sem simulador de proposta. **Segunda porta: o formulário de
+   de campanha dá. `proposta_click` é conversão também, da porta secundária. Sem
+   simulador de proposta no site. **Segunda porta: o formulário de
    contato** (dono, 2026-11-29 · rizzo-os → `SITE_MANIFESTO_MAPA.md` §53: "tem empresa
    que se comunica apenas assim") — UM só, em `/contato#formulario`
    (`components/ar/contato/FormularioContato.tsx` → `app/api/contato/route.ts` →
@@ -197,7 +204,11 @@ da revisão — então pode rodar num flow só.
    pro mapa; critério de aceite verde num resultado ruim = o critério estava errado.
 4. **Autônomo e contínuo:** ao concluir uma entrega, seguir pro próximo passo de maior
    valor; só pausar em ambiguidade real de produto ou risco irreversível.
-5. **Fonte da verdade dura no doc, não no chat:** decisão que precisa sobreviver vai pro
+5. **Pedido que bate de frente com este arquivo: pergunte antes** (dono, 2026-12-03).
+   Quando uma solicitação contrariar uma regra do CLAUDE.md, não recuse calado nem
+   contorne: pergunte ao dono se ele quer mudar o CLAUDE.md, citando a regra. Com o
+   sim, a regra é reescrita no MESMO PR da entrega, com data e motivo.
+6. **Fonte da verdade dura no doc, não no chat:** decisão que precisa sobreviver vai pro
    mapa (rizzo-os → `SITE_MANIFESTO_MAPA.md`) + `MAPAS.md` — a conversa é efêmera.
 
 ## Comandos

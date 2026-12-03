@@ -23,7 +23,8 @@
 // inventário certo — silêncio aqui seria página órfã no ar.
 import Image from "next/image";
 import Link from "next/link";
-import { ROTA_PORTAO } from "@/lib/nav";
+import { ROTA_PORTAO, ROTAS_SO_WHATSAPP } from "@/lib/nav";
+import { PortaProposta } from "@/components/PortaProposta";
 import { IconesSociais } from "@/components/athos/IconesSociais";
 import { CARTAS_MIDIA, CARTAS_SEGMENTO } from "@/content/cartas";
 import { CIDADES } from "@/content/cidades";
@@ -38,6 +39,9 @@ import { ESPECIALIDADES_HOME } from "@/content/home";
  */
 export function Topo({ waText, rota }: { waText: string; rota?: string }) {
   const atual = (r: string) => (rota === r ? "page" : undefined);
+  // Rotas só WhatsApp (D12, `ROTAS_SO_WHATSAPP`): o item de proposta do menu não
+  // é renderizado. Sem `rota`, ou com rota fora da lista, ele aparece.
+  const soWhats = rota !== undefined && ROTAS_SO_WHATSAPP.includes(rota);
   return (
     <header className="topo" data-tinta="escuro">
       <Link className="topo-logo" href="/" aria-label="Agência Rizzo, página inicial">
@@ -102,6 +106,8 @@ export function Topo({ waText, rota }: { waText: string; rota?: string }) {
                 <Link className="amarelo" href={ROTA_PORTAO} data-wa={waText}>
                   Falar no WhatsApp →
                 </Link>
+                {/* A porta secundária (2026-12-03), depois do WhatsApp. */}
+                {!soWhats && <PortaProposta />}
                 <IconesSociais className="menu-redes" />
               </div>
               {/* Achado #1 (§44.24): os 40 links da parede única estouravam o

@@ -9,7 +9,8 @@
 //
 //   1. Zero `href` pra `wa.me` (regra 4: todo WhatsApp pelo portão) e toda
 //      porta `/whatsapp` leva `data-wa` — o texto que abre a conversa.
-//   2. A página TEM as duas portas (D2): proposta também, não só WhatsApp.
+//   2. A página TEM a porta principal, o WhatsApp pelo portão (a proposta do
+//      app é secundária e opcional desde 2026-12-03).
 //   3. O TEXTO do registro está na tela: `lede`, cada `intro[i]`
 //      (content/especialidades.ts) e `teseTitulo`, `metodoTitulo`, cada
 //      `metodo[i].t` (content/especialidades-molde.ts) — decodificado e com
@@ -196,13 +197,11 @@ for (const arquivo of htmls) {
     if (!/data-wa="[^"]+"/.test(a)) erros.push(`${rota}: porta /whatsapp sem \`data-wa\`: ${a.slice(0, 80)}`);
   }
 
-  // 2. PORTA ÚNICA (era "as DUAS portas (D2)" até 2026-11-19; rizzo-os →
-  // SITE_MANIFESTO_MAPA §52): WhatsApp sim, proposta nunca.
-  if (/data-cta="proposta"/.test(html)) {
-    erros.push(`${rota}: âncora de proposta na página, o site tem porta única (§52)`);
-  }
+  // 2. A porta principal: o WhatsApp do Mateus, pelo portão. A proposta do app
+  // voltou em 2026-12-03 como porta secundária (porta única de 2026-11-19 a
+  // 2026-12-03, §52); quem barra preço na página é o checar-porta-unica.
   if (!/href="\/whatsapp"/.test(html)) {
-    erros.push(`${rota}: nenhuma porta pro portão /whatsapp, a única conversão do site (§52)`);
+    erros.push(`${rota}: nenhuma porta pro portão /whatsapp, a porta principal do site`);
   }
 
   // 3. o TEXTO do registro está na tela

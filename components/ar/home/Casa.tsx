@@ -2,6 +2,7 @@
 // — "AR Home Diagonal". O trecho da página que fala de QUEM é a casa.
 import Image from "next/image";
 import Link from "next/link";
+import { PortaProposta } from "@/components/PortaProposta";
 import { ROTA_PORTAO } from "@/lib/nav";
 import { DEPOIMENTOS, DEPOIMENTOS_FONTE, DEPOIMENTO_VIDEO, SOBRE_FOTOS, TIMELINE, CIDADES_HOME, VINHETA } from "@/content/landing-v3";
 import { VideoCasa } from "@/components/ar/VideoCasa";
@@ -307,10 +308,11 @@ export function Vinheta({ waText }: { waText: string }) {
           {VINHETA.antes} <span className="ouro">{VINHETA.acento}</span>
         </h2>
         <div className="vinheta-acoes">
-          {/* Porta única: o WhatsApp do Mateus, pelo portão (rizzo-os → SITE_MANIFESTO_MAPA §52). */}
+          {/* A porta principal: o WhatsApp do Mateus, pelo portão. Ao lado, a secundária (2026-12-03). */}
           <Link className="btn" href={ROTA_PORTAO} data-wa={waText}>
             Falar no WhatsApp <span aria-hidden>→</span>
           </Link>
+          <PortaProposta className="vinheta-zap" />
         </div>
       </div>
     </section>

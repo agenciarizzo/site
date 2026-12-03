@@ -14,6 +14,7 @@
 // topo, giro do hero), e sem ele a página lê inteira. O acordeão do histórico
 // é `<details name>` nativo — um aberto por vez, sem ilha.
 import Link from "next/link";
+import { PortaProposta } from "@/components/PortaProposta";
 import type { CSSProperties } from "react";
 import { ROTA_PORTAO } from "@/lib/nav";
 import { heroPecas } from "@/lib/ar/heroGeo.mjs";
@@ -73,10 +74,11 @@ export function HeroCidade({ c, t }: { c: Cidade; t: Tweaks }) {
         </h1>
         <p className="hero-lede">{c.lede}</p>
         <div className="hero-acoes">
-          {/* Porta única: o WhatsApp do Mateus, pelo portão (rizzo-os → SITE_MANIFESTO_MAPA §52). */}
+          {/* A porta principal: o WhatsApp do Mateus, pelo portão. Ao lado, a secundária (2026-12-03). */}
           <Link className="btn" href={ROTA_PORTAO} data-wa={c.waText}>
             Falar no WhatsApp <span aria-hidden>→</span>
           </Link>
+          <PortaProposta className="hero-zap" />
         </div>
       </div>
       <Malha t={t} rows={5} classe="geo-larga" />

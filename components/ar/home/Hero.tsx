@@ -10,6 +10,7 @@
 // reflow — é OUTRO desenho. Renderizar as duas e trocar por media query é o que
 // mantém isso SSG, sem medir a tela no cliente.
 import Link from "next/link";
+import { PortaProposta } from "@/components/PortaProposta";
 import { ROTA_PORTAO } from "@/lib/nav";
 import { heroPecas } from "@/lib/ar/heroGeo.mjs";
 import { HERO } from "@/content/home";
@@ -50,10 +51,11 @@ export function Hero({ waText }: { waText: string }) {
         </h1>
         <p className="hero-lede">{HERO.lede}</p>
         <div className="hero-acoes">
-          {/* Porta única: o WhatsApp do Mateus, pelo portão (rizzo-os → SITE_MANIFESTO_MAPA §52). */}
+          {/* A porta principal: o WhatsApp do Mateus, pelo portão. Ao lado, a secundária (2026-12-03). */}
           <Link className="btn" href={ROTA_PORTAO} data-wa={waText}>
             Falar no WhatsApp <span aria-hidden>→</span>
           </Link>
+          <PortaProposta className="hero-zap" />
         </div>
       </div>
       <Malha rows={5} classe="geo-larga" />

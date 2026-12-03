@@ -17,9 +17,9 @@
 //    regra anterior"): a regra 2 do CLAUDE.md foi reescrita no mesmo PR. O
 //    amarelo continua proibido como TEXTO sobre papel; aqui ele é o FUNDO e
 //    o texto é o cinza #323C46, como nos 5 protótipos.
-//  · PORTA ÚNICA desde 2026-11-19 (rizzo-os → SITE_MANIFESTO_MAPA §52; antes
-//    eram as duas, a fria de proposta e a quente): o WhatsApp do Mateus,
-//    SEMPRE pelo portão `/whatsapp`, com
+//  · A porta principal é o WhatsApp do Mateus (porta única de 2026-11-19 a
+//    2026-12-03, §52; depois o dono trouxe de volta a proposta do app como
+//    porta secundária, `PortaProposta`), SEMPRE pelo portão `/whatsapp`, com
 //    o texto da página no `data-wa`. O .dc.html linka `wa.me` direto; aqui
 //    não, nunca (o `GuardaOrigem` da página resgata o `data-wa`).
 //  · Rótulos dos botões vêm de lib/nav.ts (regra 4: rótulo de CTA mora lá);
@@ -32,6 +32,7 @@
 // decoração, sem ilha. O `data-reveal` do H2 não veio: precisa da ilha
 // `Reveals`, e o estado neutro (visível) é o correto sem ela.
 import Link from "next/link";
+import { PortaProposta } from "@/components/PortaProposta";
 import { ROTA_PORTAO, CTA_WHATSAPP_FALAR, ROTA_FORMULARIO, CTA_FORMULARIO } from "@/lib/nav";
 import { CTA_FINAL } from "@/content/landing-v3";
 import { IconeWhats } from "@/components/athos/IconeWhats";
@@ -43,7 +44,7 @@ export type CtaConversaProps = {
   titulo?: string;
   /** Texto que abre a conversa no WhatsApp — POR PÁGINA (regra 4). Viaja no `data-wa`. */
   waText: string;
-  /** Sem uso desde a porta única (§52) — mantido pros chamadores. */
+  /** Linha de apoio sob "Montar proposta" (a porta secundária, 2026-12-03). */
   proposta?: string;
   /** Linha de apoio sob "Falar no WhatsApp". */
   whats?: string;
@@ -55,6 +56,7 @@ export function CtaConversa({
   titulo = `${CTA_FINAL.titulo} ${CTA_FINAL.acento}`,
   waText,
   whats = CTA_FINAL.whats,
+  proposta = CTA_FINAL.proposta,
   id = "h-cta",
 }: CtaConversaProps) {
   return (
@@ -80,6 +82,11 @@ export function CtaConversa({
               <Link href={ROTA_FORMULARIO}>{CTA_FORMULARIO} →</Link>
             </p>
           )}
+        </div>
+        {/* A porta secundária (2026-12-03): a proposta no app, um degrau abaixo. */}
+        <div>
+          <PortaProposta className="cta-conversa-btn cta-conversa-linha" />
+          <p>{proposta}</p>
         </div>
       </div>
     </section>

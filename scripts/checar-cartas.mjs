@@ -8,9 +8,8 @@
 //
 //   1. Zero `href` pra `wa.me` (regra 4: todo WhatsApp pelo portão) e toda
 //      porta `/whatsapp` leva `data-wa` — o texto que abre a conversa.
-//   2. Zero âncora de proposta fora do que a página realmente oferece — aqui
-//      não é porta única (D2), então a única checagem é a inversa do
-//      hospital: a página TEM que ter as duas portas.
+//   2. A página TEM a porta principal, o WhatsApp pelo portão (a proposta do
+//      app é secundária e opcional desde 2026-12-03).
 //   3. O FAQ visível (`.faq-lista details`) é a MESMA lista, na MESMA ordem,
 //      do `FAQPage` do JSON-LD (D13/A4 — zero segunda cópia pra divergir).
 //   4. `<title>` e o `canonical` batem com `titulo` e `/cartas/<slug>` de
@@ -212,14 +211,11 @@ for (const arquivo of htmls) {
     if (!/data-wa="[^"]+"/.test(a)) erros.push(`${rota}: porta /whatsapp sem \`data-wa\`: ${a.slice(0, 80)}`);
   }
 
-  // 2. PORTA ÚNICA (era "as DUAS portas (D2)" até 2026-11-19, com a rede
-  // hospitalar de exceção; rizzo-os → SITE_MANIFESTO_MAPA §52): agora toda
-  // carta é de porta única, WhatsApp sim, proposta nunca.
-  if (/data-cta="proposta"/.test(html)) {
-    erros.push(`${rota}: âncora de proposta na página, o site tem porta única (§52)`);
-  }
+  // 2. A porta principal: o WhatsApp do Mateus, pelo portão. A proposta do app
+  // voltou em 2026-12-03 como porta secundária (porta única de 2026-11-19 a
+  // 2026-12-03, §52); quem barra preço na página é o checar-porta-unica.
   if (!/href="\/whatsapp"/.test(html)) {
-    erros.push(`${rota}: nenhuma porta pro portão /whatsapp, a única conversão do site (§52)`);
+    erros.push(`${rota}: nenhuma porta pro portão /whatsapp, a porta principal do site`);
   }
 
   // 3. FAQ visível === FAQPage do JSON-LD

@@ -16,6 +16,7 @@
 // texto nem contrato de API pública; renomear obrigaria reescrever a marcação
 // das 8 cartas já em produção sem ganho nenhum.
 import Link from "next/link";
+import { PortaProposta } from "@/components/PortaProposta";
 import type { ReactNode } from "react";
 import { Malha } from "@/components/ar/cidade/Praca";
 import { ROTA_PORTAO } from "@/lib/nav";
@@ -88,10 +89,11 @@ export function HeroMolde({
         </h1>
         <p className="hero-lede">{lede}</p>
         <div className="hero-acoes">
-          {/* Porta única: o WhatsApp do Mateus, pelo portão (rizzo-os → SITE_MANIFESTO_MAPA §52). */}
+          {/* A porta principal: o WhatsApp do Mateus, pelo portão. Ao lado, a secundária (2026-12-03). */}
           <Link className="btn" href={ROTA_PORTAO} data-wa={waText}>
             Falar no WhatsApp <span aria-hidden>→</span>
           </Link>
+          <PortaProposta className="hero-zap" />
         </div>
       </div>
       <Malha t={t} rows={5} classe="geo-larga" />

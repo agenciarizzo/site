@@ -17,6 +17,7 @@
 // Visual: campo papel, uma linha de texto e as MESMAS duas portas do hero
 // (proposta fria + WhatsApp), pra não inventar um terceiro caminho.
 import Link from "next/link";
+import { PortaProposta } from "@/components/PortaProposta";
 import { ROTA_PORTAO } from "@/lib/nav";
 
 export function Chamada({ texto, waText }: { texto: string; waText: string }) {
@@ -27,10 +28,11 @@ export function Chamada({ texto, waText }: { texto: string; waText: string }) {
           {texto}
         </p>
         <div className="chamada-portas">
-          {/* Porta única: o WhatsApp do Mateus, pelo portão (rizzo-os → SITE_MANIFESTO_MAPA §52). */}
+          {/* A porta principal: o WhatsApp do Mateus, pelo portão. Ao lado, a secundária (2026-12-03). */}
           <Link className="btn" href={ROTA_PORTAO} data-wa={waText}>
             Falar no WhatsApp <span aria-hidden>→</span>
           </Link>
+          <PortaProposta className="chamada-zap" />
         </div>
       </div>
     </section>

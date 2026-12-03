@@ -2,6 +2,7 @@
 // Panos SEMPRE via motor (lib/athos/panos.ts); html estático com data-pano (A1).
 import Image from "next/image";
 import Link from "next/link";
+import { PortaProposta } from "@/components/PortaProposta";
 import { panoTiraOs, panoCta } from "@/lib/athos/panos";
 import { WHATS_LABEL, ENDERECO, CNPJ, SOCIAIS, FATOS } from "@/lib/site";
 import { ROTA_PORTAO, WA_PADRAO, SUB_WHATS, ROTA_FORMULARIO, CTA_FORMULARIO } from "@/lib/nav";
@@ -63,9 +64,9 @@ export function Fatos() {
 }
 
 /**
- * Fecho de página: UM destino — o WhatsApp do Mateus, pelo portão, com o texto
- * da página no `data-wa` (porta única desde 2026-11-19, rizzo-os →
- * SITE_MANIFESTO_MAPA §52; antes era "montar a proposta", com preço no app).
+ * Fecho de página: o botão é o WhatsApp do Mateus, pelo portão, com o texto da
+ * página no `data-wa`. Embaixo, em tom de apoio, o formulário (§53) e, desde
+ * 2026-12-03, a proposta no app (porta única de 2026-11-19 a 2026-12-03, §52).
  */
 export function CtaConversa({
   titulo,
@@ -101,6 +102,10 @@ export function CtaConversa({
             <Link href={ROTA_FORMULARIO}>{CTA_FORMULARIO} →</Link>
           </p>
         )}
+        {/* A porta secundária (2026-12-03): a proposta no app, em tom de apoio. */}
+        <p className="sub cta-form">
+          <PortaProposta />
+        </p>
       </div>
     </section>
   );

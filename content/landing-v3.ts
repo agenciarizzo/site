@@ -560,11 +560,12 @@ export const VINHETA = {
 /* ──────────────────────────────────────────────────────────── CTA final ──── */
 
 export const CTA_FINAL = {
-  // Porta única desde 2026-11-19 (rizzo-os → SITE_MANIFESTO_MAPA §52): o fecho
-  // não fala mais de proposta nem de calculadora; a conversa é com o Mateus.
+  // A conversa com o Mateus é a porta principal. Desde 2026-12-03 o fecho tem
+  // de novo a porta secundária, "Montar proposta" (o app); o preço mora lá.
   titulo: "Vamos falar da sua clínica?",
   acento: "O Mateus responde no WhatsApp.",
   whats: "Uma conversa de 15 minutos sobre a sua clínica, sem compromisso.",
+  proposta: "Prefere montar sozinho? Escolha os serviços e receba a proposta da sua clínica, a qualquer hora.",
 };
 
 /* ─────────────────────────────────────────── RizzoOS e portfólio da praça ── */
