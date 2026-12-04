@@ -16,9 +16,12 @@
 //
 // Anti-robô sem captcha (mesma régua do portão do WhatsApp: nada de terceiro
 // recebendo dado de quem visita): campo-isca escondido, conferência de origem
-// do POST, limites de tamanho e recusa de mensagem com mais de 2 links. Robô que
-// preenche a isca recebe o MESMO "enviado" de quem é gente, e nada sai.
+// do POST, limites de tamanho e o filtro de conteúdo de lib/antispam.ts (inglês,
+// marca de disparo em massa, link no nome, mais de 2 links). Robô que cai em
+// qualquer um recebe o MESMO "enviado" de quem é gente, e nada sai; o motivo
+// fica no log da Vercel pra conferir falso positivo.
 import { NextResponse, type NextRequest } from "next/server";
+import { motivoSpam } from "@/lib/antispam";
 
 export const dynamic = "force-dynamic";
 
@@ -64,7 +67,11 @@ export async function POST(req: NextRequest) {
     v[k] = String(dados.get(k) ?? "").trim().slice(0, LIMITES[k]);
   }
   if (!v.nome || !EMAIL_OK.test(v.email) || v.mensagem.length < 5) return volta(req, "nao-enviado");
-  if ((v.mensagem.match(/https?:\/\/|www\./gi) ?? []).length > 2) return volta(req, "enviado");
+  const spam = motivoSpam(v);
+  if (spam) {
+    console.warn(`api/contato: descartado (${spam}) — ${v.email.split("@")[1] ?? "?"}`);
+    return volta(req, "enviado");
+  }
 
   const chave = process.env.RESEND_API_KEY;
   const para = (process.env.CONTATO_PARA ?? "").split(",").map((s) => s.trim()).filter(Boolean);
