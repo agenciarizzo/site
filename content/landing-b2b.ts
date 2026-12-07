@@ -16,7 +16,8 @@
 //     boas") é o eixo; nenhum bloco entra sem lastro no rizzo-os;
 //   · fora, de propósito: "monitoramento 24h" (§5.3), automação de WhatsApp
 //     como recurso (§5.2), "o Google otimiza por paciente que marcou" (CRM
-//     plugado é 🟡, §5.5), número de clientes (nenhum aqui: a tarja de atributos
+//     ação "Agendou consulta" é secundária, fora da meta de lance; a MEDIÇÃO por
+//     campanha entra, ver o bloco), número de clientes (nenhum aqui: a tarja de atributos
 //     e /clientes já dizem), promessa de resultado (CFM), preço (regra 4);
 //   · nenhum bloco passa de 3 linhas (§11.4 do mapa: bloco > carta).
 
@@ -128,6 +129,13 @@ export const GRUPOS_B2B: GrupoB2B[] = [
         // Dono: "big data e hub com o RizzoOS" · DIFERENCIAIS §12.3 (GA4, Search Console, GMB e Ads ligados).
         t: "Os números da clínica numa tela",
         d: "Google Ads, Meta, Google Analytics, Search Console e o perfil do Google no mesmo relatório, campanha por campanha e unidade por unidade.",
+      },
+      {
+        // Dono, 2026-12-07 ("vc cortou sem necessidade"): o código curto do CRM plugado está no ar em 29 sites
+        // desde 02/12 (rizzo-os → CRM_CODIGO_CURTO_MAPA §5.8.6). A ação "Agendou consulta" é SECUNDÁRIA, valor 0,
+        // fora da meta de lance (§5.7.4): a casa MEDE o agendamento por campanha; o Google ainda não dá lance por ele.
+        t: "Você sabe qual anúncio virou consulta",
+        d: "A recepção cola no RizzoOS o código que chega na conversa do paciente, e o agendamento volta pro Google Ads ligado à campanha que o trouxe. A conta deixa de ser clique e passa a ser consulta marcada.",
       },
       {
         // Dono: "trava de CFM" · DIFERENCIAIS §3.8 + §12.1 (a regra mora na geração; validador + revisão por cima).
