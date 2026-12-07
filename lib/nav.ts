@@ -33,8 +33,12 @@ export const CTA_FORMULARIO = "Prefere escrever? Mande uma mensagem pelo formul�
  * O caso que a abriu (rizzo-os → docs/CAPITULO_HOSPITALAR_MAPA.md, D1 → D12):
  * o "Montar proposta" leva à calculadora de PACOTE DE CLÍNICA, e o gestor de
  * um hospital não tem o que fazer com ela. Rota fora desta lista não muda.
+ *
+ * 2026-12-07 (dono, rizzo-os → docs/AQUISICAO_AR_MAPA.md §15.6): as duas rotas
+ * da Pesquisa B2B (grupos "Clínicas" e "Hospitais e policlínicas") viraram
+ * landing de anúncio com CTA ÚNICO; `clinicas-e-consultorios` entra aqui.
  */
-export const ROTAS_SO_WHATSAPP: readonly string[] = ["/cartas/rede-hospitalar"];
+export const ROTAS_SO_WHATSAPP: readonly string[] = ["/cartas/rede-hospitalar", "/cartas/clinicas-e-consultorios"];
 
 /** Política de privacidade — linkada do rodapé e do aviso de consentimento. */
 export const ROTA_PRIVACIDADE = "/politica-privacidade";
@@ -64,6 +68,9 @@ export const CTA_PROPOSTA = "Montar proposta";
 /** O rótulo do fecho do handoff do Claude Design (seção "15 CTA" dos
  *  protótipos de página). Consumido por `components/CtaConversa.tsx`. */
 export const CTA_WHATSAPP_FALAR = "Falar no WhatsApp";
+/** O botão da landing B2B (clínicas e hospitais, 2026-12-07): fala com a EQUIPE,
+ *  porque quem chega pelo anúncio é gestor, não médico. Sempre pelo portão. */
+export const CTA_FALAR_EQUIPE = "Falar com a equipe";
 /** A linha de apoio sob o botão do fecho de página (`CtaConversa` do Athos). */
 export const SUB_WHATS = "Uma conversa de 15 minutos com o Mateus sobre a sua clínica, sem compromisso.";
 
