@@ -498,7 +498,7 @@ export const PORTFOLIO_VIDEOS: Record<
 export const RODAPE = {
   razao: ["Agência Rizzo Marketing Médico Digital Ltda", "CNPJ 15.728.480/0001-89", "Rua Barão do Rio Branco, 531, sala 101", "Anápolis/GO · CEP 75020-020"],
   atendimento: "Atendimento presencial em Anápolis, Goiânia e Brasília",
-  telefone: "WhatsApp (62) 99258-6600",
+  telefone: "WhatsApp (62) 99544-2347",
   horario: "seg a sex, 9h às 18h",
   /**
    * As 6 frentes do rodapé são as MESMAS cartas do menu — fonte única. O

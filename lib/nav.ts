@@ -5,7 +5,8 @@
 // entra ADICIONANDO uma linha em `MENU_TOPO` (ou nenhuma, se ela vive só no
 // rodapé-mapa) — ninguém mexe no componente pra publicar página.
 //
-// A porta principal é o WhatsApp do Mateus, (62) 99258-6600, e ela passa
+// A porta principal é o WhatsApp comercial, o do Raphael, (62) 99544-2347
+// (desde 2026-12-07; antes, o 6600 do Mateus, que virou concierge), e ela passa
 // OBRIGATORIAMENTE pelo portão. Porta única de 2026-11-19 a 2026-12-03 (§52);
 // em 2026-12-03 o dono trouxe de volta o "Montar proposta" (o qualificador do
 // app, `PROPOSTA_URL`) como porta SECUNDÁRIA: link de apoio ao lado do
@@ -72,7 +73,7 @@ export const CTA_WHATSAPP_FALAR = "Falar no WhatsApp";
  *  porque quem chega pelo anúncio é gestor, não médico. Sempre pelo portão. */
 export const CTA_FALAR_EQUIPE = "Falar com a equipe";
 /** A linha de apoio sob o botão do fecho de página (`CtaConversa` do Athos). */
-export const SUB_WHATS = "Uma conversa de 15 minutos com o Mateus sobre a sua clínica, sem compromisso.";
+export const SUB_WHATS = "Uma conversa de 15 minutos sobre a sua clínica, sem compromisso.";
 
 /**
  * Texto que abre a conversa quando a pessoa chega no portão sem origem

@@ -15,8 +15,10 @@ const FLAG_INDEX = process.env.NEXT_PUBLIC_SITE_INDEXABLE;
 export const INDEXABLE =
   FLAG_INDEX === "true" ? true : FLAG_INDEX === "false" ? false : process.env.VERCEL_ENV === "production";
 
-export const WHATS_NUMBER = "5562992586600";
-export const WHATS_LABEL = "(62) 99258-6600";
+// O WhatsApp comercial é o do Raphael desde 2026-12-07 (dono: "eu vou voltar a ser comercial. o mateus
+// quando voltar volta como concierge e interno"). Antes era o 6600 do Mateus.
+export const WHATS_NUMBER = "5562995442347";
+export const WHATS_LABEL = "(62) 99544-2347";
 
 // Medição — IDs PÚBLICOS (aparecem no HTML de qualquer site que os use; não são segredo).
 // O token da Conversions API do Meta é SEGREDO e NÃO mora aqui: vai em env var da Vercel,

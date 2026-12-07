@@ -64,8 +64,11 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    font-weight não é vigiado pelo gate; confira por grep antes de somar peso novo).
    Degrau novo só com motivo, declarado no `:root`. Teal é acento raro (A11):
    headline, links e foco — rótulo e kicker são cinza, como o eyebrow do e-mail.
-4. **PORTA PRINCIPAL: o WhatsApp do Mateus** (dono, 2026-11-19 · rizzo-os →
+4. **PORTA PRINCIPAL: o WhatsApp comercial, o do Raphael** (dono, 2026-11-19 · rizzo-os →
    `SITE_MANIFESTO_MAPA.md` §52; antes eram duas portas, `FUNIL_ENTRADA_MAPA.md` §5).
+   **Desde 2026-12-07 o comercial é o Raphael** (dono: *"eu vou voltar a ser comercial. o
+   mateus quando voltar volta como concierge e interno"*): a porta saiu do 6600 do Mateus.
+   O copy público não põe nome de pessoa na porta ("a gente", "com a equipe").
    **"Montar proposta" voltou em 2026-12-03 (dono) como porta SECUNDÁRIA**: o link
    pro qualificador do app (`PROPOSTA_URL` em `lib/site.ts`, `data-cta="proposta"`,
    sempre pelo componente `components/PortaProposta.tsx`). **Nas barras** (topo,
@@ -81,7 +84,7 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    "preço aberto", nem "calculadora"; `scripts/checar-porta-unica.mjs` reprova o build.
    Registro único da porta + do menu do topo: **`lib/nav.ts`** — item de menu, rótulo
    de CTA e rota do portão entram AÍ, nunca no componente. A porta é o WhatsApp
-   `(62) 99258-6600` com **texto pré-preenchido POR PÁGINA** — é a atribuição.
+   `(62) 99544-2347` (`WHATS_NUMBER` em `lib/site.ts`) com **texto pré-preenchido POR PÁGINA** — é a atribuição.
    **NENHUM link do site aponta direto pro `wa.me`:** todo caminho passa pelo portão
    anti-robô **`/whatsapp`** (`noindex, nofollow` + `Disallow` no robots.txt), que só
    revela o destino depois da confirmação humana — o texto da página viaja no
