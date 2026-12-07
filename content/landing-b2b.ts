@@ -15,9 +15,7 @@
 //   · a lista do dono de 2026-12-07 ("as coisas que nós fazemos que são muito
 //     boas") é o eixo; nenhum bloco entra sem lastro no rizzo-os;
 //   · fora, de propósito: "monitoramento 24h" (§5.3), automação de WhatsApp
-//     como recurso (§5.2), "o Google otimiza por paciente que marcou" (CRM
-//     ação "Agendou consulta" é secundária, fora da meta de lance; a MEDIÇÃO por
-//     campanha entra, ver o bloco), número de clientes (nenhum aqui: a tarja de atributos
+//     como recurso (§5.2), número de clientes (nenhum aqui: a tarja de atributos
 //     e /clientes já dizem), promessa de resultado (CFM), preço (regra 4);
 //   · nenhum bloco passa de 3 linhas (§11.4 do mapa: bloco > carta).
 
@@ -131,11 +129,12 @@ export const GRUPOS_B2B: GrupoB2B[] = [
         d: "Google Ads, Meta, Google Analytics, Search Console e o perfil do Google no mesmo relatório, campanha por campanha e unidade por unidade.",
       },
       {
-        // Dono, 2026-12-07 ("vc cortou sem necessidade"): o código curto do CRM plugado está no ar em 29 sites
-        // desde 02/12 (rizzo-os → CRM_CODIGO_CURTO_MAPA §5.8.6). A ação "Agendou consulta" é SECUNDÁRIA, valor 0,
-        // fora da meta de lance (§5.7.4): a casa MEDE o agendamento por campanha; o Google ainda não dá lance por ele.
-        t: "Você sabe qual anúncio virou consulta",
-        d: "A recepção cola no RizzoOS o código que chega na conversa do paciente, e o agendamento volta pro Google Ads ligado à campanha que o trouxe. A conta deixa de ser clique e passa a ser consulta marcada.",
+        // Dono, 2026-12-07 ("vc cortou sem necessidade" · "é secundária pq o cliente não populou. mas está lá"):
+        // o código curto do CRM plugado está no ar em 29 sites desde 02/12 (rizzo-os → CRM_CODIGO_CURTO_MAPA §5.8.6).
+        // A ação "Agendou consulta" nasce secundária só até ter volume (§5.7.4); a capacidade de a campanha aprender
+        // com o agendamento está pronta, e o pitch vende capacidade (DIFERENCIAIS_PITCH_MAPA §12.0).
+        t: "A campanha aprende com quem agendou, não com quem clicou",
+        d: "A recepção cola no RizzoOS o código que chega na conversa do paciente, e a consulta marcada volta pro Google Ads ligada à campanha que a trouxe. Com volume, é por ela que o anúncio passa a mirar.",
       },
       {
         // Dono: "trava de CFM" · DIFERENCIAIS §3.8 + §12.1 (a regra mora na geração; validador + revisão por cima).
