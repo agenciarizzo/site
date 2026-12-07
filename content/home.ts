@@ -299,14 +299,19 @@ export const PF_CENAS: { nome: string; vagas: [number, number, number, number][]
   // Gressler. Desempate pela idade do SITE: o projeto Vercel da Marina (mg) é de março
   // de 2026 e o da Larissa (li-dra-larissa) é de junho. Sai a Marina; a peça dela segue
   // no /portfolio. Mesma vaga (1×1), mesmo total.
+  // 2026-12-07 (dono): "traga os últimos sites… quero testar o portfolio antes. acho que
+  // não estão chegando até ele". As 9 vagas de site do palco (rodadas 18 a 27) passam
+  // pros mais novos: os 6 da rodada 30 e 3 clínicas da rodada 29 (Otorrino da Asa Norte,
+  // Meta Vita, Dra. Daniela Machado). Mesma vaga, mesma orientação (todas 4:5), mesmo
+  // total; as peças que saem seguem no /portfolio. O bloco subiu na home (app/page.tsx).
   {
     nome: "Sites",
     vagas: [[0, 0, 4, 4], [4, 0, 2, 3], [4, 3, 1, 1], [5, 3, 1, 1]],
     pecas: [
-      "/portfolio/marketing-clinica-cardiologia-parauapebas-site.webp", // Cardio Clinic (Vercel, rodada 26) — na maior vaga (quadrada)
-      "/portfolio/marketing-medico-reproducao-humana-asa-sul-brasilia-site.webp", // Dra. Maria Eduarda Amaral (Vercel, rodada 26) — vaga 2×3, vertical como a peça
-      "/portfolio/marketing-medico-oftalmologia-belo-horizonte-site.webp", // Dra. Larissa Fouad (Vercel)
-      "/portfolio/marketing-medico-urologia-asa-norte-brasilia-site.webp", // Dr. Homero Ribeiro (Vercel, rodada 27)
+      "/portfolio/marketing-clinica-medicina-reprodutiva-brasilia-site.webp", // Bonvena (rodada 30) — na maior vaga (quadrada)
+      "/portfolio/marketing-clinica-cirurgia-vascular-brasilia-site.webp", // Vascular Brasília (rodada 30) — vaga 2×3, vertical como a peça
+      "/portfolio/marketing-medico-cirurgia-vascular-goiania-site.webp", // Dr. Felipe Mendonça (rodada 30)
+      "/portfolio/marketing-medico-dermatologia-goiania-site.webp", // Dra. Patrícia Ferreira (rodada 30)
     ],
   },
   {
@@ -315,7 +320,7 @@ export const PF_CENAS: { nome: string; vagas: [number, number, number, number][]
     pecas: [
       "video:hr-dose-maxima", // Dr. Homero Ribeiro — reel publicado (HR-DE-121)
       "/portfolio/marketing-medico-urologia-brasilia-ebook-vasectomia.webp", // e-book do mesmo cliente, na vaga larga 4×2
-      "/portfolio/marketing-clinica-medica-curionopolis-site.webp", // Centro Médico de Curionópolis (Vercel, rodada 26) — vaga quadrada
+      "/portfolio/marketing-medico-cirurgia-oncologica-rio-de-janeiro-site.webp", // Dra. Janina Huguenin (rodada 30) — vaga quadrada
       "video:hr-vmi-convenio", // HR-VMI-020
       "video:hr-vmi-recuperacao", // HR-VMI-022
     ],
@@ -325,8 +330,8 @@ export const PF_CENAS: { nome: string; vagas: [number, number, number, number][]
     vagas: [[0, 0, 2, 2], [2, 0, 2, 2], [4, 0, 2, 2], [0, 2, 2, 2], [2, 2, 1, 2], [3, 2, 1, 2], [4, 2, 2, 2]],
     pecas: [
       "/portfolio/marketing-medico-cirurgia-digestiva-goiania-portfolio-digital.webp",
-      "/portfolio/marketing-medico-oftalmologia-asa-sul-brasilia-site.webp", // Dr. Rogério Furtado (Vercel, rodada 26) — vaga quadrada
-      "/portfolio/marketing-clinica-otorrinolaringologia-brasilia-site.webp", // ECOA (Vercel, rodada 25) — idem
+      "/portfolio/marketing-medico-psiquiatria-belo-horizonte-site.webp", // Dr. Antônio Vieira (rodada 30) — vaga quadrada
+      "/portfolio/marketing-clinica-otorrino-asa-norte-brasilia-site.webp", // Clínica de Otorrino da Asa Norte (rodada 29) — idem
       "/portfolio/marketing-medico-oncologia-rio-de-janeiro-cartao-virtual.webp",
       "video:hr-preench-treino", // HR-PREENCH-088 — arquivo enviado pelo cliente (18/09), publicado
       "video:hr-ondas-de-choque", // reel enviado pelo cliente (18/09), publicado
@@ -358,10 +363,10 @@ export const PF_CENAS: { nome: string; vagas: [number, number, number, number][]
     vagas: [[0, 0, 2, 2], [2, 0, 2, 2], [4, 0, 2, 2], [0, 2, 2, 2], [2, 2, 2, 2], [4, 2, 2, 2]],
     pecas: [
       "/portfolio/marketing-clinica-ortopedia-brasilia-folder-institucional.webp",
-      "/portfolio/marketing-clinica-oftalmologia-asa-sul-brasilia-site.webp", // Via Oftalmocenter (Vercel, rodada 26) — vaga quadrada
+      "/portfolio/marketing-clinica-cirurgia-bariatrica-pelotas-site.webp", // Meta Vita (rodada 29) — vaga quadrada
       "/portfolio/marketing-medico-oftalmologia-brasilia-ebook-uveites.webp",
       "/portfolio/marketing-laboratorio-mineiros-goias-cartaz-exames.webp",
-      "/portfolio/marketing-medico-cirurgia-vascular-sao-lourenco-site.webp", // Dr. Luciano Morais (Vercel, rodada 25) — idem
+      "/portfolio/marketing-medico-dermatologia-brasilia-site.webp", // Dra. Daniela Machado (rodada 29) — idem
       "/portfolio/marketing-medico-ortopedia-rio-de-janeiro-portfolio-digital.webp",
     ],
   },

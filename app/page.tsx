@@ -12,6 +12,8 @@
 //   5 serviços · 6 pacotes · 7 cases · 8 resultado · 9 RizzoOS · 10 depoimentos ·
 //   11 sobre · 12 cidades + especialidades · 13 vinheta · 14 portfólio ·
 //   15 FAQ · 16 CTA + rodapé.
+// ⚠️ EXCEÇÃO DO DONO (2026-12-07): o 14 · portfólio roda logo depois do 3 ·
+// clientes, em teste (ver o comentário no JSX). O resto da ordem segue fixo.
 //
 // O QUE A CASA IMPÔS SOBRE O HANDOFF (§44.21, que vence em portas, medição,
 // prova, links e JSON-LD — o handoff vence no visual):
@@ -58,6 +60,13 @@ export default function Home() {
       <Hero waText={WA_HOME} />
       <Autoridade />
       <Clientes />
+      {/* 14 · PORTFÓLIO SUBIU (dono, 2026-12-07): "quero testar o portfolio antes.
+          acho que não estão chegando até ele". Era o 14º de 16 blocos, depois de
+          RizzoOS, depoimentos, sobre, cidades e vinheta. Teste: o palco logo depois
+          da parede de clientes, com a chamada dele junto. Voltar = mover estas 2
+          linhas pra antes do <Faq />. rizzo-os → docs/SITE_MANIFESTO_MAPA.md §55. */}
+      <Portfolio />
+      <Chamada texto="Peça desse nível, com o seu nome, todo mês." waText={WA_HOME} />
       <Servicos />
       <Cases />
       <Resultado />
@@ -71,8 +80,6 @@ export default function Home() {
       <ParceriaSbh />
       <Cidades waText={WA_HOME} />
       <Vinheta waText={WA_HOME} />
-      <Portfolio />
-      <Chamada texto="Peça desse nível, com o seu nome, todo mês." waText={WA_HOME} />
       <Faq />
       <CtaFinal waText={WA_HOME} />
       <Rodape waText={WA_HOME} />
