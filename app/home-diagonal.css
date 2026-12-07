@@ -3079,6 +3079,118 @@
   color: var(--teal);
 }
 
+/* 14 · PORTFÓLIO CALMO (dono, 2026-12-07 · rizzo-os → SITE_MANIFESTO_MAPA §56):
+   grade estática de sites no ar, no lugar do palco de 700svh na home. O cartão
+   inteiro é o link (nova aba); hover só sobe a borda e troca a cor do domínio. */
+.dg .pfs {
+  background: var(--papel-claro);
+  padding: 120px var(--lado) 120px;
+}
+.dg .pfs-cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: 40px;
+}
+.dg .pfs-cabeca > div {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dg .pfs-cabeca .h2 {
+  max-width: 640px;
+}
+.dg .pfs-cabeca > p {
+  margin: 0;
+  max-width: 360px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cinza-texto);
+  text-wrap: pretty;
+}
+.dg .pfs-grade {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.dg .pfs-grade a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding-bottom: 16px;
+  background: var(--papel);
+  border: 1px solid var(--linha-bege);
+  color: var(--chumbo);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.dg .pfs-grade a:hover,
+.dg .pfs-grade a:focus-visible {
+  border-color: var(--chumbo);
+}
+.dg .pfs-grade img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+.dg .pfs-nome {
+  padding: 0 16px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.dg .pfs-ctx {
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--cinza-texto);
+}
+.dg .pfs-dom {
+  margin-top: auto;
+  padding: 8px 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.dg .pfs-grade a:hover .pfs-dom {
+  text-decoration: underline;
+}
+.dg .pfs .pf-completo {
+  margin: 36px 0 0;
+}
+@media (max-width: 1024px) {
+  .dg .pfs-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .dg .pfs {
+    padding: 80px var(--lado);
+  }
+  .dg .pfs-grade {
+    gap: 12px;
+  }
+  .dg .pfs-nome {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  .dg .pfs-ctx,
+  .dg .pfs-dom {
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 12px;
+  }
+}
+
 /* ════════════════════════════════════════════════════════ 15 · FAQ ══════ */
 .dg .perguntas {
   background: var(--papel);

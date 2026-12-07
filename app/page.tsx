@@ -39,7 +39,7 @@ import { Servicos } from "@/components/ar/home/Oferta";
 import { Cases, Resultado } from "@/components/ar/home/Cases";
 import { RizzoOS } from "@/components/ar/home/RizzoOS";
 import { Depoimentos, Sobre, Cidades, Vinheta } from "@/components/ar/home/Casa";
-import { Portfolio, cenasDoPortfolio, pecasDoPortfolio } from "@/components/ar/home/Portfolio";
+import { PortfolioSites } from "@/components/ar/home/PortfolioSites";
 import { Faq, CtaFinal, Rodape } from "@/components/ar/home/Fecho";
 import { Chamada } from "@/components/ar/home/Chamada";
 import { ParceriaSbh } from "@/components/ar/home/Parceria";
@@ -62,10 +62,12 @@ export default function Home() {
       <Clientes />
       {/* 14 · PORTFÓLIO SUBIU (dono, 2026-12-07): "quero testar o portfolio antes.
           acho que não estão chegando até ele". Era o 14º de 16 blocos, depois de
-          RizzoOS, depoimentos, sobre, cidades e vinheta. Teste: o palco logo depois
-          da parede de clientes, com a chamada dele junto. Voltar = mover estas 2
-          linhas pra antes do <Faq />. rizzo-os → docs/SITE_MANIFESTO_MAPA.md §55. */}
-      <Portfolio />
+          RizzoOS, depoimentos, sobre, cidades e vinheta. Teste: logo depois da
+          parede de clientes, com a chamada dele junto. Voltar = mover estas 2
+          linhas pra antes do <Faq />. rizzo-os → docs/SITE_MANIFESTO_MAPA.md §55.
+          No mesmo dia virou a grade CALMA de sites no ar (§56): o palco de
+          700svh (<Portfolio /> + cenas no Motor) saiu da home por lentidão. */}
+      <PortfolioSites />
       <Chamada texto="Peça desse nível, com o seu nome, todo mês." waText={WA_HOME} />
       <Servicos />
       <Cases />
@@ -83,7 +85,8 @@ export default function Home() {
       <Faq />
       <CtaFinal waText={WA_HOME} />
       <Rodape waText={WA_HOME} />
-      <Motor cenas={cenasDoPortfolio(pecasDoPortfolio())} modo={PORTFOLIO_MODO} />
+      {/* Sem palco de portfólio na home (§56): o motor segue pro resto (topo, reveal, RizzoOS, cases). */}
+      <Motor cenas={[]} modo={PORTFOLIO_MODO} />
     </div>
   );
 }
