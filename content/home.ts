@@ -254,15 +254,27 @@ export const PORTFOLIO_SITES_HOME = {
   kicker: "Portfólio",
   h2: "Sites que estão no ar",
   lede: "Consultórios, clínicas e hospitais. Clique no site e veja funcionando, em outra aba.",
+  // 16 sites, 8 clínicas (C) e 8 médicos (M) em XADREZ (dono, 2026-12-07: "coloca
+  // mais site" + "mistura clínica com médico"): cada linha de 4 alterna, e a seguinte
+  // começa pelo outro tipo, então nem a coluna do computador nem a de 2 do celular
+  // vira uma fila só de clínica. Todos 4:5 e com endereço no cadastro.
   pecas: [
-    "/portfolio/marketing-clinica-medicina-reprodutiva-brasilia-site.webp", // Bonvena
-    "/portfolio/marketing-clinica-cirurgia-vascular-brasilia-site.webp", // Vascular Brasília
-    "/portfolio/marketing-clinica-otorrino-asa-norte-brasilia-site.webp", // Clínica de Otorrino da Asa Norte
-    "/portfolio/marketing-clinica-cirurgia-bariatrica-pelotas-site.webp", // Meta Vita
-    "/portfolio/marketing-medico-cirurgia-vascular-goiania-site.webp", // Dr. Felipe Mendonça
-    "/portfolio/marketing-medico-dermatologia-goiania-site.webp", // Dra. Patrícia Ferreira
-    "/portfolio/marketing-medico-cirurgia-oncologica-rio-de-janeiro-site.webp", // Dra. Janina Huguenin
-    "/portfolio/marketing-medico-psiquiatria-belo-horizonte-site.webp", // Dr. Antônio Vieira
+    "/portfolio/marketing-clinica-medicina-reprodutiva-brasilia-site.webp", // C · Bonvena
+    "/portfolio/marketing-medico-cirurgia-vascular-goiania-site.webp", // M · Dr. Felipe Mendonça
+    "/portfolio/marketing-clinica-cirurgia-vascular-brasilia-site.webp", // C · Vascular Brasília
+    "/portfolio/marketing-medico-dermatologia-goiania-site.webp", // M · Dra. Patrícia Ferreira
+    "/portfolio/marketing-medico-cirurgia-oncologica-rio-de-janeiro-site.webp", // M · Dra. Janina Huguenin
+    "/portfolio/marketing-clinica-otorrino-asa-norte-brasilia-site.webp", // C · Clínica de Otorrino da Asa Norte
+    "/portfolio/marketing-medico-psiquiatria-belo-horizonte-site.webp", // M · Dr. Antônio Vieira
+    "/portfolio/marketing-clinica-cirurgia-bariatrica-pelotas-site.webp", // C · Meta Vita
+    "/portfolio/marketing-clinica-psiquiatria-brasilia-site.webp", // C · Sousa Brunelli
+    "/portfolio/marketing-medico-cirurgia-da-mao-porto-alegre-site.webp", // M · Dr. Alfonso Soria
+    "/portfolio/marketing-clinica-medica-corrente-piaui-site.webp", // C · Policlínica Corrente
+    "/portfolio/marketing-medico-ginecologia-imperatriz-site.webp", // M · Dra. Tânia Mara
+    "/portfolio/marketing-medico-ortopedia-pe-tornozelo-linhares-site.webp", // M · Dr. Francisco Carneiro
+    "/portfolio/marketing-clinica-medica-recanto-das-emas-site.webp", // C · InMed
+    "/portfolio/marketing-medico-histeroscopia-brasilia-site.webp", // M · Dra. Mirian Helena Hoeschl Abreu
+    "/portfolio/marketing-clinica-cardiologia-parauapebas-site.webp", // C · Cardio Clinic
   ],
   completo: { rotulo: "Ver o portfólio completo", href: "/portfolio" },
 };
