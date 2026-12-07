@@ -239,6 +239,35 @@ export const PORTFOLIO_CABECA = {
 };
 
 /**
+ * O PORTFÓLIO CALMO da home (dono, 2026-12-07): "quero acalmar esse portfolio,
+ * mais funcional e com as melhores peças, com link blank para ver o site no ar.
+ * essa versão está moderna demais, difícil e fica lenta a navegação". O palco
+ * de 700svh com motor de rolagem (`Portfolio.tsx` + `PF_CENAS`) sai da home e
+ * fica no repo sem uso (voltar = 1 linha no `app/page.tsx`); no lugar, uma
+ * grade estática de sites, cada cartão abrindo o site no ar em nova aba.
+ * A peça é a `imagem` do acervo (`content/portfolio.ts`); o link sai do
+ * cadastro de endereços (`lib/enderecos.ts`, regra 9). Peça sem endereço
+ * quebra o build, em `PortfolioSites.tsx`: aqui só entra site que está no ar.
+ * rizzo-os → docs/SITE_MANIFESTO_MAPA.md §56.
+ */
+export const PORTFOLIO_SITES_HOME = {
+  kicker: "Portfólio",
+  h2: "Sites que estão no ar",
+  lede: "Consultórios, clínicas e hospitais. Clique no site e veja funcionando, em outra aba.",
+  pecas: [
+    "/portfolio/marketing-clinica-medicina-reprodutiva-brasilia-site.webp", // Bonvena
+    "/portfolio/marketing-clinica-cirurgia-vascular-brasilia-site.webp", // Vascular Brasília
+    "/portfolio/marketing-clinica-otorrino-asa-norte-brasilia-site.webp", // Clínica de Otorrino da Asa Norte
+    "/portfolio/marketing-clinica-cirurgia-bariatrica-pelotas-site.webp", // Meta Vita
+    "/portfolio/marketing-medico-cirurgia-vascular-goiania-site.webp", // Dr. Felipe Mendonça
+    "/portfolio/marketing-medico-dermatologia-goiania-site.webp", // Dra. Patrícia Ferreira
+    "/portfolio/marketing-medico-cirurgia-oncologica-rio-de-janeiro-site.webp", // Dra. Janina Huguenin
+    "/portfolio/marketing-medico-psiquiatria-belo-horizonte-site.webp", // Dr. Antônio Vieira
+  ],
+  completo: { rotulo: "Ver o portfólio completo", href: "/portfolio" },
+};
+
+/**
  * O tweak `portfolio` do painel do Design (`Pagina - Home.dc.html`, seção
  * "Portfólio" — handoff `design_handoff_site_rizzo/`, rizzo-os, 2026-09-20): o
  * MODO do palco. O protótipo oferece `morfo | assimetrico | moldura` e nasce em
