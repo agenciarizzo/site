@@ -12,11 +12,17 @@
 //
 // Os metadados são os do registro, verbatim (D23): a SERP não muda, muda o
 // corpo — e assim o efeito dele fica medível sem ruído.
+//
+// 2026-12-07 (rizzo-os → docs/AQUISICAO_AR_MAPA.md §15.6): o corpo passa a ser a
+// LANDING B2B (destino do grupo "Hospitais e policlínicas" da Pesquisa
+// 24144746065). O hospital-molde fica no repo, intacto; os tweaks do hero são os
+// dele (`TWEAKS_HOSPITAL`), os mesmos que a OG desta rota lê.
 import type { Metadata } from "next";
 import { bySlug } from "@/content/cartas";
-import { HospitalMolde } from "@/components/ar/hospital/HospitalMolde";
+import { TWEAKS_HOSPITAL } from "@/components/ar/hospital/HospitalMolde";
+import { LandingB2B } from "@/components/ar/b2b/LandingB2B";
+import { LANDINGS_B2B } from "@/content/landing-b2b";
 import { HOSPITALAR } from "@/content/hospitalar";
-import "../../home-diagonal.css";
 import { ogDaRota } from "@/lib/og-rota";
 
 /** O registro da carta. Falta dele é erro de build, não 404 em produção. */
@@ -34,5 +40,5 @@ export const metadata: Metadata = {
 };
 
 export default function RedeHospitalarPage() {
-  return <HospitalMolde c={CARTA} />;
+  return <LandingB2B c={CARTA} l={LANDINGS_B2B["rede-hospitalar"]} t={TWEAKS_HOSPITAL} />;
 }

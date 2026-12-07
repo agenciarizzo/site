@@ -314,8 +314,12 @@ for (const slug of REGISTRO.keys()) {
     continue;
   }
   const html = readFileSync(arquivo, "utf8");
-  if (!html.includes(`data-carta-molde="${slug}"`) && !html.includes('class="dg cid hosp"')) {
-    erros.push(`cartas/${slug}: HTML existe mas não tem \`data-carta-molde="${slug}"\` nem \`dg cid hosp\` — o registro ficou órfão de corpo legado`);
+  // 2026-12-07 (rizzo-os → docs/AQUISICAO_AR_MAPA.md §15.6): o 3º corpo válido é a
+  // LANDING B2B (`data-b2b="<slug>"`, components/ar/b2b/LandingB2B.tsx), hoje em
+  // clinicas-e-consultorios e rede-hospitalar. O que este item cobra continua o
+  // mesmo: nenhum registro sem corpo renderizado.
+  if (!html.includes(`data-carta-molde="${slug}"`) && !html.includes('class="dg cid hosp"') && !html.includes(`data-b2b="${slug}"`)) {
+    erros.push(`cartas/${slug}: HTML existe mas não tem \`data-carta-molde="${slug}"\`, \`dg cid hosp\` nem \`data-b2b="${slug}"\` — o registro ficou órfão de corpo legado`);
   }
 }
 

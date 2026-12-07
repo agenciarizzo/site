@@ -73,11 +73,19 @@ const indices = (html, attr) => new Set([...html.matchAll(new RegExp(`${attr}="(
 let paginas = 0;
 for (const arquivo of htmls) {
   const html = readFileSync(arquivo, "utf8");
+  // 2026-12-07 (rizzo-os → docs/AQUISICAO_AR_MAPA.md §15.6): `/cartas/rede-hospitalar`
+  // passou a renderizar a LANDING B2B (`data-b2b`), junto com
+  // `/cartas/clinicas-e-consultorios`. A landing não tem pôster com mapa, palco
+  // nem tracks, então os passos 2, 4 e 5 só valem pro hospital-molde (que segue
+  // no repo, sem rota); os passos 1 e 3 (porta única pelo portão, zero terceiro
+  // na visita) valem igual pras duas landings, que são as rotas de CTA único.
   const m = html.match(/<div class="dg cid hosp"([^>]*)>/);
-  if (!m || !/data-hosp-instituicoes=/.test(m[1])) continue;
+  const ehMolde = Boolean(m && /data-hosp-instituicoes=/.test(m[1]));
+  const ehB2b = /<div class="dg cid b2b" data-b2b="/.test(html);
+  if (!ehMolde && !ehB2b) continue;
   paginas++;
   const rota = rotaDe(arquivo);
-  const attr = (n) => m[1].match(new RegExp(`data-hosp-${n}="([^"]*)"`))?.[1] ?? "";
+  const attr = (n) => m?.[1].match(new RegExp(`data-hosp-${n}="([^"]*)"`))?.[1] ?? "";
 
   // 1. portas: o que a regra 4 proíbe é o DESTINO — `href*=` (o seletor do
   // medidor, só em produção) não casa com `href=`, como no checar-praca.
@@ -93,6 +101,12 @@ for (const arquivo of htmls) {
     erros.push(`${rota}: âncora de proposta na página — o site tem porta única (D12, §52)`);
   }
 
+  // 3. zero terceiro em tempo de visita
+  for (const t of ["maptiler.com/maps", "ipapi", "geolocation"]) {
+    if (html.includes(t)) erros.push(`${rota}: "${t}" no HTML — o mapa é imagem estática, zero tile/geolocalização em tempo de visita (regra 8)`);
+  }
+  if (!ehMolde) continue; // a landing B2B termina aqui (ver o comentário do seletor)
+
   // 2. o mapa do pôster
   const mapa = attr("mapa");
   if (!mapa) erros.push(`${rota}: sem \`data-hosp-mapa\` — o pôster perdeu o mapa`);
@@ -104,11 +118,6 @@ for (const arquivo of htmls) {
     } catch {
       erros.push(`${rota}: public/mapas/${mapa}-${v}.webp não existe — rode MAPTILER_KEY=… node scripts/gerar-mapas.mjs ${mapa}`);
     }
-  }
-
-  // 3. zero terceiro em tempo de visita
-  for (const t of ["maptiler.com/maps", "ipapi", "geolocation"]) {
-    if (html.includes(t)) erros.push(`${rota}: "${t}" no HTML — o mapa é imagem estática, zero tile/geolocalização em tempo de visita (regra 8)`);
   }
 
   // 4. o palco declara o modo
@@ -127,7 +136,7 @@ for (const arquivo of htmls) {
     if (idx.size !== n) erros.push(`${rota}: ${idx.size} ${nome} (\`${a}\`) no HTML, esperados ${n} — o empilhado tem que ter todos`);
   }
 }
-if (paginas === 0) erros.push("nenhuma página com `data-hosp-instituicoes` no build — o hospital-molde sumiu, ou o seletor mudou e este gate ficou cego");
+if (paginas === 0) erros.push("nenhuma página com `data-hosp-instituicoes` nem `data-b2b` no build — o seletor mudou e este gate ficou cego");
 
 /* ── (b) a geometria da cena ────────────────────────────────────────────── */
 const N = 200;

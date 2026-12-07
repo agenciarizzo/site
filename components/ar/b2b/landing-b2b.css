@@ -1,0 +1,147 @@
+/* A LANDING B2B (components/ar/b2b/LandingB2B.tsx) — na linha `.dg` da home e
+   do cidade-molde: mesmas cores, mesmos degraus de tipo (o `components/ar/`
+   está na exceção declarada do checar-tipografia, como o resto da linha).
+   Bloco curto é a regra: título de 1 linha + 2 a 3 linhas de texto. */
+
+.dg .b2b-praquem {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cinza-neutro);
+  max-width: 420px;
+}
+
+.dg .b2b-grupo,
+.dg .b2b-prova {
+  padding: 96px var(--lado);
+  border-top: 1px solid var(--linha-bege);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.dg .b2b-grupo:nth-of-type(even) {
+  background: var(--papel-claro);
+}
+.dg .b2b-grupo .h2,
+.dg .b2b-prova .h2 {
+  max-width: 880px;
+  font-size: clamp(28px, 3.2vw, 44px);
+}
+
+.dg .b2b-blocos {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px 40px;
+}
+.dg .b2b-blocos li {
+  border-top: 2px solid var(--chumbo);
+  padding-top: 16px;
+}
+.dg .b2b-blocos h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--chumbo);
+  text-wrap: balance;
+}
+.dg .b2b-blocos p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cinza-texto);
+  text-wrap: pretty;
+}
+/* Os passos numeram pelo contador da lista, em mono como o resto da casa. */
+.dg .b2b-passos ol {
+  counter-reset: passo;
+}
+.dg .b2b-passos ol li {
+  counter-increment: passo;
+}
+.dg .b2b-passos ol h3::before {
+  content: counter(passo, decimal-leading-zero) "  ";
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 400;
+  color: var(--cinza-neutro);
+}
+.dg .b2b-passos > .btn {
+  margin-top: 12px;
+}
+
+.dg .b2b-pecas {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+}
+.dg .b2b-pecas img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--bege);
+  display: block;
+}
+.dg .b2b-pecas p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cinza-texto);
+}
+.dg .b2b-pecas .b2b-cliente {
+  margin-top: 12px;
+  font-weight: 700;
+  color: var(--chumbo);
+}
+.dg .b2b-mais {
+  font-weight: 600;
+  width: max-content;
+}
+
+.dg .b2b-cta {
+  background: var(--amarelo);
+  padding: 112px var(--lado);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.dg .b2b-cta .h2 {
+  font-size: clamp(36px, 4.6vw, 72px);
+  max-width: 900px;
+}
+.dg .b2b-cta .btn {
+  background: var(--chumbo);
+  color: var(--papel);
+}
+.dg .b2b-cta .btn:hover {
+  background: var(--papel);
+  color: var(--chumbo);
+}
+.dg .b2b-cta p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--chumbo);
+}
+.dg .b2b-cta .b2b-form a {
+  color: var(--chumbo);
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .dg .b2b-grupo,
+  .dg .b2b-prova {
+    padding: 64px 24px;
+  }
+  .dg .b2b-cta {
+    padding: 80px 24px;
+  }
+}

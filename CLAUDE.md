@@ -73,8 +73,10 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    a pílula/botão e o WhatsApp vira **ícone** redondo, sempre pelo portão (dono,
    2026-12-03). **No corpo** (heróis, chamadas, fechos, rodapés) o WhatsApp segue
    como botão principal e a proposta fica um degrau abaixo. As rotas de
-   `ROTAS_SO_WHATSAPP` (`lib/nav.ts`, hoje a rede hospitalar, D12) não têm proposta
-   nenhuma: lá a pílula volta a ser o WhatsApp.
+   `ROTAS_SO_WHATSAPP` (`lib/nav.ts`, hoje a rede hospitalar, D12, e, desde
+   2026-12-07, clínicas e consultórios: as duas landings B2B da Pesquisa, rizzo-os →
+   `AQUISICAO_AR_MAPA.md` §15.6) não têm proposta nenhuma: lá a pílula volta a ser o
+   WhatsApp.
    **Zero preço no site**: o preço mora só no app. Nem tabela de Pacotes/CHs, nem
    "preço aberto", nem "calculadora"; `scripts/checar-porta-unica.mjs` reprova o build.
    Registro único da porta + do menu do topo: **`lib/nav.ts`** — item de menu, rótulo
