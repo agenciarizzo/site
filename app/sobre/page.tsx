@@ -38,7 +38,7 @@ const FAQ = [
   },
   {
     q: "Qual é o número de contato da Agência Rizzo?",
-    a: `O WhatsApp é ${WHATS_LABEL}, atendido pelo Mateus, de segunda a sexta, das 9h às 18h.`,
+    a: `O WhatsApp é ${WHATS_LABEL}, de segunda a sexta, das 9h às 18h.`,
   },
   {
     q: "Desde quando a Agência Rizzo existe?",

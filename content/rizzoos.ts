@@ -413,7 +413,7 @@ export const COMBINADO: { t: string; d: string }[] = [
 export const PRECO = {
   titulo: "Quer ver o RizzoOS",
   acento: "rodando na sua clínica?",
-  texto: "Uma conversa de 15 minutos com o Mateus no WhatsApp: ele mostra o app e monta o escopo com você.",
+  texto: "Uma conversa de 15 minutos no WhatsApp: a gente mostra o app e monta o escopo com você.",
 } as const;
 
 /** A franqueza (seção 09) — o mesmo texto que a página já tinha, palavra por palavra. */

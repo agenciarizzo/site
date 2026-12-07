@@ -191,12 +191,12 @@ export const LANDINGS_B2B: Record<LandingB2B["slug"], LandingB2B> = {
 
 /** Os 3 passos do começo (§11.4-4 do mapa: a oferta clara, sem preço no site). */
 export const PASSOS_B2B: BlocoB2B[] = [
-  { t: "Uma conversa de 15 minutos", d: "No WhatsApp, com o Mateus. Você conta como a clínica está hoje; ninguém pede reunião." },
+  { t: "Uma conversa de 15 minutos", d: "No WhatsApp. Você conta como a clínica está hoje; ninguém pede reunião." },
   { t: "A gente olha o que já existe", d: "Site, perfil do Google, redes e campanhas, antes de falar em escopo." },
   { t: "O ano entra no app", d: "Fechado o escopo, o planejamento de 12 meses abre pra gestão e a produção começa." },
 ];
 
 export const B2B_CTA = {
   titulo: "Vamos olhar a sua clínica?",
-  apoio: "Uma conversa de 15 minutos com o Mateus, sem compromisso.",
+  apoio: "Uma conversa de 15 minutos, sem compromisso.",
 };

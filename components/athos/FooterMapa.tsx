@@ -17,7 +17,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PortaProposta } from "@/components/PortaProposta";
-import { WHATS_LABEL, ENDERECO, CNPJ } from "@/lib/site";
+import { WHATS_LABEL, WHATS_NUMBER, ENDERECO, CNPJ } from "@/lib/site";
 import { IconesSociais } from "@/components/athos/IconesSociais";
 import { ITEM_ATALHOS, ITEM_BLOG, ROTA_PORTAO } from "@/lib/nav";
 import { COMBOS } from "@/content/combos";
@@ -113,7 +113,7 @@ export function FooterMapa({ atual, proxima }: { atual?: string; proxima: [CardR
           <div className="identidade">
             <Image src="/logo_fundo_escuro_horizontal.png" alt="Agência Rizzo" width={130} height={26} />
             <address>
-              {ENDERECO} · <a href="tel:+5562992586600">{WHATS_LABEL}</a> · seg a sex, 9h às 18h
+              {ENDERECO} · <a href={`tel:+${WHATS_NUMBER}`}>{WHATS_LABEL}</a> · seg a sex, 9h às 18h
             </address>
             {/* Passa pelo portão anti-robô, como todo caminho pro WhatsApp
                 (lib/nav.ts); o texto da conversa viaja no data-wa. */}
