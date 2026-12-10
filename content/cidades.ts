@@ -112,6 +112,13 @@ export interface Cidade {
        histórico, acervo) NÃO mora aqui: sai de lib/praca.ts. O que mora aqui
        é o balde 3 do §6 — a copy que só a praça sabe dizer. ──────────────── */
 
+  /**
+   * A seção da parceria com o Sindicato Brasiliense de Hospitais (a mesma da
+   * home, `components/ar/home/Parceria.tsx`, no marinho do SBH). Só praça do
+   * DF: é prova local, e fora de Brasília não é. Ausente = sem a seção.
+   */
+  parceriaSbh?: boolean;
+
   /** A sobrancelha do hero (o kicker acima do H1). */
   sobrancelha?: string;
   /** A unidade que o paciente usa pra procurar, no H2 do pôster: "na sua região administrativa", "no seu setor". */
@@ -316,9 +323,13 @@ export const CIDADES: Cidade[] = [
     slug: "marketing-medico-brasilia",
     cidade: "Brasília",
     uf: "DF",
-    titulo: "Marketing médico em Brasília",
+    // 2026-12-10 (estudo do Search Console): 2.635 impressões na posição 23,5. A
+    // busca é "agência de marketing médico" + praça; o título ganha "Agência" e a
+    // descrição, a parceria com o SBH (a prova local que a home tinha e esta não).
+    titulo: "Agência de Marketing Médico em Brasília",
     descricao:
-      "Marketing médico em Brasília: médicos, clínicas e hospitais encontrados por região do DF, pelo entorno goiano e pelas IAs. Busca local dentro do CFM.",
+      "Agência de marketing médico em Brasília, parceira do Sindicato Brasiliense de Hospitais desde 2012: médicos, clínicas e hospitais do DF e do entorno, dentro do CFM.",
+    parceriaSbh: true,
     head: ["Marketing médico", "em Brasília.", "Aqui, região é tudo."],
     sobrancelha: "Marketing para clínicas e hospitais no Distrito Federal e no entorno",
     unidade: "na sua região administrativa",

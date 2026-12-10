@@ -38,7 +38,9 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    **Azul do SBH (dono, 2026-12-03):** a seção da parceria com o Sindicato
    Brasiliense de Hospitais na home (`components/ar/home/Parceria.tsx`) usa o
    marinho DA MARCA DO SBH (`#211261`, o do portal `agenciarizzo/bh`), não o navy
-   da casa: é a cor do parceiro, só nessa seção, e o navy segue exclusivo do RizzoOS. O caminho
+   da casa: é a cor do parceiro, só nessa seção, e o navy segue exclusivo do RizzoOS.
+   A mesma seção entra na landing de Brasília desde 2026-12-10 (dono: prova local do
+   DF, `parceriaSbh: true` em `content/cidades.ts`), e só em praça do DF. O caminho
    derivado (`chave` → `panoDe`) continua existindo neles como fallback.
    (A seção Exclusividade, que tinha a mesma exceção com o pano das quadras de
    `lib/ar/conquista.mjs`, saiu do site inteiro em 2026-11-30: ver regra 1.)
