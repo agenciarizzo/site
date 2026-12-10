@@ -350,7 +350,7 @@ export const CARTAS: Carta[] = [
     num: "08",
     eixo: "segmento",
     midia: "Clínicas e consultórios",
-    titulo: "Marketing médico: clínicas e consultórios",
+    titulo: "Marketing para Clínicas e Consultórios",
     descricao:
       "Marketing para clínicas e consultórios: não é consultório de um médico só, nem hospital. Tem recepção, mais de um profissional e agenda pra organizar.",
     cardP: "Clínica não é consultório de um médico só. É recepção, equipe e agenda para organizar.",

@@ -35,9 +35,14 @@ export const WA_HOME = "Olá! Estava no site da agência e quero conversar sobre
  * jeito. A description é a do protótipo, aparada pro teto de 180.
  */
 export const HOME_META = {
-  title: "Agência de Marketing Médico Digital | Agência Rizzo",
+  // 2026-12-10 (estudo do Search Console, 90 dias): "agência de marketing médico"
+  // soma ~1.250 impressões nas duas grafias e estava entre as posições 12 e 15,
+  // enquanto a variante com "digital" (98 impressões) era a única na posição 5.
+  // O título passa a mirar o termo que vende; o H1 do herói segue como está.
+  // A descrição ganha "saúde", termo descoberto (posição 17 sem clique).
+  title: "Agência de Marketing Médico | Agência Rizzo",
   descricao:
-    "Marketing médico digital desde 2012: site, SEO, Google Ads, redes sociais e TV corporativa para médicos, clínicas e hospitais, dentro das regras do CFM.",
+    "Agência de marketing médico e de saúde desde 2012: site, SEO, Google Ads, redes sociais e TV corporativa para médicos, clínicas e hospitais, dentro das regras do CFM.",
 };
 
 /* ──────────────────────────────────────────────────────────────── hero ───── */
@@ -113,6 +118,13 @@ export const SERVICOS_TITULO = {
   lede: "Seis frentes, uma equipe. Cada uma tem página própria. Clique pra ver o que entra, o que não entra e o que a gente mede.",
   /** O protótipo mandava pra `/servicos/`, que não existe; o hub das frentes é este. */
   todos: { rotulo: "Todos os serviços", href: "/marketing-medico" },
+  /** 2026-12-10 (estudo do Search Console): as duas páginas de público só
+   *  recebiam link da home pelo menu e pelo rodapé. Aqui elas ganham link no
+   *  corpo, com o termo que a pessoa busca no texto do link. */
+  publicos: [
+    { rotulo: "Marketing para hospitais", href: "/cartas/rede-hospitalar" },
+    { rotulo: "Marketing para clínicas e consultórios", href: "/cartas/clinicas-e-consultorios" },
+  ],
 };
 
 /* ────────────────────────────────────────────────────────────── RizzoOS ──── */

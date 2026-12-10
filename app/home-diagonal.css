@@ -1016,9 +1016,11 @@
   color: var(--cinza-texto);
 }
 .dg .serv-rodape > a {
-  grid-column: 2 / -1;
+  /* Três links (hospitais, clínicas, todos os serviços), um por coluna; antes
+     era um só, esticado da coluna 2 ao fim. */
+  grid-column: auto;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   gap: 12px;
   font-size: 14px;
@@ -3619,7 +3621,6 @@
   }
   .dg .serv-rodape > a {
     grid-column: 1 / -1;
-    justify-content: flex-start;
   }
   .dg .esp-lista {
     columns: 1;

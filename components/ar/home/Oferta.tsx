@@ -44,6 +44,14 @@ export function Servicos() {
 
         <div className="serv-rodape">
           <div>© 2026 Agência Rizzo</div>
+          {SERVICOS_TITULO.publicos.map((p) => (
+            <Link href={p.href} key={p.href}>
+              {p.rotulo}{" "}
+              <span aria-hidden className="seta">
+                →
+              </span>
+            </Link>
+          ))}
           <Link href={SERVICOS_TITULO.todos.href}>
             {SERVICOS_TITULO.todos.rotulo}{" "}
             <span aria-hidden className="seta">
