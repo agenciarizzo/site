@@ -71,15 +71,22 @@ export const CARTAS: Carta[] = [
     slug: "google-ads",
     num: "02",
     midia: "Google Ads",
-    titulo: "Google Ads para Médicos: Estratégia e Gestão",
+    // 2026-12-10 (estudo do Search Console): "google ads para médicos" e variações
+    // somam ~500 impressões, com a página na posição 15,6. O título ganha
+    // "clínicas", e a posição e o FAQ ganham o que a busca pergunta e a página não
+    // respondia (Maps, Performance Max, reprovação, medição).
+    titulo: "Google Ads para Médicos e Clínicas",
     descricao:
-      "Anúncio não conserta base ruim, mas multiplica a boa. Como fazemos Google Ads para médicos: intenção real, landing rápida, gestão semanal e conformidade CFM.",
+      "Google Ads para médicos e clínicas: Rede de Pesquisa, Maps e Performance Max dentro das regras do CFM e do Google, com gestão semanal de olho na agenda.",
     cardP: "Anúncio não conserta base ruim. Com estrutura boa, o clique fica barato.",
     head: ["Anúncio não conserta", "site ruim. Mas", "multiplica o bom."],
     lede: "Google Ads é a torneira mais rápida do marketing médico: abre hoje, chega paciente essa semana. A questão é quanto custa cada gota. E isso quem decide é a sua estrutura.",
     posicao: [
       "O leilão do Google não cobra o mesmo de todo mundo. Quem manda o clique pra uma página lenta e genérica paga caro; quem entrega experiência boa paga menos pelo mesmo lugar. É o Índice de Qualidade funcionando. Por isso a nossa conversa sobre Ads começa sempre pela base: anúncio bom em cima de site ruim é dinheiro vazando.",
       "E existe um mito que precisa morrer: médico pode anunciar no Google, sim, dentro das regras do CFM. Sem promessa de resultado, sem antes-e-depois, sem sensacionalismo. Quem domina essas regras anuncia com tranquilidade enquanto o concorrente tem anúncio reprovado.",
+      "Só que o CFM não é a única régua. O Google tem política própria de saúde: anúncio que cita medicamento de prescrição, ou tratamento que ele considera sem comprovação, é reprovado ou tem a entrega limitada. O texto que passa no Manual de Publicidade Médica ainda precisa passar no Google, e escrever para as duas réguas ao mesmo tempo é parte do trabalho, não um detalhe de revisão.",
+      "Nem toda campanha serve à saúde do mesmo jeito. A Rede de Pesquisa é onde está quem digitou a especialidade e a cidade, e é por ela que a conta começa. A Performance Max espalha o anúncio por Pesquisa, Maps, YouTube e sites parceiros de uma vez e decide sozinha onde aparecer; por isso atrai clique de robô, e clique de robô contado como contato ensina a campanha a procurar mais robô. Nos sites que a gente cuida, o botão de WhatsApp passa por uma confirmação antes de abrir a conversa, e só essa confirmação conta como resultado.",
+      "E tem o mapa. Muita gente escolhe médico pelo Google Maps, e o anúncio aparece ali quando a campanha está ligada ao Perfil da Empresa da clínica. Isso só ajuda com o perfil em ordem: endereço, horário, telefone e avaliações atualizados. Campanha boa apontando para um perfil abandonado leva o paciente até a informação errada.",
     ],
     como: [
       { t: "Palavra-chave por intenção real", d: "Especialidade × procedimento × cidade: a gente persegue a busca de quem está procurando atendimento, não curiosidade genérica." },
@@ -98,6 +105,10 @@ export const CARTAS: Carta[] = [
       { q: "Em quanto tempo aparecem pacientes?", a: "Cliques chegam no primeiro dia; a otimização fina, que barateia e qualifica, leva algumas semanas de dados. É rápido, mas não é mágico." },
       { q: "Quanto devo investir por mês?", a: "Depende da especialidade e da cidade: o custo por clique de uma cirurgia plástica em capital é outro mundo em relação a uma clínica de interior. Na conversa, calculamos o piso realista pro seu caso antes de você gastar um real." },
       { q: "Por que meu custo por clique está caro hoje?", a: "Na nossa experiência, a causa mais comum não é o lance: é a página de destino lenta ou genérica derrubando o Índice de Qualidade. Arruma a base, o leilão muda de figura." },
+      { q: "Google Ads ou SEO: por onde começar?", a: "Depende da pressa e da base. O Google Ads traz contato a partir do primeiro dia; o SEO leva meses para render, mas continua rendendo sem pagar por clique. Quase sempre os dois andam juntos: o anúncio cobre o tempo que o site leva para subir na busca orgânica, e o site bem feito barateia o anúncio." },
+      { q: "Performance Max funciona para médico?", a: "Pode funcionar, com cuidado. Ela distribui o anúncio por vários lugares do Google e decide sozinha onde aparecer, então precisa de uma medição de resultado que robô não consiga imitar. Sem isso, a campanha aprende a buscar clique barato, e não paciente." },
+      { q: "Por que meu anúncio foi reprovado?", a: "Em saúde, os motivos costumam ser três: promessa de resultado ou antes-e-depois, que ferem o CFM; menção a medicamento de prescrição ou a tratamento que o Google considera sem comprovação, que fere a política do próprio Google; e página de destino com problema, lenta ou fora do ar. Os dois primeiros se resolvem no texto; o terceiro, no site." },
+      { q: "Como sei se o anúncio virou consulta?", a: "Cada contato que vem do anúncio (WhatsApp, ligação ou formulário) é medido na própria campanha e aparece no RizzoOS. A consulta acontece na sua recepção, então conferir com a sua equipe o que virou agenda faz parte da gestão: é isso que diz qual palavra-chave merece mais verba." },
     ],
     waText: "Olá! Li sobre Google Ads no site da agência e quero conversar sobre a minha clínica.",
   },
