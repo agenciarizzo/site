@@ -48,47 +48,24 @@ export function wa(text: string): string {
 export const PROPOSTA_URL = "https://app.agenciarizzo.com.br/proposta";
 
 /**
- * Onde o portão registra o par `{código → gclid}` (CRM_PLUGADO_MAPA §3, Trilho A.4).
+ * O código curto da conversa (rizzo-os → `docs/CRM_CODIGO_CURTO_MAPA.md` §5.9, 2026-12-11).
  *
- * VAZIO = DESLIGADO, e isso é de propósito: sem endpoint, o código NÃO entra na
- * mensagem. Código que ninguém consegue resolver é pior que código nenhum — a
- * secretária digitaria caractere à toa e o médico veria ruído na própria frase.
- * No dia que a edge subir, é só setar a env var; nenhum deploy do site precisa
- * mudar de forma.
+ * Toda conversa que sai do portão termina em `(ref: XXXX)`, de QUALQUER origem: o
+ * portão pede o código à edge `crm-click-ref` do RizzoOS no gesto humano, e o
+ * comercial cola o código no lead (o app troca pelo clique do Google, ou grava a
+ * origem). O gclid inteiro nunca mais viaja na mensagem.
  *
- * Não é segredo (roda no navegador, como o GA4): a edge é pública por desenho,
- * igual à `client-door`. O que ela grava não é PII — é um código opaco e um
- * identificador de clique que o próprio Google devolveu na URL.
+ * Os dois NÃO são segredo (rizzo-os → `CRM_CODIGO_CURTO_MAPA.md` §2.3): rodam no
+ * navegador, como o GA4. A edge é pública por desenho e só emite código pra cliente
+ * com `crm.short_ref` ligado no banco (a AR, desde a F3 de 10/12).
+ *
+ * Saíram daqui o `ORIGEM_MODO` ("gclid" mandava o clique cru) e o `ORIGEM_ENDPOINT`
+ * (o modo "codigo" sorteava `AR-XXXXX` no navegador e mandava um corpo que nenhuma
+ * edge entendia). As env vars `NEXT_PUBLIC_ORIGEM_*` da Vercel deixaram de ser lidas
+ * (PARKING.md).
  */
-export const ORIGEM_ENDPOINT = process.env.NEXT_PUBLIC_ORIGEM_ENDPOINT ?? "";
-
-/**
- * COMO o identificador viaja na mensagem. Os dois modos existem porque as duas
- * pontas são diferentes, não porque um é melhor (dono, 2026-09-17):
- *
- *  • "codigo" — manda AR-XXXXX e registra o par no ORIGEM_ENDPOINT. Mensagem
- *    limpa, 8 caracteres. Só funciona onde EXISTE backend pra resolver o par —
- *    aqui existe. Exige ORIGEM_ENDPOINT, senão cai em desligado.
- *
- *  • "gclid" — manda o identificador cru. AUTO-CONTIDO: carrega o próprio dado,
- *    não precisa de endpoint, de tabela de tradução nem de backend. É o modo dos
- *    SITES DE CLIENTE, que não têm onde guardar par nenhum — e é por isso que o
- *    RizzoOS tem que aceitar os dois na mesma caixa.
- *
- *  • vazio — desligado: nada entra na mensagem.
- *
- * O custo do modo "gclid", declarado: são ~90 caracteres visíveis na mensagem
- * que o médico ainda pode apagar antes de enviar. O que ele NÃO tem é erro de
- * transcrição, porque a secretária copia, não digita.
- */
-//
-// LIGADO em "gclid" desde 2026-10-01 (pedido do cliente: "para a conversa do WhatsApp
-// chegar com gclid"). Medido antes de ligar: o modo "codigo" não tem onde resolver o
-// par AR-XXXXX (nenhuma edge do RizzoOS registra `{código → gclid}`), então ligar
-// "codigo" seria mandar código que ninguém consegue traduzir, que é o pior dos três.
-// O "gclid" é auto-contido. Visitante sem clique de anúncio continua sem linha extra.
-// A env var segue mandando: `NEXT_PUBLIC_ORIGEM_MODO=""` na Vercel desliga sem deploy.
-export const ORIGEM_MODO = process.env.NEXT_PUBLIC_ORIGEM_MODO ?? "gclid";
+export const AR_CLIENT_ID = "02b597e2-69b6-4fd3-b281-d0e867d01a4a";
+export const CRM_CLICK_REF_URL = "https://dpxcrdzgouqusvyqjivl.supabase.co/functions/v1/crm-click-ref";
 
 export const ENDERECO = "Rua Barão do Rio Branco, 531, sala 101 · Anápolis/GO";
 export const CNPJ = "15.728.480/0001-89";

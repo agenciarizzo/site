@@ -9,6 +9,22 @@ Aberto em 2026-08-23, na entrega **F1 · SEO técnico** (rizzo-os →
 
 ---
 
+## [CC-AR] O código curto entrou no lugar do gclid na mensagem (2026-12-11)
+
+- **O que mudou:** a conversa do portão termina em `(ref: XXXX)` de qualquer origem,
+  com o código nascido no banco do RizzoOS (edge `crm-click-ref`). Saíram o modo
+  `gclid` (o clique cru na última linha, desde 01/10) e o modo `codigo` (sorteava
+  `AR-XXXXX` no navegador). Mapa: rizzo-os → `docs/CRM_CODIGO_CURTO_MAPA.md` §5.9.
+- **Sobra, 1 linha, sem pressa:** se existirem na Vercel (projeto `ar`), as env vars
+  `NEXT_PUBLIC_ORIGEM_MODO` e `NEXT_PUBLIC_ORIGEM_ENDPOINT` podem ser apagadas: o código
+  não as lê mais (o `checar-origem.mjs` reprova o build se voltarem a ser lidas).
+- **Decisão registrada:** quem chegou por anúncio ANTES desta troca e volta depois
+  dela sai sem o clique antigo (a captura nova não herda o `ar_gclid` da medição). O
+  AR não teve lead com clique do Google nos 30 dias antes (rizzo-os §5.9.1): não
+  valeu o código de herança.
+
+---
+
 ## [K-11] Os 4 vídeos da casa sem página própria (régua "um vídeo, uma página")
 
 - **Estado (30/11):** o site não declara `VideoObject` em lugar nenhum (o

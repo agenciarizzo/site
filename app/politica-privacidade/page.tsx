@@ -119,6 +119,12 @@ export default function PrivacidadePage() {
               conversa quando você clica no WhatsApp, inclusive se isso acontecer numa visita posterior. Não é cookie, fica no seu aparelho e você pode apagar a qualquer
               momento limpando os dados do site no navegador.
             </p>
+            <p>
+              Para a conversa chegar com um código curto (veja "Quando você clica no WhatsApp"), guardamos também, em{" "}
+              <code>ar_origem_v2</code>, por onde você chegou (anúncio, Instagram, Google Maps ou o próprio site), a
+              página de chegada, um número aleatório que identifica a visita e, depois do clique no WhatsApp, o código
+              curto. Vale por 90 dias. Se você recusou os cookies no aviso, nada é guardado aqui.
+            </p>
 
             <h3 className="legal-h3">6 · O texto que abre a conversa</h3>
             <p>
@@ -180,14 +186,16 @@ export default function PrivacidadePage() {
             <h2 className="sec">Quando você clica no WhatsApp</h2>
             <p>
               Antes de abrir a conversa aparece uma tela pedindo que você confirme que é uma pessoa. Ela existe para
-              proteger o atendimento de mensagens automáticas. Não há desafio, não há captcha e nenhum outro serviço
-              recebe dado seu nesse passo: é um clique de confirmação, e nada além dele é registrado.
+              proteger o atendimento de mensagens automáticas. Não há desafio, não há captcha e nenhum serviço de
+              terceiros recebe dado seu nesse passo: é um clique de confirmação.
             </p>
             <p>
-              O clique abre uma conversa no WhatsApp com um texto já escrito, que indica de qual página você veio. Se
-              você chegou por um anúncio do Google, o texto leva também, sozinho na última linha, o identificador desse
-              clique (o mesmo do item 5), para sabermos qual anúncio trouxe a conversa. Você vê esse texto antes de
-              enviar e pode apagar a linha, se preferir. A partir daí a conversa acontece dentro do WhatsApp, sob a política de privacidade da Meta, e o que você
+              O clique abre uma conversa no WhatsApp com um texto já escrito, que indica de qual página você veio. Na
+              última linha, sozinho, vai um código curto, que nos diz por onde você chegou: algo como{" "}
+              <code>(ref: K7M4)</code>. Para criar esse código, o clique envia ao nosso sistema de atendimento a origem
+              guardada no item 5 (e, se você veio de um anúncio do Google, o identificador desse clique, que fica do
+              nosso lado e não vai na mensagem). Se você recusou os cookies no aviso, nada é enviado e o texto diz só
+              que você veio pelo site. Você vê esse texto antes de enviar e pode apagar a linha, se preferir. A partir daí a conversa acontece dentro do WhatsApp, sob a política de privacidade da Meta, e o que você
               escrever ali fica no nosso histórico de atendimento pelo tempo em que a relação comercial exigir. Você
               pode pedir a exclusão desse histórico pelo mesmo canal.
             </p>
