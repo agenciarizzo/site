@@ -28,118 +28,145 @@
 // nó disparam na ordem de registro: quando a medição procura `a[href*="wa.me"]`, o
 // `href` e o `data-origem` já foram escritos aqui.
 import { CHAVE_ORIGEM, CHAVE_ORIGEM_PAGINA, ROTA_PORTAO, WA_PADRAO } from "@/lib/nav";
-import { ORIGEM_ENDPOINT, ORIGEM_MODO } from "@/lib/site";
+import { AR_CLIENT_ID, CRM_CLICK_REF_URL } from "@/lib/site";
+import { ORIGEM_WHATSAPP_JS } from "@/lib/origemWhatsapp.inline";
 
-// O CÓDIGO DA ORIGEM (quando ORIGEM_MODO = "codigo"), explicado aqui fora pra
-// não viajar no HTML de toda página:
-// Base32 de Crockford: 32 símbolos EXATOS, então 256 divide redondo e não há
-// viés de módulo. Sem I, L, O e U, justamente os que a secretária erraria ao
-// transcrever; quem resolve do outro lado normaliza I e L para 1 e O para 0
-// antes de buscar, que é a regra do Crockford. 5 símbolos = 33,5 milhões de
-// combinações, e a busca só varre os últimos 90 dias (a janela do gclid), então
-// colisão não é problema real.
+// O CÓDIGO CURTO DA CONVERSA (2026-12-11 · rizzo-os → docs/CRM_CODIGO_CURTO_MAPA.md §5.9),
+// explicado aqui fora pra não viajar no HTML de toda página:
 //
-// Por que um CÓDIGO e não o gclid inteiro: gclid tem ~90 caracteres aleatórios.
-// Na mensagem ele vira uma parede de lixo que o médico apaga antes de enviar, e
-// na mão da secretária vira erro de transcrição que o Google rejeita calado.
-// (Os dois modos e o desligado: lib/site.ts, ORIGEM_MODO.)
+// Toda conversa termina em `(ref: XXXX)`, de QUALQUER origem (Google, Meta, bio do
+// Instagram, Maps, direta). O código NASCE NO BANCO: no gesto humano ("Sou uma pessoa"),
+// o portão pede à edge `crm-click-ref` (corpo v2, `text/plain`, teto de 1,5 s) e só
+// então monta o destino. A regra de qual origem, qual marca e qual corpo é o NÚCLEO DO
+// KIT DA CASA (`lib/origemWhatsapp.ts`, cópia literal, testada no build), embutido
+// aqui pelo `lib/origemWhatsapp.inline.ts` (gerado; `scripts/checar-origem.mjs`).
 //
-// MODO "gclid":
-// Auto-contido: vai o identificador CRU, sozinho na última linha. Sem
-// rótulo de propósito: assim um duplo-clique seleciona o valor inteiro e a
-// secretária copia em vez de digitar. Visitante orgânico não tem
-// identificador nenhum: nesse caso não entra nada.
+//  · Edge ok → `(ref: XXXX)`. Edge fora, lenta ou resposta torta → o Google sai SEM
+//    marca (o clique longo NUNCA vai na mensagem) e as outras origens saem com o
+//    rótulo `(via …)` do kit.
+//  · Recusar no aviso de cookies (`ar_consent` = `v3:denied`, ou a escolha antiga
+//    `localStorage.ar_consent` = `denied`, a mesma leitura da Medicao) → nada é
+//    guardado, ZERO chamada à edge, e a mensagem sai `(via site)`.
+//  · A atribuição (`ar_origem_v2` no localStorage) é capturada em TODA página, no
+//    parse, e vale o último toque com sinal por 90 dias (`guardarAtribuicao` do kit).
+//    Captura própria, e não a da Medicao, porque esta precisa do toque e da página e
+//    tem de rodar em preview também.
+//  · O código volta pro lado do toque que o pediu (`mesmoToque`): o mesmo visitante
+//    não ganha um 2º código ao voltar ao portão.
+//
+// Saíram: o modo "gclid" (o clique cru na última linha, ligado de 01/10 a 11/12) e o
+// modo "codigo" (sorteava `AR-XXXXX` no navegador e mandava um corpo que nenhuma edge
+// entendia).
 const GESTO = `
 (function(){
   var PADRAO = ${JSON.stringify(WA_PADRAO)};
-  var ENDPOINT = ${JSON.stringify(ORIGEM_ENDPOINT)};
-  var MODO = ${JSON.stringify(ORIGEM_MODO)};
+  var CLIENTE = ${JSON.stringify(AR_CLIENT_ID)};
+  var EDGE = ${JSON.stringify(CRM_CLICK_REF_URL)};
+  var CHAVE = 'ar_origem_v2';
+  var OW;
+  try { OW = (${ORIGEM_WHATSAPP_JS})(); } catch(e) { OW = null; }
 
-  // Monta o destino do #ar-zap desta visita. Cada entrada no portão desenha um
-  // elemento novo, sem href: o href presente é o sinal de que esta visita já montou.
-  function montar(a){
-    if (a.getAttribute('href')) return;
+  function recusou(){
+    try{
+      var m = document.cookie.match(/(?:^|;\\s*)ar_consent=([^;]*)/);
+      var v = m ? decodeURIComponent(m[1]) : '';
+      if (v === 'v3:denied') return true;
+      if (v === 'v3:granted') return false;
+    }catch(e){}
+    try{ return localStorage.getItem('ar_consent') === 'denied'; }catch(e){ return false; }
+  }
+  function ler(){
+    try{
+      var r = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+      return r && r.params && typeof r.capturedAt === 'number' ? r : null;
+    }catch(e){ return null; }
+  }
+  function gravar(a){
+    try{ if (a) localStorage.setItem(CHAVE, JSON.stringify(a)); else localStorage.removeItem(CHAVE); }catch(e){}
+  }
+
+  // A captura: toda página, no parse. Quem recusou não tem nada guardado.
+  if (OW) {
+    try{
+      if (recusou()) gravar(null);
+      else {
+        var q = new URLSearchParams(window.location.search), chegou = {};
+        ['gclid','gbraid','wbraid','fbclid','utm_source','utm_medium','utm_campaign'].forEach(function(k){
+          var v = q.get(k);
+          if (v) chegou[k] = v;
+        });
+        gravar(OW.guardarAtribuicao(ler(), chegou, Date.now(), { toque: OW.novoToque(), pagina: window.location.pathname }));
+      }
+    }catch(e){}
+  }
+
+  // O pedido à edge: o código, ou null em qualquer falha (fora do ar, 4xx/5xx, > 1,5 s).
+  function pedir(corpo){
+    return new Promise(function(ok){
+      var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      var prazo = setTimeout(function(){ if (ctl) ctl.abort(); ok(null); }, 1500);
+      try{
+        fetch(EDGE, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(corpo), signal: ctl ? ctl.signal : undefined })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(j){ clearTimeout(prazo); ok(j && typeof j.code === 'string' ? j.code : null); })
+          .catch(function(){ clearTimeout(prazo); ok(null); });
+      }catch(e){ clearTimeout(prazo); ok(null); }
+    });
+  }
+
+  // Prepara o destino do #ar-zap desta visita (uma vez por elemento: cada entrada no
+  // portão desenha um novo, sem href).
+  function preparar(a){
+    if (a.__ar) return a.__ar;
     var texto = PADRAO;
-    var origem = '';
     try{
       var s = sessionStorage.getItem('${CHAVE_ORIGEM}');
       if (s) texto = s;
       var de = sessionStorage.getItem('${CHAVE_ORIGEM_PAGINA}');
-      if (de) { a.setAttribute('data-origem', de); origem = de; }
+      if (de) a.setAttribute('data-origem', de);
     }catch(e){}
-
-    var ids = {};
-    try{
-      ['gclid','gbraid','wbraid','fbclid'].forEach(function(k){
-        var v = localStorage.getItem('ar_'+k);
-        if (v) ids[k] = v;
-      });
-    }catch(e){}
-
-    // Código AR-XXXXX: o porquê do alfabeto e do tamanho está acima de GESTO.
-    var codigo = '';
-    if (MODO === 'codigo' && ENDPOINT) {
-      try{
-        var ALFA = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-        var b = new Uint8Array(5);
-        crypto.getRandomValues(b);
-        for (var i = 0; i < 5; i++) codigo += ALFA[b[i] % 32];
-        codigo = 'AR-' + codigo;
-        texto = texto + '\\n\\n' + codigo;
-      }catch(e){ codigo = ''; }
-    } else if (MODO === 'gclid') {
-      var cru = ids.gclid || ids.gbraid || ids.wbraid || '';
-      if (cru) texto = texto + '\\n\\n' + cru;
-    }
-
-    // O destino é MONTADO aqui, nunca servido: o host não existe na fonte.
-    a.href = ['https://', a.dataset.h, '.', a.dataset.t, '/', a.dataset.n, '?text='].join('') + encodeURIComponent(texto);
-
-    if (codigo) {
-      a.setAttribute('data-codigo', codigo);
-      a.setAttribute('data-de', origem || '${ROTA_PORTAO}');
-      a.setAttribute('data-ids', JSON.stringify(ids));
-    }
+    var atrib = recusou() ? null : ler();
+    var marca = OW ? OW.resolverMarca(CLIENTE, atrib, pedir) : Promise.resolve({ marca: '(via site)', codigo: null });
+    a.__ar = marca.then(function(r){ return r; }, function(){ return { marca: '', codigo: null }; }).then(function(r){
+      if (r.codigo && atrib && OW) {
+        var agora = ler();
+        if (agora && !agora.codigo && OW.mesmoToque(agora, atrib)) { agora.codigo = r.codigo; gravar(agora); }
+      }
+      if (r.codigo) a.setAttribute('data-ref', r.codigo);
+      var final = r.marca ? texto + '\\n\\n' + r.marca : texto;
+      // O destino é MONTADO aqui, nunca servido: o host não existe na fonte.
+      a.href = ['https://', a.dataset.h, '.', a.dataset.t, '/', a.dataset.n, '?text='].join('') + encodeURIComponent(final);
+    });
+    return a.__ar;
   }
 
-  // O gesto único: marcou o selo, monta e segue o link no mesmo clique.
-  // requestAnimationFrame pra sair depois de o CSS revelar o botão.
+  // Abre a conversa uma vez, quando o destino ficar pronto.
+  function abrir(a){
+    preparar(a).then(function(){
+      if (a.__aberto) return;
+      a.__aberto = true;
+      requestAnimationFrame(function(){ a.click(); });
+    });
+  }
+
+  // O gesto único: marcou o selo, pede o código, monta e segue o link.
   document.addEventListener('change', function(e){
     var t = e.target;
     if (!t || t.id !== 'sou-pessoa' || !t.checked) return;
     var a = document.getElementById('ar-zap');
-    if (!a) return;
-    montar(a);
-    requestAnimationFrame(function(){ a.click(); });
+    if (a) abrir(a);
   }, true);
 
-  // O clique no link: garante a montagem (toque direto em "Abrir a conversa") e
-  // registra o par código→clique. O par viaja no CLIQUE, não no load: registrar
-  // antes seria gravar conversa que nunca aconteceu. keepalive porque a aba navega
-  // pro WhatsApp no mesmo gesto.
+  // Toque direto em "Abrir a conversa" antes de o destino ficar pronto: segura o
+  // clique e abre quando ficar. Com o href montado, o clique segue normal (e é ele
+  // que a Medicao conta como whatsapp_click).
   document.addEventListener('click', function(e){
     var alvo = e.target;
     if (!alvo || typeof alvo.closest !== 'function') return;
     var a = alvo.closest('#ar-zap');
-    if (!a) return;
-    montar(a);
-    var codigo = a.getAttribute('data-codigo');
-    if (!codigo || a.getAttribute('data-enviado')) return;
-    a.setAttribute('data-enviado', '1');
-    var corpo = { codigo: codigo, origem: a.getAttribute('data-de') || '${ROTA_PORTAO}' };
-    try{
-      var ids = JSON.parse(a.getAttribute('data-ids') || '{}');
-      Object.keys(ids).forEach(function(k){ corpo[k] = ids[k]; });
-    }catch(err){}
-    try{
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(corpo),
-        keepalive: true,
-        mode: 'cors',
-      }).catch(function(){});
-    }catch(err){}
+    if (!a || a.getAttribute('href')) return;
+    e.preventDefault();
+    abrir(a);
   }, true);
 })();
 `;
