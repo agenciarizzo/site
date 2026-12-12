@@ -154,9 +154,12 @@ export const CIDADES: Cidade[] = [
     cidade: "Goiânia",
     uf: "GO",
     // O `%s | Agência Rizzo` do layout completa o título — não repetir a marca aqui.
-    titulo: "Marketing médico em Goiânia",
+    // 2026-12-12 (bulk export do Search Console, 9 e 10/12): "marketing médico
+    // (em) goiânia" era respondido pela HOME (posição 10 a 14) e esta página quase
+    // não aparecia. Mesma receita de Brasília (10/12): "Agência" no título.
+    titulo: "Agência de Marketing Médico em Goiânia",
     descricao:
-      "Marketing médico em Goiânia: como fazemos médicos e clínicas serem encontrados por bairro, por procedimento e pelas IAs, com site rápido, busca local e anúncio dentro do CFM.",
+      "Agência de marketing médico em Goiânia: médicos e clínicas encontrados por bairro, por procedimento e pelas IAs, com site rápido, busca local e anúncio dentro do CFM.",
     head: ["Marketing médico", "em Goiânia.", "De perto faz diferença."],
     sobrancelha: "Marketing para clínicas e hospitais em Goiânia e no interior de Goiás",
     unidade: "no seu setor",
