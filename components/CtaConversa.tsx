@@ -50,6 +50,9 @@ export type CtaConversaProps = {
   whats?: string;
   /** id do H2 (o `aria-labelledby` da seção). Protótipo: `h-cta`. */
   id?: string;
+  /** Qual porta vai na frente. Padrão: o WhatsApp. "proposta" (dono, 2026-12-13): as
+   *  landings de cidade, que recebem Ads (rizzo-os → DIAGNOSTICO_COMERCIAL_AR_MAPA §2.4). */
+  principal?: "whatsapp" | "proposta";
 };
 
 export function CtaConversa({
@@ -58,7 +61,37 @@ export function CtaConversa({
   whats = CTA_FINAL.whats,
   proposta = CTA_FINAL.proposta,
   id = "h-cta",
+  principal = "whatsapp",
 }: CtaConversaProps) {
+  const propostaPrimeiro = principal === "proposta";
+  // Porta principal = botão cheio, vem primeiro; a outra, em linha, um degrau abaixo.
+  const cheio = "cta-conversa-btn cta-conversa-cheio";
+  const linha = "cta-conversa-btn cta-conversa-linha";
+  const blocoWhats = (
+    <div>
+      {/* O WhatsApp, SEMPRE pelo portão (rizzo-os → SITE_MANIFESTO_MAPA §52);
+          `data-wa` = o texto que a conversa abre. */}
+      <Link className={propostaPrimeiro ? linha : cheio} href={ROTA_PORTAO} data-wa={waText}>
+        <span className="cta-conversa-zap">
+          <IconeWhats />
+        </span>
+        {CTA_WHATSAPP_FALAR}
+      </Link>
+      <p>{whats}</p>
+      {/* O formulário, em tom de apoio (§53 do mapa): pra quem não usa WhatsApp. */}
+      {FORMULARIO_ATIVO && (
+        <p className="cta-conversa-form">
+          <Link href={ROTA_FORMULARIO}>{CTA_FORMULARIO} →</Link>
+        </p>
+      )}
+    </div>
+  );
+  const blocoProposta = (
+    <div>
+      <PortaProposta className={propostaPrimeiro ? cheio : linha} />
+      <p>{proposta}</p>
+    </div>
+  );
   return (
     <section className="cta-conversa" aria-labelledby={id} data-topo="escuro">
       <div className="cta-conversa-forma" aria-hidden />
@@ -66,28 +99,17 @@ export function CtaConversa({
         {titulo}
       </h2>
       <div className="cta-conversa-grade">
-        <div>
-          {/* Porta única (rizzo-os → SITE_MANIFESTO_MAPA §52): o WhatsApp do
-              Mateus, pelo portão; `data-wa` = o texto que a conversa abre. */}
-          <Link className="cta-conversa-btn cta-conversa-cheio" href={ROTA_PORTAO} data-wa={waText}>
-            <span className="cta-conversa-zap">
-              <IconeWhats />
-            </span>
-            {CTA_WHATSAPP_FALAR}
-          </Link>
-          <p>{whats}</p>
-          {/* A 2ª porta, em tom de apoio (§53 do mapa): pra quem não usa WhatsApp. */}
-          {FORMULARIO_ATIVO && (
-            <p className="cta-conversa-form">
-              <Link href={ROTA_FORMULARIO}>{CTA_FORMULARIO} →</Link>
-            </p>
-          )}
-        </div>
-        {/* A porta secundária (2026-12-03): a proposta no app, um degrau abaixo. */}
-        <div>
-          <PortaProposta className="cta-conversa-btn cta-conversa-linha" />
-          <p>{proposta}</p>
-        </div>
+        {propostaPrimeiro ? (
+          <>
+            {blocoProposta}
+            {blocoWhats}
+          </>
+        ) : (
+          <>
+            {blocoWhats}
+            {blocoProposta}
+          </>
+        )}
       </div>
     </section>
   );

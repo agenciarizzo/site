@@ -308,11 +308,12 @@ export function Vinheta({ waText }: { waText: string }) {
           {VINHETA.antes} <span className="ouro">{VINHETA.acento}</span>
         </h2>
         <div className="vinheta-acoes">
-          {/* A porta principal: o WhatsApp do Mateus, pelo portão. Ao lado, a secundária (2026-12-03). */}
-          <Link className="btn" href={ROTA_PORTAO} data-wa={waText}>
+          {/* A porta principal é a proposta (dono, 2026-12-13: o padrão da home de 2022, rizzo-os →
+              DIAGNOSTICO_COMERCIAL_AR_MAPA §2.4). O WhatsApp, pelo portão, vem um degrau abaixo. */}
+          <PortaProposta className="btn" />
+          <Link className="vinheta-zap" href={ROTA_PORTAO} data-wa={waText}>
             Falar no WhatsApp <span aria-hidden>→</span>
           </Link>
-          <PortaProposta className="vinheta-zap" />
         </div>
       </div>
     </section>

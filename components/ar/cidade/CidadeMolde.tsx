@@ -37,7 +37,7 @@ import { Motor } from "@/components/ar/home/Motor";
 import { CtaConversa } from "@/components/CtaConversa";
 import { tweaksDe } from "@/lib/tweaks.mjs";
 import { SITE_URL, ORG_REF } from "@/lib/site";
-import { VINHETA } from "@/content/landing-v3";
+import { VINHETA, CTA_FINAL_PROPOSTA } from "@/content/landing-v3";
 import type { Cidade } from "@/content/cidades";
 import { resolverCenas } from "@/lib/portfolio-moldura";
 import { PORTFOLIO_MODO } from "@/content/home";
@@ -146,7 +146,13 @@ export function CidadeMolde({ c }: { c: Cidade }) {
       <PortfolioPraca pecas={pecas} cenas={cenas} usadas={usadas} local={local} rotulo={a.rotulo} cidade={c.cidade} />
       <FaqPraca c={c} />
       <QuandoNao c={c} />
-      <CtaConversa waText={c.waText} />
+      <CtaConversa
+        waText={c.waText}
+        principal="proposta"
+        titulo={`${CTA_FINAL_PROPOSTA.titulo} ${CTA_FINAL_PROPOSTA.acento}`}
+        proposta={CTA_FINAL_PROPOSTA.proposta}
+        whats={CTA_FINAL_PROPOSTA.whats}
+      />
       <Rodape waText={c.waText} />
       <Motor cenas={cenas.map((k) => k.pos)} focos={cenas.map((k) => k.foco)} modo={PORTFOLIO_MODO} />
     </div>

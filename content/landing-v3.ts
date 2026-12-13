@@ -568,6 +568,17 @@ export const CTA_FINAL = {
   proposta: "Prefere montar sozinho? Escolha os serviços e receba a proposta da sua clínica, a qualquer hora.",
 };
 
+// O fecho quando a PROPOSTA é a porta principal (dono, 2026-12-13): a home e as
+// landings de cidade, as páginas que recebem Ads. É o padrão da home de 2022, o
+// auge dos leads (rizzo-os → docs/DIAGNOSTICO_COMERCIAL_AR_MAPA.md §2.4). O
+// `CTA_FINAL` acima segue valendo pras outras páginas.
+export const CTA_FINAL_PROPOSTA = {
+  titulo: "Vamos montar a proposta da sua clínica?",
+  acento: "Você escolhe os serviços e recebe na hora.",
+  proposta: "Escolha os serviços e receba a proposta da sua clínica, a qualquer hora.",
+  whats: "Prefere conversar antes? São 15 minutos no WhatsApp, sem compromisso.",
+};
+
 /* ─────────────────────────────────────────── RizzoOS e portfólio da praça ── */
 
 /**

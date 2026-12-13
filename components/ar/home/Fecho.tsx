@@ -13,7 +13,7 @@ import { PortaProposta } from "@/components/PortaProposta";
 import Image from "next/image";
 import { ITEM_ATALHOS, ITEM_BLOG, ROTA_PORTAO, ROTAS_SO_WHATSAPP } from "@/lib/nav";
 import { IconesSociais } from "@/components/athos/IconesSociais";
-import { FAQ, CTA_FINAL } from "@/content/landing-v3";
+import { FAQ, CTA_FINAL_PROPOSTA as CTA_FINAL } from "@/content/landing-v3";
 import { RODAPE, ESPECIALIDADES_HOME } from "@/content/home";
 import { CARTAS_SEGMENTO } from "@/content/cartas";
 import { CIDADES } from "@/content/cidades";
@@ -51,17 +51,18 @@ export function CtaFinal({ waText }: { waText: string }) {
       <h2 id="h-cta" className="h2" data-reveal>
         {CTA_FINAL.titulo} {CTA_FINAL.acento}
       </h2>
-      {/* A porta principal é o WhatsApp do Mateus; a secundária (2026-12-03) é a proposta no app. */}
+      {/* A porta principal é a proposta no app (dono, 2026-12-13, rizzo-os →
+          DIAGNOSTICO_COMERCIAL_AR_MAPA §2.4); o WhatsApp, pelo portão, um degrau abaixo. */}
       <div className="cta-grade">
         <div>
-          <Link className="btn cta-escuro" href={ROTA_PORTAO} data-wa={waText}>
+          <PortaProposta className="btn cta-escuro" />
+          <p>{CTA_FINAL.proposta}</p>
+        </div>
+        <div>
+          <Link className="btn-linha" href={ROTA_PORTAO} data-wa={waText}>
             Falar no WhatsApp <span aria-hidden>→</span>
           </Link>
           <p>{CTA_FINAL.whats}</p>
-        </div>
-        <div>
-          <PortaProposta className="btn-linha" />
-          <p>{CTA_FINAL.proposta}</p>
         </div>
       </div>
     </section>
