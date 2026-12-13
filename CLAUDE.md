@@ -77,7 +77,12 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    barra fixa do celular, topo Athos) e no item amarelo do menu aberto, a proposta é
    a pílula/botão e o WhatsApp vira **ícone** redondo, sempre pelo portão (dono,
    2026-12-03). **No corpo** (heróis, chamadas, fechos, rodapés) o WhatsApp segue
-   como botão principal e a proposta fica um degrau abaixo. As rotas de
+   como botão principal e a proposta fica um degrau abaixo, **salvo na home e nas
+   landings de cidade** (as páginas que recebem Ads): lá a proposta é o botão
+   principal e o WhatsApp vem um degrau abaixo, sempre pelo portão (dono, 2026-12-13:
+   a home de 2022, o auge dos leads, tinha a proposta como porta, e a queda de
+   nov/2023 começa na troca desse formulário; rizzo-os →
+   `DIAGNOSTICO_COMERCIAL_AR_MAPA.md` §2.4). As rotas de
    `ROTAS_SO_WHATSAPP` (`lib/nav.ts`, hoje a rede hospitalar, D12, e, desde
    2026-12-07, clínicas e consultórios: as duas landings B2B da Pesquisa, rizzo-os →
    `AQUISICAO_AR_MAPA.md` §15.6) não têm proposta nenhuma: lá a pílula volta a ser o

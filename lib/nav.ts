@@ -9,8 +9,11 @@
 // (desde 2026-12-07; antes, o 6600 do Mateus, que virou concierge), e ela passa
 // OBRIGATORIAMENTE pelo portão. Porta única de 2026-11-19 a 2026-12-03 (§52);
 // em 2026-12-03 o dono trouxe de volta o "Montar proposta" (o qualificador do
-// app, `PROPOSTA_URL`) como porta SECUNDÁRIA: link de apoio ao lado do
-// WhatsApp, nunca no lugar dele. O preço continua só no app: a tabela de
+// app, `PROPOSTA_URL`) como porta SECUNDÁRIA, ao lado do WhatsApp. Em
+// 2026-12-13 o dono pôs a proposta como PRINCIPAL no corpo da home e das
+// landings de cidade (as páginas do Ads): é o padrão de 2022, quando o
+// formulário de proposta trazia ~50 pedidos/mês (rizzo-os →
+// DIAGNOSTICO_COMERCIAL_AR_MAPA §2.4). O preço continua só no app: a tabela de
 // Pacotes, "preço aberto" e "calculadora" seguem fora do site, e
 // `scripts/checar-porta-unica.mjs` reprova o build se voltarem.
 //

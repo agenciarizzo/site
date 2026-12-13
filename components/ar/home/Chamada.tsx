@@ -28,11 +28,12 @@ export function Chamada({ texto, waText }: { texto: string; waText: string }) {
           {texto}
         </p>
         <div className="chamada-portas">
-          {/* A porta principal: o WhatsApp do Mateus, pelo portão. Ao lado, a secundária (2026-12-03). */}
-          <Link className="btn" href={ROTA_PORTAO} data-wa={waText}>
+          {/* A porta principal é a proposta (dono, 2026-12-13: o padrão da home de 2022, rizzo-os →
+              DIAGNOSTICO_COMERCIAL_AR_MAPA §2.4). O WhatsApp, pelo portão, vem um degrau abaixo. */}
+          <PortaProposta className="btn" />
+          <Link className="chamada-zap" href={ROTA_PORTAO} data-wa={waText}>
             Falar no WhatsApp <span aria-hidden>→</span>
           </Link>
-          <PortaProposta className="chamada-zap" />
         </div>
       </div>
     </section>
