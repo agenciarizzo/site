@@ -1,0 +1,96 @@
+/* Linha da AR no portfólio B2B (visual.linhaCss do clientes/AR.json). Não é molde: é a gramática do site da agência
+   (repo agenciarizzo/site, app/home-diagonal.css e app/globals.css) sobre o mecanismo do portfolio.css.
+   O que separa da BB, regra a regra (docs/AR_PORTFOLIO_AGENCIA_MAPA.md §6-1):
+   · papel #F4EFE6 / #FBF9F3 e tinta #16130E; o escuro é o CHUMBO #323C46 (o navy só no bloco RizzoOS, A4);
+   · Geist 700 com tracking −0,035em no título, e o termo de acento em peso 300 (o `.leve` do site), nunca itálico;
+   · rótulo Geist 800 em caixa alta, cinza (A11: teal é acento raro), número de lâmina e fonte em JetBrains Mono;
+   · número grande em peso 800 com −0,04em (`.pfa-numeros` do /portfolio);
+   · cartão sem canto, em grade com rejunte de 1 px (`.serv-grade`); botão amarelo como FUNDO de CTA, nunca texto
+     amarelo sobre papel (A2); o pano de azulejo vem do motor (extras.css), nunca desenhado aqui;
+   · marinho do SBH (#211261) só no cartão da parceria. */
+
+:root{--ar-amarelo:#FFD200;--ar-teal:#0097A7;--ar-navy:#0F172A;--ar-sbh:#211261;--ar-cinza:#4B5560;--f-mono:'JetBrains Mono',ui-monospace,monospace}
+.pf-body{background:var(--c-fundo);color:var(--c-tinta)}
+
+/* tipo: o título é Geist 700 apertado; o acento é peso 300, mesma cor */
+.pf h1,.pf h2,.pf h3{font-family:var(--f-titulo);font-weight:700;letter-spacing:-.035em;line-height:1}
+.pf h3{letter-spacing:-.02em;line-height:1.15}
+:where(.pf-body) em,.pf-profundo em,.pf-capa h1 em{font-family:var(--f-titulo);font-style:normal;font-weight:300;color:inherit}
+.pf h2{color:var(--c-tinta)}
+.pf p{color:#3A3628}
+
+/* rótulo: Geist 800 em caixa alta, cinza, sem filete nem nó (o filete é da BB) */
+.olho{font:800 12px/1.4 var(--f-texto);letter-spacing:.14em;color:var(--c-tinta)}
+.olho:before,.olho:after{display:none}
+.pf-num{font-family:var(--f-mono);font-weight:400;letter-spacing:0;color:var(--ar-cinza)}
+.pf-num i{font-style:normal}
+.pf-fontes,.pf-dados small{font-family:var(--f-mono)!important;letter-spacing:0!important}
+
+/* escuro = chumbo; no escuro o texto é papel e o acento, o amarelo do site */
+.pf-profundo{background:var(--c-escuro)}
+.pf-profundo:before{display:none}
+.pf-profundo .olho{color:var(--c-osso)}
+.pf-profundo .pf-num{color:color-mix(in srgb,var(--c-osso) 72%,transparent)}
+.pf-profundo h2,.pf-profundo h3{color:var(--c-osso)}
+.pf-profundo p{color:color-mix(in srgb,var(--c-osso) 86%,transparent)}
+
+/* topo: marca em papel, botões em pílula como os do site (o amarelo é FUNDO, a letra é chumbo) */
+.pf-topo .pf-marca{background:color-mix(in srgb,var(--c-claro) 92%,transparent);border-radius:999px;padding:9px 16px;width:170px}
+.pf-btn-topo{font:700 13px var(--f-texto);letter-spacing:.02em;text-transform:none;border-radius:999px;border:1.5px solid var(--c-escuro);background:color-mix(in srgb,var(--c-claro) 92%,transparent);color:var(--c-escuro)}
+.pf-btn-topo.cheio{background:var(--ar-amarelo);border-color:var(--ar-amarelo);color:var(--c-escuro)}
+
+/* capa em PAPEL (a BB abre no escuro com foto): logo, título grande, pano no alto */
+.pf-capa{background:var(--c-fundo);color:var(--c-tinta);padding-top:clamp(56px,7.4vw,108px)}
+.pf-capa-txt{text-align:left;width:min(1180px,100% - 36px);padding:clamp(110px,14vh,150px) 0 90px}
+.pf-capa .pf-logo{width:min(300px,62vw);height:auto;margin:0 0 34px}
+.pf-capa h1{color:var(--c-tinta);font-size:clamp(32px,8.4vw,124px);letter-spacing:-.045em;line-height:.95;max-width:none}
+.pf-capa p{color:#3A3628;margin:28px 0 0;max-width:52ch;font-size:clamp(17px,1.5vw,20px)}
+.pf-publico{justify-content:flex-start}
+.pf-publico li{border:1.5px solid var(--c-escuro);color:var(--c-escuro);font:600 14px var(--f-texto);letter-spacing:0}
+.pf-desce{color:var(--c-escuro);font-weight:700;letter-spacing:.02em;text-transform:none}
+
+/* números da carteira: peso 800, apertado, em rejunte */
+.pf-dados b{font-family:var(--f-titulo);font-weight:800;letter-spacing:-.04em;color:var(--c-tinta)}
+.pf-dados li{border-top:2px solid var(--c-escuro)}
+.pf-dados span{color:#3A3628}
+.pf-dados small{color:var(--ar-cinza)}
+
+/* cartões: sem canto, rejunte de 1 px em papel sobre o chumbo, número em mono amarelo */
+.pf-cards{background:color-mix(in srgb,var(--c-osso) 26%,transparent);border-color:color-mix(in srgb,var(--c-osso) 26%,transparent)}
+.pf-cards li{background:var(--c-escuro)}
+.pf-cards .pf-card-num{font-family:var(--f-mono);font-size:13px;color:var(--ar-amarelo)}
+.pf-cards h3{color:var(--c-osso)}
+
+/* o bloco RizzoOS é o único navy da página (A4) */
+#rizzoos,#rizzoos .pf-cards li{background:var(--ar-navy)}
+/* o cartão do SBH leva o marinho do parceiro, só ele */
+#parceiros .pf-cards li:nth-child(4){background:var(--ar-sbh)}
+
+/* destaque e fatos: sem a bolinha da BB, um quadrado de azulejo */
+.pf-fatos li:before{border:0;border-radius:0;background:var(--ar-teal);width:8px;height:8px}
+.pf-fatos b{font-weight:800;letter-spacing:-.02em}
+.pf-midia{border-radius:0}
+.pf-midia img{border-radius:0}
+.pf-midia figcaption{font-family:var(--f-mono);font-size:12px;color:var(--ar-cinza)}
+
+/* mural e peças: rejunte em chumbo claro, legenda do site */
+.pf-logos{background:color-mix(in srgb,var(--c-escuro) 22%,transparent);border-color:color-mix(in srgb,var(--c-escuro) 22%,transparent)}
+.pf-pecas figure{border-radius:0}
+.pf-pecas p span{font-family:var(--f-mono);font-size:11.5px;letter-spacing:0}
+.pf-pecas-link a{color:var(--c-tinta)}
+
+/* contato: o botão é o amarelo do site, a letra é chumbo; o pano fecha a lâmina embaixo */
+.pf-contato{padding-bottom:clamp(40px,6vw,90px)}
+.pf-btn{background:var(--ar-amarelo);color:var(--c-escuro);font:700 15px var(--f-texto);letter-spacing:0;text-transform:none;border-radius:999px}
+.pf-btn.vazado{background:transparent;color:var(--c-osso);border:1.5px solid var(--c-osso)}
+.pf-linhas dt{font-family:var(--f-mono);letter-spacing:0;text-transform:none}
+.pf-qr{border-radius:0;background:var(--c-claro)}
+.pf-qr figcaption{color:var(--c-tinta)}
+
+@media print{
+  .pf-capa{padding-top:13mm}
+  .pf-capa-txt{padding:0}
+  .pf-capa h1{font-size:64px;max-width:none}
+  .pf-btn-topo{display:none}
+}
+.pf-profundo .pf-pano{background:var(--c-fundo)} /* o pano no chumbo do contato: assenta numa faixa de papel (no chumbo ele sumia) */

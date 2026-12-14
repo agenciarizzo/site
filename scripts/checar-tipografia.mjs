@@ -68,6 +68,11 @@ const EXCECAO_HANDOFF = [
   "app/page.tsx",
   "components/ar/",
   "components/CidadeLandingV3.tsx",
+  // A apresentação da agência (/apresentacao) é HTML estático GERADO no rizzo-os
+  // (scaffold/portfolio-b2b, molde dos portfólios B2B): a escala tipográfica é a
+  // do molde, provada lá (provar.mjs), e o arquivo não é editado à mão aqui.
+  // rizzo-os → docs/AR_PORTFOLIO_AGENCIA_MAPA.md §11.
+  "public/apresentacao/",
 ];
 const foraDaEscala = (arquivo) => {
   const rel = relative(raiz, arquivo).split(sep).join("/");

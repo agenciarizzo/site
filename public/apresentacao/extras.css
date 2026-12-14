@@ -1,0 +1,51 @@
+/* Portfólio B2B · extras do molde (opt-in, AR 14/12/2026).
+   Só desce na página que usa um tipo novo (`logos`, `pecas`) ou a faixa `visual.pano`: o portfolio.css segue o mesmo
+   arquivo, e AG, CV, BB e IM regeram iguais. Mecanismo, não linha: a gramática de cada cliente mora no linhas/<SIGLA>.css. */
+
+/* faixa de azulejo (motor athosPatterns.js, verbatim): fica presa à borda da lâmina */
+.pf-pano{position:absolute;left:0;right:0;height:clamp(56px,7.4vw,108px);pointer-events:none;overflow:hidden}
+.pf-pano-topo{top:0}
+.pf-pano-base{bottom:0}
+.pf-pano>div{width:max(100%,1100px)!important}
+
+/* mural de logos: grade com rejunte de 1px, cada logo centrado na célula */
+.pf-logos{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:1px;background:color-mix(in srgb,var(--c-tinta) 18%,transparent);border:1px solid color-mix(in srgb,var(--c-tinta) 18%,transparent)}
+.pf-logos li{background:var(--c-claro);display:grid;place-items:center;aspect-ratio:5/3;padding:14px 18px}
+.pf-logos img{max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain;filter:grayscale(1) contrast(1.05);opacity:.86}
+.pf-logos-nomes{margin:18px auto 0;max-width:80ch;font-size:15px;line-height:1.6;color:var(--c-tinta2)}
+
+/* amostra do acervo: peça inteira (contain), cliente e especialidade embaixo */
+.pf-pecas{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:18px;text-align:left}
+.pf-pecas figure{margin:0;aspect-ratio:4/5;background:var(--c-claro);display:grid;place-items:center;overflow:hidden;border:1px solid color-mix(in srgb,var(--c-tinta) 14%,transparent)}
+.pf-pecas figure img,.pf-pecas figure video{width:100%;height:100%;object-fit:contain}
+.pf-pecas p{margin:10px 0 0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35}
+.pf-pecas p b{font-weight:600;color:var(--c-tinta)}
+.pf-pecas p span{color:var(--c-tinta2);font-size:13px}
+.pf-pecas-link{margin-top:26px}
+.pf-pecas-link a{color:var(--c-tinta);font-weight:600;text-underline-offset:4px}
+
+@media (max-width:1100px){
+  .pf-logos{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pf-pecas{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .pf-logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pf-logos li{padding:10px}
+  .pf-logos img{max-height:40px}
+  .pf-pecas{gap:12px}
+  .pf-pecas p{font-size:13px}
+  .pf-pecas p span{font-size:12px}
+}
+
+@media print{
+  .pf-pano{display:none!important}
+  .pf-logos{grid-template-columns:repeat(var(--cols-p,6),minmax(0,1fr))!important;margin-top:12px;background:#bbb!important;border-color:#bbb!important}
+  .pf-logos li{background:#fff!important;padding:6px 10px;aspect-ratio:auto;height:19mm}
+  .pf-logos img{max-height:13mm;opacity:1}
+  .pf-logos-nomes{font-size:11px!important;margin-top:8px}
+  .pf-pecas{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px;margin-top:10px}
+  .pf-pecas figure{aspect-ratio:auto;height:52mm;background:#fff!important;border-color:#bbb!important}
+  .pf-pecas p{margin-top:4px;font-size:10.5px!important}
+  .pf-pecas p span{font-size:10px!important}
+  .pf-pecas-link{margin-top:8px;font-size:11px!important}
+}

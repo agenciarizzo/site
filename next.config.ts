@@ -172,6 +172,12 @@ const nextConfig: NextConfig = {
       ...CURINGAS.map(({ de, para }) => r(de, para)),
     ];
   },
+  // A apresentação da agência (portfólio B2B, gerado no rizzo-os em scaffold/portfolio-b2b) é HTML estático em
+  // public/apresentacao/: o rewrite serve /apresentacao sem a barra e sem o index.html na URL. Fora do sitemap; a página
+  // já nasce noindex.
+  async rewrites() {
+    return [{ source: "/apresentacao", destination: "/apresentacao/index.html" }];
+  },
 };
 
 export default nextConfig;
