@@ -13,3 +13,7 @@ export function tileHtml(t: { bg: string; rot: number }): string;
 export function pano(patternId: string, cores: string[], escala: string, seed: number, cols: number, rows: number, opts?: { fundo?: string }): string;
 export function panoContinuo(patternId: string, cores: string[], escala: string, seed: number, nLaminas: number, opts?: { cols?: number; rows?: number; fundo?: string }): string[];
 export function fieldJanelas(patternId: string, cores: string[], seed: number, cols: number, rows: number, nLaminas: number): { bg: string; rot: number }[][];
+// Linhas da Agência (2026-12-16, rizzo-os → docs/AR_LINHA_ATHOS_NOVA_MAPA.md): bloco à parte do PATTERNS, só a /apresentacao.
+export const TONS_RELEVO: { creme: string; quente: string; branco: string; sombra: string };
+export const LINHAS: { id: string; linha: string; name: string; motivo: string; maxCores: number }[];
+export function linhaValida(id: string, cores: string[]): boolean;
