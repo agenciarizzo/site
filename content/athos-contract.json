@@ -45,6 +45,12 @@
   {"id": "faixa-quadrado", "num": "19", "name": "Faixa & quadradinho", "motivo": "diagonal + quadrado solto", "max_cores": 2}
  ],
  "patterns_nota": "01–08 = panos compostos da galeria; 09–16 = motivos soltos do vocabulário (geometria das lâminas da exploração). 17–19 = motivos das fotos de Athos Bulcão (seta escalonada, onda de quartos, faixa & quadradinho), autorados no Claude Design e trazidos pelo handoff design_handoff_home_brasilia/ em 2026-09-13 (SITE_MANIFESTO_MAPA.md §44.21). Paleta = a da agência: navy #0F172A, teal #0097A7, cinza #323C46, gold #F0A400, tangerina #E8930A, amarelo #FFD200.",
+ "linhas": [
+  { "id": "positivo-negativo", "linha": "1", "name": "Positivo e negativo", "motivo": "disco e meia-lua, ora cor no papel, ora papel na cor", "max_cores": 1 },
+  { "id": "linha-continua", "linha": "3", "name": "Linha contínua", "motivo": "arco que liga o meio de duas bordas", "max_cores": 1 },
+  { "id": "relevo", "linha": "4", "name": "Relevo", "motivo": "ponta de diamante em luz e sombra", "max_cores": 0 }
+ ],
+ "linhas_nota": "Linhas da Agência (2026-12-16, AR_LINHA_ATHOS_NOVA_MAPA.md): as linhas 1, 3 e 4 da prancha aprovada pelo Raphael. Alcance (D2): só a /apresentacao da agência; nenhuma página do site, post ou e-mail usa. Ficam FORA de patterns (e do PATTERNS do motor) porque quem itera a biblioteca (sorteio de faixa do site, header, vídeos, checar-panos) trocaria a faixa de quem já está no ar. O relevo ignora as cores (max_cores 0): usa os TONS_RELEVO do motor, e o tom de sombra #DED7C6 mora só nele (D3), fora da paleta.",
  "pano_meta": {
   "desc": "Toda peça com azulejo declara o pano por metadado — a arte é derivável, nunca desenhada à mão.",
   "shape": { "pattern": "id da biblioteca", "cores": "1–2 hex da paleta.motivo", "escala": "longe|medio|perto", "seed": "inteiro (reproduz o acaso)", "posicao": "topo|rodape|lateral|fundo", "janela": "opcional — índice no pano contínuo (carrossel longo)" }
