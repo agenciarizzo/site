@@ -193,18 +193,24 @@ export async function montar(sec, { final = false } = {}) {
       const o = Math.min(liso(r.de - 0.55, r.de - 0.15, u), 1 - liso(r.ate + 0.15, r.ate + 0.55, u));
       const fora = q.z > 1 || Math.abs(q.x) > 1.05 || Math.abs(q.y) > 1.05;
       el.style.opacity = fora ? 0 : o.toFixed(2);
-      el.style.transform = `translate(${((q.x + 1) / 2 * W + (r.dx || 0)).toFixed(1)}px,${((1 - q.y) / 2 * H + (r.dy || 0)).toFixed(1)}px)`; // dx/dy: afasta rótulos vizinhos
+      // rótulo que cruza a borda encosta dentro da tela, e nenhum passa por baixo da barra do topo (64 px) (no celular em pé, Ceilândia e Santa Maria saíam cortados na IM)
+      const meia = (el._w || (el._w = el.offsetWidth)) / 2, x = Math.min(W - meia - 6, Math.max(meia + 6, (q.x + 1) / 2 * W + (r.dx || 0)));
+      el.style.transform = `translate(${x.toFixed(1)}px,${Math.max(64, (1 - q.y) / 2 * H + (r.dy || 0)).toFixed(1)}px)`; // dx/dy: afasta rótulos vizinhos
     }
     const k = Math.round(u);
     if (k !== passoAtual) { passoAtual = k; sec.setAttribute('data-passo', k); lis.forEach((li, i) => { li.classList.toggle('agora', i === k); li.classList.toggle('on', i <= k); }); }
   }
 
+  // no celular, quanto o assunto sobe na tela (o cartão fica embaixo): 0,16 por padrão; a linha do cliente muda pela variável
+  // --c3d-vista-celular (IM, 16/12: só o título fica, no alto, e o assunto desce). Quem não declara não muda nada.
+  const vc = parseFloat(getComputedStyle(sec).getPropertyValue('--c3d-vista-celular'));
+  const vistaCelular = Number.isFinite(vc) ? vc : 0.16;
   function medir() {
     const w = tela.clientWidth, h = tela.clientHeight; R.setSize(w, h, false); cam.aspect = w / Math.max(1, h);
     estica = cam.aspect < 1 ? Math.pow(1 / cam.aspect, 0.55) : 1; // tela em pé: o quadro largo recua pra caber o mesmo chão
     // o assunto sai de baixo do cartão de texto: à direita no computador, mais alto no celular (o cartão fica embaixo)
     if (final) cam.clearViewOffset(); // o quadro final vai sem o cartão (impresso e reserva): assunto no centro
-    else if (w > 900) cam.setViewOffset(w, h, -w * 0.17, 0, w, h); else cam.setViewOffset(w, h, 0, h * 0.16, w, h);
+    else if (w > 900) cam.setViewOffset(w, h, -w * 0.17, 0, w, h); else cam.setViewOffset(w, h, 0, h * vistaCelular, w, h);
     cam.updateProjectionMatrix();
   }
   const alvoRol = () => { const r = sec.getBoundingClientRect(); return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight))) * (N - 1); };
@@ -228,6 +234,9 @@ export async function montar(sec, { final = false } = {}) {
     if (atual !== alvo) pedido = requestAnimationFrame(quadro);
   }
   const pedir = () => { if (!pedido) pedido = requestAnimationFrame(quadro); };
+  // a lâmina viva tem (passos + 1) telas de altura: com 5 passos ou mais, o IntersectionObserver da página (limiar 0,18 da área)
+  // nunca chega a marcar `vis` e o cabeçalho do cartão ficava invisível (IM, 16/12). Montou a cena, a lâmina está à vista.
+  sec.classList.add('vis');
   sec.classList.add('vivo3d'); // antes de medir: o palco muda de tamanho com a classe (o canvas saía esticado)
   medir();
   if (final) { desenhar(N - 1); sec.setAttribute('data-pronto', '1'); return; }
