@@ -87,6 +87,16 @@ da fase 2 — SEO programático por tags). Em divergência, o mapa vence.
    2026-12-07, clínicas e consultórios: as duas landings B2B da Pesquisa, rizzo-os →
    `AQUISICAO_AR_MAPA.md` §15.6) não têm proposta nenhuma: lá a pílula volta a ser o
    WhatsApp.
+   **Exceção declarada: a landing da campanha `/para-medicos`** (dono, 2026-12-17 ·
+   rizzo-os → `AR_LANDING_CAMPANHA_MAPA.md` §7, o molde da home de 2022): lá a ÚNICA
+   porta é a MONTAGEM da proposta, um formulário no herói que posta em
+   `/para-medicos/enviar` e grava o lead pela edge `proposta-entrada` do RizzoOS. Sem
+   WhatsApp no topo nem no corpo (o rodapé geral não muda). É a única página com
+   formulário de proposta embutido e com `<script>` próprio (os passos e a janela ao
+   sair, `components/ar/para-medicos/montagem.inline.ts`; sem JS o formulário funciona
+   inteiro). Conversão: `proposta_enviada`, contada em `/para-medicos/recebido` só
+   quando o servidor confirmou o envio; `montagem_inicio`, `montagem_passo`,
+   `montar_click` e `janela_sair` são passos de funil e não viram conversão.
    **Zero preço no site**: o preço mora só no app. Nem tabela de Pacotes/CHs, nem
    "preço aberto", nem "calculadora"; `scripts/checar-porta-unica.mjs` reprova o build.
    Registro único da porta + do menu do topo: **`lib/nav.ts`** — item de menu, rótulo

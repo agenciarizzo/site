@@ -1,24 +1,825 @@
-/* /para-medicos — só LAYOUT (tamanho e tracking de tipo vêm das classes da home,
-   `.dg .rot`, `.dg .h2`, `.dg .pilares`, e da escala do globals.css). */
+/* /para-medicos — a landing da campanha, refeita no molde de 2022 (rizzo-os →
+   docs/AR_LANDING_CAMPANHA_MAPA.md §7). Folha PRÓPRIA: a página não usa seção da
+   home, só os blocos recorrentes da linha `.dg` (`.rot`, `.h2`, `.btn`) e o rodapé.
+   Paleta e pesos são os da linha `.dg` (app/home-diagonal.css): papel, chumbo,
+   amarelo no botão, teal como acento raro. */
+
+.dg.pm [hidden] {
+  display: none !important;
+}
+.dg.pm {
+  scroll-behavior: smooth;
+}
+.dg.pm button {
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+.dg.pm button.btn {
+  border: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ── topo: logo + a pílula da proposta, sempre à mão ─────────────────────── */
+.dg .pm-topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px var(--lado);
+  background: var(--papel);
+  border-bottom: 1px solid var(--linha-bege);
+}
+.dg .pm-logo {
+  display: inline-flex;
+}
+.dg .pm-logo img {
+  height: 28px;
+  width: auto;
+}
+.dg .pm-topo-cta {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+/* ── herói: título curto + a montagem na 1ª dobra ────────────────────────── */
+.dg .pm-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  align-items: center;
+  gap: clamp(32px, 5vw, 88px);
+  padding: clamp(40px, 6vw, 88px) var(--lado) clamp(48px, 6vw, 96px);
+  background: var(--papel);
+}
+.dg .pm-hero-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 680px;
+}
+.dg .pm-hero h1 {
+  margin: 0;
+  font-weight: 200;
+  /* O corpo é medido pra o recorte ("de marketing médico.") caber numa linha só em
+     360, 390, 1024 e 1440: palavra órfã no H1 não vai ao ar. */
+  font-size: clamp(34px, 4.1vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--chumbo);
+}
+.dg .pm-hero h1 span {
+  display: block;
+  font-weight: 500;
+}
+.dg .pm-lede {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--cinza-texto);
+  max-width: 480px;
+  text-wrap: pretty;
+}
+
+/* O cartão da montagem: chumbo sobre o papel, pra ser a 1ª coisa que o olho acha. */
+.dg .pm-cartao {
+  scroll-margin-top: 84px;
+  background: var(--chumbo);
+  color: var(--papel);
+  border-radius: 20px;
+  padding: clamp(20px, 2.4vw, 32px);
+  box-shadow: 0 24px 60px -32px rgba(50, 60, 70, 0.55);
+}
+.dg .pm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.dg .pm-form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dg .pm-form legend,
+.dg .pm-pergunta {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--papel);
+  text-wrap: balance;
+}
+.dg .pm-form legend {
+  margin-bottom: 14px;
+  float: left;
+  width: 100%;
+}
+.dg .pm-form legend + * {
+  clear: both;
+}
+.dg .pm-so-leitor {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0 !important;
+}
+.dg .pm-form [data-so] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* O progresso só existe com JS (sem JS os 4 grupos aparecem juntos). */
+.dg .pm-prog {
+  display: none;
+}
+.dg .pm-form[data-js] .pm-prog {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bege-escuro);
+}
+.dg .pm-prog i {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(244, 239, 230, 0.18);
+  overflow: hidden;
+}
+.dg .pm-prog b {
+  display: block;
+  height: 100%;
+  width: 25%;
+  background: var(--amarelo);
+  transition: width 0.3s;
+}
+.dg .pm-form:not([data-js]) [data-vai] {
+  display: none;
+}
+.dg .pm-form:not([data-js]) fieldset + fieldset {
+  padding-top: 18px;
+  border-top: 1px solid rgba(244, 239, 230, 0.18);
+}
+.dg .pm-form:not([data-js]):has(input[name="tipo"][value="medico"]:checked) [data-so="clinica"],
+.dg .pm-form:not([data-js]):has(input[name="tipo"][value="clinica"]:checked) [data-so="medico"] {
+  display: none;
+}
+
+/* Passo 1: as duas opções, grandes, no polegar. */
+.dg .pm-opcoes {
+  display: grid;
+  gap: 10px;
+}
+.dg .pm-opcao {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.dg .pm-opcao input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.dg .pm-opcao span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--papel);
+  color: var(--chumbo);
+  font-size: 17px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.dg .pm-opcao span::after {
+  content: "→";
+  font-weight: 400;
+}
+.dg .pm-opcao:hover span,
+.dg .pm-opcao input:checked + span {
+  background: var(--amarelo);
+}
+.dg .pm-opcao input:focus-visible + span,
+.dg .pm-bloco input:focus-visible + span {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 3px;
+}
+
+/* Campos */
+.dg .pm-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bege);
+}
+.dg .pm-campo input,
+.dg .pm-campo select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background: var(--papel);
+  color: var(--chumbo);
+  font: inherit;
+  /* 16px: abaixo disso o iPhone dá zoom ao focar o campo */
+  font-size: 16px;
+  font-weight: 500;
+}
+.dg .pm-campo input::placeholder {
+  color: var(--cinza-neutro);
+}
+.dg .pm-campo input:focus,
+.dg .pm-campo select:focus {
+  outline: none;
+  border-color: var(--amarelo);
+  box-shadow: 0 0 0 3px rgba(255, 210, 0, 0.35);
+}
+.dg .pm-dupla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 10px;
+}
+.dg .pm-nota,
+.dg .pm-privacidade {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--bege-escuro);
+}
+.dg .pm-form legend + .pm-nota {
+  margin-top: -18px;
+}
+.dg .pm-privacidade a {
+  color: var(--papel);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Passo 4: os blocos */
+.dg .pm-blocos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dg .pm-blocos li {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dg .pm-blocos li:has(.pm-niveis):has(.pm-bloco input:checked) {
+  grid-column: 1 / -1;
+}
+.dg .pm-bloco {
+  position: relative;
+  display: block;
+  flex: 1;
+  cursor: pointer;
+}
+.dg .pm-bloco input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.dg .pm-bloco span {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 50px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(244, 239, 230, 0.35);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--papel);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.dg .pm-bloco span::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1.5px solid currentColor;
+}
+.dg .pm-bloco input:checked + span {
+  background: var(--amarelo);
+  border-color: var(--amarelo);
+  color: var(--chumbo);
+}
+.dg .pm-bloco input:checked + span::before {
+  background: var(--chumbo);
+  border-color: var(--chumbo);
+  box-shadow: inset 0 0 0 3px var(--amarelo);
+}
+.dg .pm-niveis {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 10px 4px 4px;
+}
+.dg .pm-blocos li:has(.pm-bloco input:checked) .pm-niveis {
+  display: flex;
+}
+.dg .pm-niveis label,
+.dg .pm-noticias {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--bege);
+  cursor: pointer;
+}
+.dg .pm-niveis input,
+.dg .pm-noticias input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--amarelo);
+}
+.dg .pm-isca {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Avisos: o de erro só aparece quando a rota devolve pra âncora dele. */
+.dg .pm-aviso {
+  display: none;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--papel);
+  color: var(--chumbo);
+  font-size: 14px;
+  font-weight: 600;
+  border-left: 4px solid var(--amarelo);
+  scroll-margin-top: 96px;
+}
+.dg .pm-aviso:target,
+.dg .pm-falta:not([hidden]) {
+  display: block;
+}
+
+.dg .pm-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+.dg .pm-volta {
+  background: none;
+  border: 0;
+  padding: 10px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bege);
+}
+.dg .pm-volta:hover {
+  color: var(--amarelo);
+}
+.dg .pm-cartao .btn:hover {
+  background: var(--papel);
+  color: var(--chumbo);
+}
+.dg .pm-enviar[aria-busy="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.dg .pm-form:not([data-js]) .pm-nav {
+  justify-content: flex-end;
+}
+
+/* ── faixa Athos + a tarja de fatos ──────────────────────────────────────── */
 .dg .pm-faixa {
   background: var(--papel);
 }
-.dg .pm-modo {
+.dg .pm-fatos {
+  list-style: none;
+  margin: 0;
+  padding: 22px var(--lado);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 36px;
+  background: var(--papel-claro);
+  border-bottom: 1px solid var(--linha-bege);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chumbo);
+}
+
+/* ── serviços com trabalhos reais ────────────────────────────────────────── */
+.dg .pm-servicos {
+  padding: clamp(56px, 7vw, 104px) 0 clamp(40px, 5vw, 72px);
+  background: var(--papel);
+}
+.dg .pm-servicos > .rot,
+.dg .pm-servicos > .h2 {
+  padding: 0 var(--lado);
+}
+.dg .pm-servicos > .h2 {
+  margin-top: 12px;
+  max-width: 18ch;
+}
+.dg .pm-cat {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.dg .pm-cat-cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  padding: 0 var(--lado);
+}
+.dg .pm-cat-cabeca h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--chumbo);
+  text-wrap: balance;
+}
+.dg .pm-cat-cabeca p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cinza-texto);
+  text-wrap: balance;
+}
+.dg .pm-trilho {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0 var(--lado) 14px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--lado);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bege-escuro) transparent;
+}
+.dg .pm-trilho:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+.dg .pm-trilho li {
+  flex: none;
+  scroll-snap-align: start;
+}
+.dg .pm-trilho figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dg .pm-trilho img,
+.dg .pm-trilho video {
+  display: block;
+  height: clamp(220px, 24vw, 320px);
+  width: auto;
+  max-width: 82vw;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 12px;
+  background: var(--bege);
+}
+.dg .pm-trilho figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 260px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--cinza-texto);
+}
+.dg .pm-trilho figcaption b {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--chumbo);
+}
+.dg .pm-completo {
+  margin: 28px 0 0;
+  padding: 0 var(--lado);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* A chamada com o botão da proposta (4 no corpo). */
+.dg .pm-chamada {
+  margin: clamp(36px, 4vw, 56px) var(--lado) 0;
+  padding: clamp(20px, 2.4vw, 28px) clamp(20px, 3vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  border-radius: 20px;
+  background: var(--chumbo);
+}
+.dg .pm-chamada p {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--papel);
+  text-wrap: balance;
+}
+.dg .pm-chamada .btn:hover,
+.dg .pm-fecho .btn:hover {
   background: var(--papel);
   color: var(--chumbo);
-  padding: 96px var(--lado) 112px;
 }
-.dg .pm-modo .h2 {
+
+/* ── quem procura ────────────────────────────────────────────────────────── */
+.dg .pm-quem {
+  padding: clamp(56px, 7vw, 104px) 0;
+  background: var(--papel-claro);
+}
+.dg .pm-quem > .rot,
+.dg .pm-quem > .h2 {
+  padding: 0 var(--lado);
+}
+.dg .pm-quem > .h2 {
   margin-top: 12px;
 }
-.dg .pm-pilares {
-  margin-top: 56px;
+.dg .pm-perfis {
+  list-style: none;
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  padding: 0 var(--lado);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(24px, 3vw, 48px);
 }
-.dg .pm-pilares li {
-  grid-column: span 6;
+.dg .pm-perfis li {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--linha-bege);
 }
+.dg .pm-perfis b {
+  flex: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--teal);
+  padding-top: 3px;
+}
+.dg .pm-perfis p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--chumbo);
+  text-wrap: balance;
+}
+
+/* ── selos ───────────────────────────────────────────────────────────────── */
+.dg .pm-selos {
+  padding: 40px var(--lado);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 40px;
+  background: var(--papel);
+}
+.dg .pm-selos ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 36px;
+}
+.dg .pm-selos a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--chumbo);
+}
+.dg .pm-selos a:hover {
+  color: var(--teal);
+}
+.dg .pm-selos img {
+  width: 96px;
+  height: 96px;
+}
+
+/* ── fecho ───────────────────────────────────────────────────────────────── */
+.dg .pm-fecho {
+  padding: clamp(56px, 7vw, 104px) var(--lado);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  background: var(--chumbo);
+}
+.dg .pm-fecho .h2 {
+  color: var(--papel);
+  max-width: 16ch;
+}
+
+/* ── a janela ao sair ────────────────────────────────────────────────────── */
+.dg .pm-sair {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  box-sizing: border-box;
+  width: min(520px, calc(100vw - 32px));
+  padding: 36px 32px 28px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--papel);
+  color: var(--chumbo);
+  box-shadow: 0 40px 100px -30px rgba(22, 19, 14, 0.6);
+}
+.dg .pm-sair::backdrop {
+  background: rgba(50, 60, 70, 0.72);
+}
+.dg .pm-sair p {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cinza-texto);
+}
+.dg .pm-sair .pm-sair-t {
+  margin: 0;
+  padding-right: 28px;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--chumbo);
+  text-wrap: balance;
+}
+.dg .pm-sair-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 16px;
+  color: var(--chumbo);
+}
+.dg .pm-sair-x:hover {
+  background: var(--bege);
+}
+.dg .pm-sair-acoes {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.dg .pm-sair .pm-volta {
+  color: var(--cinza-texto);
+}
+.dg .pm-sair .pm-volta:hover {
+  color: var(--chumbo);
+}
+
+/* ── a página do fim ─────────────────────────────────────────────────────── */
+.dg .pm-recebido {
+  min-height: 56svh;
+  padding: clamp(64px, 9vw, 128px) var(--lado);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 22px;
+  background: var(--papel);
+}
+.dg .pm-recebido h1 {
+  margin: 0;
+  font-weight: 200;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--chumbo);
+}
+.dg .pm-recebido p {
+  margin: 0;
+  max-width: 520px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--cinza-texto);
+}
+
+@media (min-width: 901px) and (max-width: 1180px) {
+  .dg .pm-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  }
+}
+
+/* ── telefone ────────────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .dg .pm-pilares li {
-    grid-column: 1 / -1;
+  .dg.pm {
+    --lado: 20px;
+  }
+  .dg .pm-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 22px;
+  }
+  .dg .pm-hero-texto {
+    gap: 12px;
+    display: contents;
+  }
+  .dg .pm-hero .rot {
+    order: 1;
+    font-size: 11px;
+  }
+  .dg .pm-hero h1 {
+    order: 2;
+    margin-top: -8px;
+    font-size: clamp(30px, 8.6vw, 44px);
+  }
+  .dg .pm-cartao {
+    order: 3;
+  }
+  /* No telefone o texto de apoio vem DEPOIS da montagem: a 1ª dobra é título + 1º passo. */
+  .dg .pm-lede {
+    order: 4;
+    font-size: 16px;
+  }
+  .dg .pm-perfis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dg .pm-fatos {
+    justify-content: flex-start;
+    gap: 6px 22px;
+    font-size: 12px;
+  }
+  .dg .pm-chamada {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .dg .pm-selos {
+    justify-content: flex-start;
+  }
+  .dg .pm-selos ul {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 420px) {
+  .dg .pm-bloco span {
+    font-size: 13px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .dg .pm-topo-cta {
+    padding: 9px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg.pm {
+    scroll-behavior: auto;
   }
 }

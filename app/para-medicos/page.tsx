@@ -1,42 +1,36 @@
 // /para-medicos — a LANDING DA CAMPANHA da AR (Google PMax + Meta).
-// rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md §3 A2.
+// rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md §7 (a refação de 2026-12-17).
 //
-// Por que é rota do Next e não uma cópia estática da /apresentacao: a
-// /apresentacao é HTML em public/ e não carrega a medição (components/Medicao.tsx,
-// que só o layout injeta). Landing de campanha sem a captura do gclid/fbclid/UTM
-// e sem o `proposta_click` perde a atribuição que paga a própria campanha (§2 do
-// mapa). Aqui a medição vem do layout, de graça.
+// O MOLDE é o da home de 2022, o auge dos leads (rizzo-os →
+// DIAGNOSTICO_COMERCIAL_AR_MAPA §2.4): uma porta só, a proposta, repetida; prova de
+// trabalho real por categoria; "quem procura"; janela ao sair. A porta deixou de ser
+// um link: a MONTAGEM mora no herói (o gesto do site da ON) e grava o lead pela edge
+// `proposta-entrada` do RizzoOS (rota do servidor em ./enviar/route.ts).
 //
-// A SEQUÊNCIA é a das lâminas da /apresentacao (capa → números → clientes →
-// peças → frentes → como trabalha → RizzoOS → quem faz → conversa), montada com
-// as seções que o site já tem (`components/ar/home/**`, importadas sem
-// alteração) e as peças próprias de `components/ar/para-medicos/`; as faixas da
-// Linha Athos nova moram em `lib/athos/panos.ts` (regra 2).
+// Não é a home de novo: nenhuma seção da home entra aqui, só o rodapé geral do site.
+// Sem WhatsApp no corpo (dono, 17/12): a única porta é a proposta.
 //
-// FORA DO GOOGLE (dono, 2026-12-16): noindex, fora do sitemap, canonical pra ela
-// mesma. A busca orgânica segue na home.
+// É rota do Next (e não HTML em public/) porque a medição vem do layout
+// (components/Medicao.tsx): a captura do gclid/fbclid/UTM é o que paga a campanha.
+//
+// FORA DO GOOGLE (dono, 2026-12-16): noindex, fora do sitemap, canonical pra ela mesma.
 import type { Metadata } from "next";
 import "../home-diagonal.css";
 import "@/components/ar/para-medicos/para-medicos.css";
-import { PORTFOLIO_MODO } from "@/content/home";
+import { HERO_PARA_MEDICOS, META_PARA_MEDICOS, ROTA_PARA_MEDICOS, WA_PARA_MEDICOS } from "@/content/para-medicos";
+import { Rodape } from "@/components/ar/home/Fecho";
 import {
-  CHAMADAS_PARA_MEDICOS,
-  HERO_PARA_MEDICOS,
-  META_PARA_MEDICOS,
-  ROTA_PARA_MEDICOS,
-  WA_PARA_MEDICOS,
-} from "@/content/para-medicos";
-import { Topo } from "@/components/ar/home/Topo";
-import { Autoridade, Clientes } from "@/components/ar/home/Prova";
-import { Servicos } from "@/components/ar/home/Oferta";
-import { Cases, Resultado } from "@/components/ar/home/Cases";
-import { RizzoOS } from "@/components/ar/home/RizzoOS";
-import { Depoimentos, Sobre } from "@/components/ar/home/Casa";
-import { PortfolioSites } from "@/components/ar/home/PortfolioSites";
-import { CtaFinal, Rodape } from "@/components/ar/home/Fecho";
-import { Chamada } from "@/components/ar/home/Chamada";
-import { Motor } from "@/components/ar/home/Motor";
-import { HeroCampanha, Faixa, ModoDeTrabalhar } from "@/components/ar/para-medicos/ParaMedicos";
+  Faixa,
+  Fatos,
+  FechoMontar,
+  HeroMontagem,
+  JanelaSair,
+  QuemProcura,
+  Selos,
+  Servicos,
+  TopoCampanha,
+} from "@/components/ar/para-medicos/ParaMedicos";
+import { MONTAGEM_JS } from "@/components/ar/para-medicos/montagem.inline";
 import { ogDaRota } from "@/lib/og-rota";
 import { PANOS_PARA_MEDICOS } from "@/lib/athos/panos";
 
@@ -53,30 +47,22 @@ export const metadata: Metadata = {
 };
 
 export default function ParaMedicos() {
-  const wa = WA_PARA_MEDICOS;
-  const c = CHAMADAS_PARA_MEDICOS;
   return (
-    <div className="dg">
-      <Topo waText={wa} rota={ROTA_PARA_MEDICOS} />
-      <HeroCampanha waText={wa} />
-      <Faixa qual="topo" />
-      <Autoridade />
-      <Clientes />
-      <PortfolioSites />
-      <Chamada texto={c.depoisDoPortfolio} waText={wa} />
-      <Servicos />
-      <ModoDeTrabalhar />
-      <Cases />
-      <Resultado />
-      <Chamada texto={c.depoisDosCases} waText={wa} />
-      <RizzoOS />
-      <Chamada texto={c.depoisDoRizzoOS} waText={wa} />
-      <Depoimentos />
-      <Sobre />
-      <Faixa qual="fecho" />
-      <CtaFinal waText={wa} />
-      <Rodape waText={wa} rota={ROTA_PARA_MEDICOS} />
-      <Motor cenas={[]} modo={PORTFOLIO_MODO} />
+    <div className="dg pm">
+      <TopoCampanha />
+      <main>
+        <HeroMontagem />
+        <Faixa qual="topo" />
+        <Fatos />
+        <Servicos />
+        <QuemProcura />
+        <Selos />
+        <Faixa qual="fecho" />
+        <FechoMontar />
+      </main>
+      <Rodape waText={WA_PARA_MEDICOS} rota={ROTA_PARA_MEDICOS} />
+      <JanelaSair />
+      <script dangerouslySetInnerHTML={{ __html: MONTAGEM_JS }} />
     </div>
   );
 }
