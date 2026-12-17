@@ -24,8 +24,8 @@
 // `.cid-met` do cidade-molde; só o que não existe lá mora em `sobre-molde.css`.
 // O resto é IMPORTADO sem alteração de `components/ar/home/**`.
 //
-// NENHUM NÚMERO novo: o 259 é o do site inteiro (S1, `/clientes`, home,
-// `lib/site.ts`) e os da tarja do pôster são os contados por `alcanceDaCasa()`.
+// NENHUM NÚMERO novo: o de casas é o do site inteiro, CALCULADO em `lib/casa.ts`
+// (S1, `/clientes`, home, `lib/site.ts`) e os da tarja do pôster são os contados por `alcanceDaCasa()`.
 //
 // DUAS PORTAS, zero `wa.me`: todo `waText` desta página é o `wa` que o
 // `page.tsx` passa, e `Topo`/`Rodape` leem a lista de porta única pela `rota`.
@@ -48,6 +48,7 @@ import { HeroMolde, PosterMolde } from "@/components/ar/carta/secoes";
 import { tweaksDe } from "@/lib/tweaks.mjs";
 import { alcanceDaCasa } from "@/lib/praca";
 import { ENDERECO } from "@/lib/site";
+import { CASAS } from "@/lib/casa";
 
 export interface PerguntaSobre {
   q: string;
@@ -144,7 +145,7 @@ export function SobreMolde({ faq, wa }: { faq: PerguntaSobre[]; wa: string }) {
             </h2>
           </div>
           <p className="cid-prosa">
-            A Agência Rizzo cuida do marketing de quem atua em saúde: médico individual, clínica ou rede hospitalar. Já são 259 médicos,
+            A Agência Rizzo cuida do marketing de quem atua em saúde: médico individual, clínica ou rede hospitalar. Já são {CASAS} médicos,
             clínicas e hospitais atendidos, por site e SEO, Google Ads, Meta Ads, redes sociais, vídeo e TV corporativa. Mídias diferentes,
             o mesmo objetivo: estrutura que traz paciente todo mês, não campanha avulsa que depende de sorte.
           </p>

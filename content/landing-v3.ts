@@ -21,6 +21,7 @@
 //  5. Case anonimizado leva asterisco e a nota do disclaimer (§44.12).
 
 import { CARTAS_MIDIA } from "./cartas";
+import { CASAS, ESTADOS } from "@/lib/casa";
 
 /* ────────────────────────────────────────────────────────────── serviços ─── */
 
@@ -394,7 +395,7 @@ export const SOBRE = {
   pilares: [
     { num: "01", t: "Especialização em saúde", d: "100% em marketing médico, com equipe de vivência hospitalar real e conhecimento do CFM." },
     { num: "02", t: "Rigor de hospital certificado", d: "O método vem de um hospital certificado ONA/ISO, onde o fundador foi gerente de comunicação, e a aprovação de conteúdo é em um toque no RizzoOS." },
-    { num: "03", t: "Resultados medidos", d: "259 médicos, clínicas e hospitais em 21 estados, com cases documentados conta a conta." },
+    { num: "03", t: "Resultados medidos", d: `${CASAS} médicos, clínicas e hospitais em ${ESTADOS} estados, com cases documentados conta a conta.` },
   ],
   link: { rotulo: "Sobre a agência Rizzo", href: "/sobre" },
 };
@@ -448,7 +449,7 @@ export const TIMELINE = [
   { ano: "2003", titulo: "Prêmio iBest", texto: "Categoria governo, pelo trabalho no CNPq." },
   { ano: "2007", titulo: "Hospital Daher", texto: "Gerente de comunicação; desde então, só saúde." },
   { ano: "2012", titulo: "Nasce a Agência Rizzo", texto: "" },
-  { ano: "2026", titulo: "259 clientes atendidos em 21 estados", texto: "" },
+  { ano: "2026", titulo: `${CASAS} clientes atendidos em ${ESTADOS} estados`, texto: "" },
 ];
 
 /* ─────────────────────────────────────────────────────────── clientes ────── */
@@ -469,7 +470,7 @@ export const CLIENTES_BLOCO = {
   antes: "Clínicas, médicos e hospitais que",
   acento: "confiam",
   depois: "na agência",
-  lede: "259 nomes reais desde 2012, de consultório a hospital.",
+  lede: `${CASAS} nomes reais desde 2012, de consultório a hospital.`,
   link: "Ver a lista completa de clientes",
 };
 
@@ -509,7 +510,7 @@ export type Atributo = { texto: string; href?: string };
 /** A tarja de atributos (01b). Números canônicos do §44.1; os selos linkados. */
 export const ATRIBUTOS: Atributo[] = [
   { texto: "Desde 2012" },
-  { texto: "259 médicos, clínicas e hospitais" },
+  { texto: `${CASAS} médicos, clínicas e hospitais` },
   { texto: "21 estados · 53 cidades" },
   { texto: "55 áreas na carteira" },
   ...SELOS.map((s) => ({ texto: s.rotulo, href: s.href })),

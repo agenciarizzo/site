@@ -13,6 +13,7 @@ import { ATRIBUTOS } from "@/content/landing-v3";
 import { CARTEIRA, OCULTOS } from "@/content/carteira";
 import { chave } from "@/content/portfolio";
 import { logoDe } from "@/lib/logos";
+import { CASAS } from "@/lib/casa";
 
 /**
  * "Remova por completo logos que não ficam boas em P&B" (cliente, 14/09) — e a
@@ -150,7 +151,7 @@ export function Clientes() {
           <h2 id="h-clientes" className="h2" data-reveal>
             Clínicas, médicos e hospitais que <span className="ouro">confiam</span> na agência
           </h2>
-          <p>259 nomes reais desde 2012, de consultório a hospital.</p>
+          <p>{CASAS} nomes reais desde 2012, de consultório a hospital.</p>
         </div>
         <div className="clientes-banda">
           <i className="clientes-filete" aria-hidden />

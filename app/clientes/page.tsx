@@ -43,6 +43,7 @@ import { logoDe } from "@/lib/logos";
 import { FATOS, SITE_URL } from "@/lib/site";
 import { ogDaRota } from "@/lib/og-rota";
 import { ROTA_PORTAO } from "@/lib/nav";
+import { CASAS, CIDADES, ESTADOS } from "@/lib/casa";
 
 export const metadata: Metadata = {
   title: "Clientes: médicos, clínicas e hospitais",
@@ -144,7 +145,7 @@ export default function ClientesPage() {
       <main>
         <section className="cli-lede" data-topo="escuro">
           <p>
-            São 259 médicos, clínicas e hospitais atendidos desde 2012, em 53 cidades de 21 estados, do consultório de um nome só
+            São {CASAS} médicos, clínicas e hospitais atendidos desde 2012, em {CIDADES} cidades de {ESTADOS} estados, do consultório de um nome só
             à rede hospitalar. As marcas vêm primeiro; a lista inteira, com praça e área, está logo abaixo. O trabalho que
             fizemos com cada um está no <Link href="/portfolio">portfólio</Link>.
           </p>
