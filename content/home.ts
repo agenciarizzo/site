@@ -25,6 +25,7 @@ import { CARTAS_MIDIA } from "./cartas";
 import { ESPECIALIDADES, rotaEspecialidade } from "./especialidades";
 import { SELOS } from "./landing-v3";
 import type { ModoPortfolio } from "@/lib/tweaks.mjs";
+import { CASAS, ESTADOS } from "@/lib/casa";
 
 /** Texto que abre a conversa quando a pessoa sai da home pelo portão. */
 export const WA_HOME = "Olá! Estava no site da agência e quero conversar sobre a minha clínica.";
@@ -208,7 +209,7 @@ export const SOBRE_HOME = {
   pilares: [
     { num: "01", t: "Especialização em saúde", d: "100% focados em marketing médico, com equipe de vivência hospitalar real e conhecimento profundo do CFM." },
     { num: "02", t: "Rigor de hospital certificado", d: "O método vem de um hospital certificado ONA/ISO, onde o fundador foi gerente de comunicação, e a aprovação de conteúdo é em um toque no RizzoOS." },
-    { num: "03", t: "Resultados medidos", d: "259 médicos, clínicas e hospitais em 21 estados, com cases documentados conta a conta." },
+    { num: "03", t: "Resultados medidos", d: `${CASAS} médicos, clínicas e hospitais em ${ESTADOS} estados, com cases documentados conta a conta.` },
   ],
   legenda: { nome: "Raphael Rizzo", cargo: "// fundador" },
 };

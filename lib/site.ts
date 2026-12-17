@@ -1,3 +1,5 @@
+import { CASAS, ESTADOS } from "@/lib/casa";
+
 // Constantes do site — contatos, WhatsApp por página, flags e schema.org base.
 
 // Host canônico = o que o servidor realmente devolve 200. Hoje o apex
@@ -81,7 +83,7 @@ export const SOCIAIS = [
 ] as const;
 
 export const FATOS =
-  "DESDE 2012 · 259 MÉDICOS, CLÍNICAS E HOSPITAIS · 21 ESTADOS · GOOGLE PARTNER · FUNDADOR VINDO DE HOSPITAL CERTIFICADO ONA/ISO · ANÁPOLIS/GO · ATUAÇÃO NACIONAL";
+  `DESDE 2012 · ${CASAS} MÉDICOS, CLÍNICAS E HOSPITAIS · ${ESTADOS} ESTADOS · GOOGLE PARTNER · FUNDADOR VINDO DE HOSPITAL CERTIFICADO ONA/ISO · ANÁPOLIS/GO · ATUAÇÃO NACIONAL`;
 
 /**
  * Organization schema — SEM aggregateRating fabricado (§12.3 do mapa: o
