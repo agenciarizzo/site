@@ -18,7 +18,7 @@
 // evitar), `quarto`/`leque`/`meia-lua` em 2 cada. Agora a distribuição é feita
 // de uma vez sobre a lista de rotas — continua derivada, continua sem tabela à
 // mão, mas nenhum motivo se repete enquanto houver motivo virgem na biblioteca.
-import { pano, panoContinuo, PATTERNS, coresValidas, byId, tiles, tileHtml } from "./athosPatterns";
+import { pano, panoContinuo, PATTERNS, coresValidas, byId, tiles, tileHtml, linhaValida } from "./athosPatterns";
 import { CARTAS } from "@/content/cartas";
 import { CIDADES } from "@/content/cidades";
 import { COMBOS } from "@/content/combos";
@@ -520,4 +520,22 @@ export function panoCidadeFaixa(t: { elemento: string; cores: string; seed: numb
   const usadas = cores.slice(0, max);
   assertA2(usadas, "papel", `faixa da cidade (${motivo})`);
   return campo(motivo, usadas, 907 + t.seed * 17 + cols, cols, rows);
+}
+
+/**
+ * LINHA ATHOS NOVA na landing /para-medicos (rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md
+ * §3 A2 e docs/AR_LINHA_ATHOS_NOVA_MAPA.md): a linha contínua chumbo no topo e o
+ * positivo e negativo teal no fecho, como na /apresentacao, com sementes PRÓPRIAS
+ * (cada página com o seu pano). As linhas não são motivos de `PATTERNS`: a validação
+ * é a `linhaValida` do motor (lança no build, como a A2 dos panos).
+ */
+export const PANOS_PARA_MEDICOS = {
+  topo: { motivo: "linha-continua", cores: [CINZA], escala: "longe", semente: 4731 },
+  fecho: { motivo: "positivo-negativo", cores: [TEAL], escala: "longe", semente: 4732 },
+} as const;
+
+export function panoLinhaParaMedicos(qual: keyof typeof PANOS_PARA_MEDICOS): string {
+  const p = PANOS_PARA_MEDICOS[qual];
+  if (!linhaValida(p.motivo, [...p.cores])) throw new Error(`Linha inválida na /para-medicos (${qual}): ${p.motivo} ${p.cores.join(",")}`);
+  return pano(p.motivo, [...p.cores], p.escala, p.semente, 20, 2);
 }

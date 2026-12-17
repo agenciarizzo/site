@@ -28,7 +28,11 @@ const FORA = new Set(["/_global-error", "/_not-found", "/404", "/500"]);
 const paginas = htmls
   .map((arquivo) => ({ arquivo, rota: rotaDe(arquivo) }))
   .filter((x) => !FORA.has(x.rota));
-const rotas = paginas.map((x) => x.rota);
+// Fora da MALHA como destino (dono, 2026-12-16 · rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md
+// §1-1): a landing da campanha é URL de anúncio, fora do Google e fora do rodapé-mapa,
+// pra não aparecer pra quem já está no site. Ela mesma segue obrigada a linkar todas.
+const FORA_DA_MALHA = new Set(["/para-medicos"]);
+const rotas = paginas.map((x) => x.rota).filter((r) => !FORA_DA_MALHA.has(r));
 
 let faltas = 0;
 for (const pag of paginas) {

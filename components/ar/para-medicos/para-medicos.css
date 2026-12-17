@@ -1,0 +1,24 @@
+/* /para-medicos — só LAYOUT (tamanho e tracking de tipo vêm das classes da home,
+   `.dg .rot`, `.dg .h2`, `.dg .pilares`, e da escala do globals.css). */
+.dg .pm-faixa {
+  background: var(--papel);
+}
+.dg .pm-modo {
+  background: var(--papel);
+  color: var(--chumbo);
+  padding: 96px var(--lado) 112px;
+}
+.dg .pm-modo .h2 {
+  margin-top: 12px;
+}
+.dg .pm-pilares {
+  margin-top: 56px;
+}
+.dg .pm-pilares li {
+  grid-column: span 6;
+}
+@media (max-width: 900px) {
+  .dg .pm-pilares li {
+    grid-column: 1 / -1;
+  }
+}

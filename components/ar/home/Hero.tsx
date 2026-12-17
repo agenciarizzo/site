@@ -15,7 +15,8 @@ import { ROTA_PORTAO } from "@/lib/nav";
 import { heroPecas } from "@/lib/ar/heroGeo.mjs";
 import { HERO } from "@/content/home";
 
-function Malha({ rows, classe }: { rows: number; classe: string }) {
+// Exportada pra landing /para-medicos usar a MESMA composição (rizzo-os → AR_LANDING_CAMPANHA_MAPA §3 A2).
+export function Malha({ rows, classe }: { rows: number; classe: string }) {
   const { pecas, cols } = heroPecas(HERO.tweaks, rows);
   return (
     <div
