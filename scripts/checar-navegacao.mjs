@@ -31,7 +31,9 @@ const paginas = htmls
 // Fora da MALHA como destino (dono, 2026-12-16 · rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md
 // §1-1): a landing da campanha é URL de anúncio, fora do Google e fora do rodapé-mapa,
 // pra não aparecer pra quem já está no site. Ela mesma segue obrigada a linkar todas.
-const FORA_DA_MALHA = new Set(["/para-medicos"]);
+// 2026-12-17: a página do fim da montagem (`/para-medicos/recebido`) só existe pra quem
+// enviou o formulário (mapa §7): mesma exceção, pelo mesmo motivo.
+const FORA_DA_MALHA = new Set(["/para-medicos", "/para-medicos/recebido"]);
 const rotas = paginas.map((x) => x.rota).filter((r) => !FORA_DA_MALHA.has(r));
 
 let faltas = 0;

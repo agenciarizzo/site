@@ -1,38 +1,72 @@
-// As peças PRÓPRIAS da landing /para-medicos (rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md §3 A2).
-// Todo o resto da página é importado sem alteração de `components/ar/home/**`.
+/* eslint-disable @next/next/no-img-element */
+// As peças da landing /para-medicos, REFEITA no molde de 2022 (rizzo-os →
+// docs/AR_LANDING_CAMPANHA_MAPA.md §7). Nada aqui vem da home: a 1ª versão importava
+// as seções dela e foi reprovada ("parece a home de novo"). Só o rodapé geral é o do
+// site (decisão do dono: o rodapé não muda).
 //
-// · HeroCampanha: as mesmas classes do herói da home (`.capa`, `.hero-*`), com o
-//   texto da campanha e a MESMA malha geométrica (`Malha`, exportada do herói). Porta principal = a proposta; o WhatsApp,
-//   pelo portão, um degrau abaixo (regra 4 do CLAUDE.md do site: página de Ads).
-// · Faixa: a linha contínua / o positivo e negativo, desenhados pelo MOTOR
-//   (`lib/athos/athosPatterns.js`, regra 2: nunca à mão), HTML estático.
-// · ModoDeTrabalhar: os 4 pilares da linha de 07/12, com a lista `.pilares` da home.
+// · TopoCampanha: logo + a pílula da proposta. Sem menu e sem WhatsApp (a única
+//   porta da página é a montagem).
+// · HeroMontagem: título curto + a MONTAGEM (Montagem.tsx) já na 1ª dobra.
+// · Faixa: a linha Athos nova, desenhada pelo MOTOR (regra 2: nunca à mão).
+// · Servicos: as categorias com trabalhos reais do acervo, um trilho por categoria.
+// · BotaoMontar / ChamadaMontar: o botão da proposta, 4 vezes no corpo.
+// · QuemProcura, Selos, FechoMontar, JanelaSair.
+//
+// SSG, zero "use client". O JS é um `<script>` cru (montagem.inline.ts), justificado lá.
+import Image from "next/image";
 import Link from "next/link";
-import { PortaProposta } from "@/components/PortaProposta";
-import { Malha } from "@/components/ar/home/Hero";
-import { ROTA_PORTAO } from "@/lib/nav";
+import { CTA_PROPOSTA } from "@/lib/nav";
 import { panoLinhaParaMedicos, PANOS_PARA_MEDICOS } from "@/lib/athos/panos";
-import { HERO_PARA_MEDICOS, MODO_PARA_MEDICOS } from "@/content/para-medicos";
+import { PORTFOLIO, type PecaPortfolio } from "@/content/portfolio";
+import { PORTFOLIO_SITES_HOME, PORTFOLIO_VIDEOS } from "@/content/home";
+import { SELOS } from "@/content/landing-v3";
+import {
+  ANCORA_MONTAR,
+  CHAMADAS_PARA_MEDICOS,
+  FATOS_PARA_MEDICOS,
+  HERO_PARA_MEDICOS,
+  JANELA_SAIR,
+  QUEM_PROCURA,
+  SELOS_PARA_MEDICOS,
+  SERVICOS_PARA_MEDICOS,
+  type CategoriaParaMedicos,
+} from "@/content/para-medicos";
+import { Montagem } from "./Montagem";
 
-export function HeroCampanha({ waText }: { waText: string }) {
+/** O botão da proposta no corpo: âncora pra montagem (nunca o link do app: a porta é aqui). */
+export function BotaoMontar({ lugar, className = "btn" }: { lugar: string; className?: string }) {
+  return (
+    <a className={className} href={`#${ANCORA_MONTAR}`} data-cta="montar" data-lugar={lugar}>
+      {CTA_PROPOSTA} <span aria-hidden>→</span>
+    </a>
+  );
+}
+
+export function TopoCampanha() {
+  return (
+    <header className="pm-topo">
+      <Link className="pm-logo" href="/" aria-label="Agência Rizzo, página inicial">
+        <Image src="/logo_horizontal.png" alt="Agência Rizzo, marketing médico digital" width={176} height={35} priority />
+      </Link>
+      <BotaoMontar lugar="topo" className="btn pm-topo-cta" />
+    </header>
+  );
+}
+
+export function HeroMontagem() {
   const h = HERO_PARA_MEDICOS;
   return (
-    <section className="capa pm-capa" aria-labelledby="h1" data-topo="escuro">
-      <div className="hero-texto">
+    <section className="pm-hero" aria-labelledby="h1">
+      <div className="pm-hero-texto">
         <p className="rot">{h.kicker}</p>
         <h1 id="h1">
           {h.titulo} <span>{h.destaque}</span>
         </h1>
-        <p className="hero-lede">{h.lede}</p>
-        <div className="hero-acoes">
-          <PortaProposta className="btn" />
-          <Link className="hero-zap" href={ROTA_PORTAO} data-wa={waText}>
-            Falar no WhatsApp <span aria-hidden>→</span>
-          </Link>
-        </div>
+        <p className="pm-lede">{h.lede}</p>
       </div>
-      <Malha rows={5} classe="geo-larga" />
-      <Malha rows={4} classe="geo-estreita" />
+      <div className="pm-cartao" id={ANCORA_MONTAR}>
+        <Montagem />
+      </div>
     </section>
   );
 }
@@ -42,25 +76,190 @@ export function Faixa({ qual }: { qual: keyof typeof PANOS_PARA_MEDICOS }) {
   return <div className="band pm-faixa" aria-hidden dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-export function ModoDeTrabalhar() {
-  const m = MODO_PARA_MEDICOS;
+export function Fatos() {
   return (
-    <section className="pm-modo" aria-labelledby="h-modo" data-topo="claro">
-      <p className="rot">{m.kicker}</p>
-      <h2 id="h-modo" className="h2" data-reveal>
-        {m.titulo}
+    <ul className="pm-fatos" aria-label="A Agência Rizzo em números">
+      {FATOS_PARA_MEDICOS.map((f) => (
+        <li key={f}>{f}</li>
+      ))}
+    </ul>
+  );
+}
+
+/* ───────────────────────────────────────── serviços com trabalhos reais ── */
+
+type Item =
+  | { tipo: "peca"; chave: string; p: PecaPortfolio }
+  | { tipo: "video"; chave: string; v: (typeof PORTFOLIO_VIDEOS)[string] };
+
+/**
+ * As peças de uma categoria, do acervo: as mais novas primeiro (o registro cresce
+ * pelo fim), uma por cliente antes de repetir casa. Sites começam pelos curados da
+ * home. Categoria sem peça quebra o build (§⚖️: seção de prova vazia não vai ao ar).
+ */
+function itensDa(cat: CategoriaParaMedicos): Item[] {
+  const max = SERVICOS_PARA_MEDICOS.porCategoria;
+  let pool = PORTFOLIO.filter((p) => cat.servicos.includes(p.servico)).reverse();
+  if (cat.sites) {
+    const curados = PORTFOLIO_SITES_HOME.pecas
+      .map((img) => PORTFOLIO.find((p) => p.imagem === img))
+      .filter((p): p is PecaPortfolio => Boolean(p));
+    pool = [...curados, ...pool.filter((p) => !curados.includes(p))];
+  }
+  const vistos = new Set<string>();
+  const primeira: PecaPortfolio[] = [];
+  const resto: PecaPortfolio[] = [];
+  for (const p of pool) {
+    (vistos.has(p.cliente) ? resto : primeira).push(p);
+    vistos.add(p.cliente);
+  }
+  const videos: Item[] = cat.videos
+    ? Object.entries(PORTFOLIO_VIDEOS).map(([id, v]) => ({ tipo: "video", chave: `video:${id}`, v }))
+    : [];
+  const pecas: Item[] = [...primeira, ...resto].map((p) => ({ tipo: "peca", chave: p.imagem, p }));
+  const itens = [...videos, ...pecas].slice(0, max);
+  if (itens.length < 3) throw new Error(`[para-medicos] categoria "${cat.id}" com ${itens.length} peça(s): mínimo 3`);
+  return itens;
+}
+
+function Trilho({ cat }: { cat: CategoriaParaMedicos }) {
+  const itens = itensDa(cat);
+  return (
+    <div className="pm-cat" id={`servico-${cat.id}`}>
+      <div className="pm-cat-cabeca">
+        <h3>{cat.titulo}</h3>
+        <p>{cat.linha}</p>
+      </div>
+      <ul className="pm-trilho" tabIndex={0} aria-label={`Trabalhos de ${cat.titulo}`}>
+        {itens.map((it) => {
+          const d = it.tipo === "peca" ? it.p : it.v;
+          return (
+            <li key={it.chave}>
+              <figure>
+                {it.tipo === "peca" ? (
+                  <img src={it.p.imagem} alt={it.p.alt} width={it.p.largura} height={it.p.altura} loading="lazy" decoding="async" />
+                ) : (
+                  <video muted loop playsInline controls preload="none" poster={it.v.poster} width={it.v.largura} height={it.v.altura} aria-label={it.v.alt}>
+                    {it.v.webm && <source src={it.v.webm} type="video/webm" />}
+                    <source src={it.v.src} type="video/mp4" />
+                  </video>
+                )}
+                <figcaption>
+                  <b>{d.cliente}</b>
+                  <span>
+                    {d.espec} · {d.praca}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+export function ChamadaMontar({ texto, lugar }: { texto: string; lugar: string }) {
+  return (
+    <div className="pm-chamada">
+      <p>{texto}</p>
+      <BotaoMontar lugar={lugar} />
+    </div>
+  );
+}
+
+export function Servicos() {
+  const s = SERVICOS_PARA_MEDICOS;
+  const [sites, ...demais] = s.categorias;
+  return (
+    <section className="pm-servicos" aria-labelledby="h-servicos">
+      <p className="rot">{s.kicker}</p>
+      <h2 id="h-servicos" className="h2">
+        {s.titulo}
       </h2>
-      <ul className="pilares pm-pilares">
-        {m.pilares.map((p) => (
-          <li key={p.num}>
-            <b>{p.num}</b>
-            <div>
-              <h3>{p.t}</h3>
-              <p>{p.d}</p>
-            </div>
+      <Trilho cat={sites} />
+      <ChamadaMontar texto={CHAMADAS_PARA_MEDICOS.depoisDosSites} lugar="depois-dos-sites" />
+      {demais.map((c) => (
+        <Trilho key={c.id} cat={c} />
+      ))}
+      <p className="pm-completo">
+        <Link href="/portfolio">
+          {s.completo} <span aria-hidden>→</span>
+        </Link>
+      </p>
+      <ChamadaMontar texto={CHAMADAS_PARA_MEDICOS.depoisDosServicos} lugar="depois-dos-servicos" />
+    </section>
+  );
+}
+
+export function QuemProcura() {
+  const q = QUEM_PROCURA;
+  return (
+    <section className="pm-quem" aria-labelledby="h-quem">
+      <p className="rot">{q.kicker}</p>
+      <h2 id="h-quem" className="h2">
+        {q.titulo}
+      </h2>
+      <ol className="pm-perfis">
+        {q.perfis.map((t, i) => (
+          <li key={t}>
+            <b aria-hidden>{String(i + 1).padStart(2, "0")}</b>
+            <p>{t}</p>
+          </li>
+        ))}
+      </ol>
+      <ChamadaMontar texto={CHAMADAS_PARA_MEDICOS.depoisDeQuemProcura} lugar="quem-procura" />
+    </section>
+  );
+}
+
+export function Selos() {
+  return (
+    <section className="pm-selos" aria-labelledby="h-selos">
+      <p className="rot" id="h-selos">
+        {SELOS_PARA_MEDICOS.kicker}
+      </p>
+      <ul>
+        {SELOS.map((s) => (
+          <li key={s.href}>
+            <a href={s.href} target="_blank" rel="noopener">
+              {"selo" in s ? <img src={s.selo} alt="Selo Google Partner" width={96} height={96} loading="lazy" /> : s.rotulo}
+            </a>
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+export function FechoMontar() {
+  return (
+    <section className="pm-fecho" aria-labelledby="h-fecho">
+      <h2 id="h-fecho" className="h2">
+        {CHAMADAS_PARA_MEDICOS.fecho}
+      </h2>
+      <BotaoMontar lugar="fecho" />
+    </section>
+  );
+}
+
+export function JanelaSair() {
+  const j = JANELA_SAIR;
+  return (
+    <dialog id="pm-sair" className="pm-sair" aria-labelledby="pm-sair-t">
+      <button type="button" className="pm-sair-x" data-fecha aria-label="Fechar">
+        <span aria-hidden>✕</span>
+      </button>
+      <p className="pm-sair-t" id="pm-sair-t">
+        {j.titulo}
+      </p>
+      <p>{j.texto}</p>
+      <div className="pm-sair-acoes">
+        <BotaoMontar lugar="janela-sair" />
+        <button type="button" className="pm-volta" data-fecha>
+          {j.sai}
+        </button>
+      </div>
+    </dialog>
   );
 }
