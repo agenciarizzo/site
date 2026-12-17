@@ -254,8 +254,16 @@ export function Rodape({ waText, rota }: { waText?: string; rota?: string }) {
         <span className="rodape-selos">
           {RODAPE.selos.map((s) => (
             <a className="rodape-selo" key={s.href} href={s.href} target="_blank" rel="noopener">
-              <i aria-hidden />
-              {s.rotulo}
+              {"selo" in s ? (
+                // O selo oficial do Google Partners, como o snippet do programa manda.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="rodape-selo-img" src={s.selo} alt="Selo Google Partner" width={120} height={120} loading="lazy" />
+              ) : (
+                <>
+                  <i aria-hidden />
+                  {s.rotulo}
+                </>
+              )}
             </a>
           ))}
         </span>

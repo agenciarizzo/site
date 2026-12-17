@@ -3440,12 +3440,18 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px 28px;
+  align-items: center;
 }
 .dg .rodape-selo {
   display: flex;
   align-items: center;
   gap: 10px;
   color: var(--papel);
+}
+.dg .rodape-selo-img {
+  display: block;
+  width: 120px;
+  height: auto;
 }
 .dg .rodape-selo:hover {
   color: var(--amarelo);

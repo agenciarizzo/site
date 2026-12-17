@@ -500,7 +500,15 @@ export const CIDADES_HOME: string[] = [
  */
 export const SELOS = [
   { rotulo: "Meta Business Partners", href: "https://www.facebook.com/business/marketing-partners" },
-  { rotulo: "Google Partners", href: "https://www.google.com/partners/" },
+  // Selo oficial do programa (cliente, 2026-12-17): o snippet que o Google
+  // Ads gera pra agenciarizzo.com.br. O link vai pro PERFIL da agência no
+  // programa (id 9971548600), não pra home do programa, e a imagem é a do
+  // próprio Google (gstatic), que ele atualiza a cada ano.
+  {
+    rotulo: "Google Partners",
+    href: "https://www.google.com/partners/agency?id=9971548600",
+    selo: "https://www.gstatic.com/partners/badge/images/2026/PartnerBadgeClickable.svg",
+  },
   // "do SBH" — o Sindicato Brasiliense de Hospitais está na carteira.
   { rotulo: "Agência parceira do SBH", href: "https://sbhdf.org.br/" },
 ] as const;
