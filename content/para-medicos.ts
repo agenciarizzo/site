@@ -164,6 +164,14 @@ export type CategoriaParaMedicos = {
   servicos: string[];
   sites?: boolean;
   videos?: boolean;
+  /**
+   * A CURADORIA (refino de 2026-12-18, rizzo-os → AR_LANDING_CAMPANHA_MAPA §9): as peças
+   * escolhidas a olho, na ordem em que aparecem, uma por cliente. Quando existe, é a
+   * lista inteira da categoria (nada entra pela ordem do registro). Saíram do trilho o
+   * que não vende consultório: print de busca, boletim interno, placa, adesivo,
+   * panfleto e a mesma casa repetida.
+   */
+  destaques?: string[];
 };
 
 export const SERVICOS_PARA_MEDICOS = {
@@ -191,36 +199,101 @@ export const SERVICOS_PARA_MEDICOS = {
       titulo: "Redes sociais e cartão virtual",
       linha: "Perfil organizado, posts revisados pelas normas do CFM e o cartão que o paciente salva no celular.",
       servicos: ["Redes sociais", "Padronização de redes sociais", "Cartão virtual"],
+      destaques: [
+        "/portfolio/marketing-medico-oncologia-rio-de-janeiro-cartao-virtual.webp",
+        "/portfolio/marketing-medico-ortopedia-goiania-cartao-virtual-quadril.webp",
+        "/portfolio/marketing-medico-redes-sociais-brasilia-mockup.webp",
+        "/portfolio/marketing-medico-psiquiatria-brasilia-cartao-virtual.webp",
+        "/portfolio/marketing-medico-otorrinolaringologia-brasilia-cartao-virtual-silvio-holenbach.webp",
+        "/portfolio/marketing-medico-dermatologia-brasilia-capa-redes-sociais.webp",
+        "/portfolio/marketing-medico-medicina-do-sono-balneario-camboriu-redes-sociais.webp",
+        "/portfolio/marketing-medico-ortopedia-uruacu-cartao-virtual.webp",
+      ],
     },
     {
       id: "marca",
       titulo: "Marca e papelaria",
       linha: "Logotipo, manual da marca, cartão e papelaria.",
       servicos: ["Identidade", "Manual da marca", "Cartão de visita", "Papelaria", "Papelaria institucional", "Pasta institucional", "Brinde institucional"],
+      destaques: [
+        "/portfolio/marketing-medico-cirurgia-plastica-sao-paulo-cartao-de-visita.webp",
+        "/portfolio/marketing-medico-cirurgia-digestiva-pelotas-cartao-visita.webp",
+        "/portfolio/marketing-medico-nefrologia-brasilia-cartao-visita.webp",
+        "/portfolio/marketing-medico-dermatologia-brasilia-papelaria.webp",
+        "/portfolio/marketing-medico-cirurgia-digestiva-goiania-pasta-institucional.webp",
+        "/portfolio/marketing-hospital-remanso-bahia-cartao-visita.webp",
+        "/portfolio/marketing-medico-oncologia-rio-de-janeiro-cartao-visita.webp",
+        "/portfolio/marketing-medico-urologia-brasilia-cartao-visita.webp",
+        "/portfolio/marketing-medico-ginecologia-brasilia-cartao-visita.webp",
+        "/portfolio/marketing-medico-medicina-do-sono-brasilia-cartao-visita.webp",
+      ],
     },
     {
       id: "portfolio",
       titulo: "Portfólio do médico e da clínica",
       linha: "A apresentação de quem atende, no celular e no papel.",
       servicos: ["Portfólio digital", "Portfólio virtual", "Portfólio impresso"],
+      destaques: [
+        "/portfolio/marketing-medico-otorrinolaringologia-brasilia-portfolio-impresso.webp",
+        "/portfolio/marketing-medico-ginecologia-brasilia-portfolio-impresso.webp",
+        "/portfolio/marketing-medico-medicina-da-dor-rio-verde-portfolio-virtual.webp",
+        "/portfolio/marketing-medico-ortopedia-rio-de-janeiro-portfolio-digital.webp",
+        "/portfolio/marketing-clinica-neurologia-brasilia-portfolio-digital.webp",
+        "/portfolio/marketing-medico-gerontologia-goiania-portfolio-digital.webp",
+        "/portfolio/marketing-clinica-psiquiatria-sao-paulo-portfolio-impresso.webp",
+        "/portfolio/marketing-medico-urologia-sao-paulo-portfolio.webp",
+        "/portfolio/marketing-medico-ultrassonografia-ceres-portfolio-impresso.webp",
+        "/portfolio/marketing-medico-dermatologia-bauru-portfolio-impresso.webp",
+      ],
     },
     {
       id: "paciente",
       titulo: "E-books e materiais para o paciente",
       linha: "Conteúdo que orienta antes e depois da consulta.",
       servicos: ["E-book", "Folder educativo", "Guia pós-operatório", "Cartão pré-natal"],
+      destaques: [
+        "/portfolio/marketing-medico-oftalmologia-brasilia-ebook-uveites.webp",
+        "/portfolio/marketing-medico-reproducao-humana-brasilia-ebook-inseminacao.webp",
+        "/portfolio/marketing-medico-urologia-brasilia-ebook-vasectomia.webp",
+        "/portfolio/marketing-medico-oncologia-brasilia-ebook-cancer-colo-utero.webp",
+        "/portfolio/marketing-medico-oncologia-rio-de-janeiro-folder-quimioterapia-oral.webp",
+        "/portfolio/marketing-clinica-radiologia-brasilia-folder-cancer-de-mama.webp",
+        "/portfolio/marketing-medico-cirurgia-plastica-brasilia-ebook-mommy-makeover.webp",
+        "/portfolio/marketing-medico-reproducao-humana-brasilia-ebook-fertilidade.webp",
+        "/portfolio/marketing-medico-ortopedia-porto-alegre-guia-pos-operatorio.webp",
+        "/portfolio/marketing-medico-oftalmologia-brasilia-ebook-retina.webp",
+      ],
     },
     {
       id: "impressos",
       titulo: "Impressos",
       linha: "Folder, panfleto e cartaz para a recepção e para eventos.",
       servicos: ["Folder institucional", "Folder", "Panfleto", "Cartaz", "Folder impresso", "Boletim"],
+      destaques: [
+        "/portfolio/marketing-clinica-ortopedia-brasilia-folder-institucional.webp",
+        "/portfolio/marketing-medico-neurologia-juazeiro-do-norte-folder-institucional.webp",
+        "/portfolio/marketing-medico-cardiologia-brasilia-folder-institucional.webp",
+        "/portfolio/marketing-medico-ortopedia-goiania-folder-protese-quadril.webp",
+        "/portfolio/marketing-clinica-urologia-brasilia-folder-nova-unidade.webp",
+        "/portfolio/marketing-medico-nefrologia-valparaiso-goias-folder-servicos.webp",
+        "/portfolio/marketing-medico-otorrinolaringologia-crato-folder-institucional.webp",
+        "/portfolio/marketing-clinica-medica-imperatriz-folder-especialidades.webp",
+      ],
     },
     {
       id: "campanha",
       titulo: "Anúncios e mídia externa",
       linha: "Peça de campanha, banner, outdoor e sinalização.",
       servicos: ["Anúncio", "Banner", "Outdoor", "Sinalização", "Totem"],
+      destaques: [
+        "/portfolio/marketing-clinica-medica-corrente-piaui-outdoor-especialistas.webp",
+        "/portfolio/marketing-medico-oftalmologia-brasilia-outdoor-cirurgia-refrativa.webp",
+        "/portfolio/marketing-medico-ortopedia-uruacu-goias-outdoor.webp",
+        "/portfolio/marketing-hospital-oftalmologia-brasilia-banner-glaucoma.webp",
+        "/portfolio/marketing-medico-vascular-brasilia-anuncio.webp",
+        "/portfolio/marketing-medico-urologia-brasilia-banner-novembro-azul.webp",
+        "/portfolio/marketing-medico-ortopedia-vitoria-banner-coluna.webp",
+      ],
     },
   ] as CategoriaParaMedicos[],
   completo: "Ver o portfólio completo",

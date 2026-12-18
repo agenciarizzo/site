@@ -6,7 +6,12 @@
 //
 // · TopoCampanha: logo + a pílula da proposta. Sem menu e sem WhatsApp (a única
 //   porta da página é a montagem).
-// · HeroMontagem: título curto + a MONTAGEM (Montagem.tsx) já na 1ª dobra.
+// · HeroMontagem: título curto + a MONTAGEM (Montagem.tsx) já na 1ª dobra, sobre o
+//   TEATRO (refino de 18/12): o relevo do Teatro Nacional se ergue na silhueta do
+//   prédio e abre até virar a textura do herói. Referência do dono: a intro em Flash
+//   do i4u (anos 2000). É componente React renderizado no build e a animação é só
+//   CSS (clip-path), então continua zero "use client" (regra 5 do site). Texto e
+//   montagem ficam à mão desde o 1º quadro: a animação é fundo, nunca espera.
 // · Faixa: a linha Athos nova, desenhada pelo MOTOR (regra 2: nunca à mão).
 // · Servicos: as categorias com trabalhos reais do acervo, um trilho por categoria.
 // · BotaoMontar / ChamadaMontar: o botão da proposta, 4 vezes no corpo.
@@ -16,7 +21,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CTA_PROPOSTA } from "@/lib/nav";
-import { panoLinhaParaMedicos, PANOS_PARA_MEDICOS } from "@/lib/athos/panos";
+import { panoHeroiTeatro, panoLinhaParaMedicos, PANOS_PARA_MEDICOS } from "@/lib/athos/panos";
 import { PORTFOLIO, type PecaPortfolio } from "@/content/portfolio";
 import { PORTFOLIO_SITES_HOME, PORTFOLIO_VIDEOS } from "@/content/home";
 import { SELOS } from "@/content/landing-v3";
@@ -57,6 +62,7 @@ export function HeroMontagem() {
   const h = HERO_PARA_MEDICOS;
   return (
     <section className="pm-hero" aria-labelledby="h1">
+      <TeatroRelevo />
       <div className="pm-hero-texto">
         <p className="rot">{h.kicker}</p>
         <h1 id="h1">
@@ -68,6 +74,16 @@ export function HeroMontagem() {
         <Montagem />
       </div>
     </section>
+  );
+}
+
+/** O fundo do herói: o pano do motor dentro do recorte animado. Decorativo (aria-hidden). */
+export function TeatroRelevo() {
+  return (
+    <div className="pm-teatro" aria-hidden>
+      <div className="pm-teatro-pano" dangerouslySetInnerHTML={{ __html: panoHeroiTeatro() }} />
+      <p className="pm-teatro-legenda">Teatro Nacional · relevo de Athos Bulcão, 1966</p>
+    </div>
   );
 }
 
@@ -96,9 +112,22 @@ type Item =
  * As peças de uma categoria, do acervo: as mais novas primeiro (o registro cresce
  * pelo fim), uma por cliente antes de repetir casa. Sites começam pelos curados da
  * home. Categoria sem peça quebra o build (§⚖️: seção de prova vazia não vai ao ar).
+ * Com `destaques` (a curadoria), vale só a lista escolhida, conferida contra o acervo.
  */
 function itensDa(cat: CategoriaParaMedicos): Item[] {
   const max = SERVICOS_PARA_MEDICOS.porCategoria;
+  if (cat.destaques) {
+    const escolhidas = cat.destaques.map((img) => {
+      const p = PORTFOLIO.find((x) => x.imagem === img);
+      if (!p) throw new Error(`[para-medicos] destaque fora do acervo em "${cat.id}": ${img}`);
+      if (!cat.servicos.includes(p.servico)) throw new Error(`[para-medicos] "${img}" é ${p.servico}, fora de "${cat.id}"`);
+      return p;
+    });
+    if (new Set(escolhidas.map((p) => p.cliente)).size !== escolhidas.length)
+      throw new Error(`[para-medicos] cliente repetido na curadoria de "${cat.id}"`);
+    if (escolhidas.length < 3) throw new Error(`[para-medicos] categoria "${cat.id}" com ${escolhidas.length} peça(s): mínimo 3`);
+    return escolhidas.slice(0, max).map((p) => ({ tipo: "peca", chave: p.imagem, p }));
+  }
   let pool = PORTFOLIO.filter((p) => cat.servicos.includes(p.servico)).reverse();
   if (cat.sites) {
     const curados = PORTFOLIO_SITES_HOME.pecas
