@@ -31,6 +31,7 @@ import {
   TopoCampanha,
 } from "@/components/ar/para-medicos/ParaMedicos";
 import { MONTAGEM_JS } from "@/components/ar/para-medicos/montagem.inline";
+import { VOO_JS } from "@/components/ar/para-medicos/voo.inline";
 import { ogDaRota } from "@/lib/og-rota";
 import { PANOS_PARA_MEDICOS } from "@/lib/athos/panos";
 
@@ -52,6 +53,8 @@ export default function ParaMedicos() {
       <TopoCampanha />
       <main>
         <HeroMontagem />
+        {/* o voo de drone do herói (§9.4): logo depois do herói, pra marcar a espera antes da 1ª pintura */}
+        <script dangerouslySetInnerHTML={{ __html: VOO_JS }} />
         <Faixa qual="topo" />
         <Fatos />
         <Servicos />
