@@ -49,12 +49,101 @@
 
 /* ── herói: título curto + a montagem na 1ª dobra ────────────────────────── */
 .dg .pm-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
   align-items: center;
   gap: clamp(32px, 5vw, 88px);
   padding: clamp(40px, 6vw, 88px) var(--lado) clamp(48px, 6vw, 96px);
   background: var(--papel);
+}
+/* O TEATRO (refino de 18/12): o relevo do motor recortado na silhueta do Teatro
+   Nacional (tronco de pirâmide, mais largo na base). 1) o prédio sobe do chão, como o
+   azulejista assentando de baixo pra cima; 2) segura; 3) o recorte abre até a seção
+   inteira e o relevo vira textura. Só clip-path e opacidade: nada de layout se mexe,
+   nada espera a animação (texto e montagem já estão lá). Os 4 vértices do polígono
+   são sempre 4, então o navegador interpola o recorte. */
+.dg .pm-teatro {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* A sombra do volume: drop-shadow no PAI enxerga o recorte do filho, então o
+     prédio projeta sombra no papel enquanto é prédio; aberto, a sombra sai da tela. */
+  filter: drop-shadow(0 22px 28px rgba(44, 52, 64, 0.1));
+}
+.dg .pm-teatro-pano {
+  position: absolute;
+  inset: 0;
+  /* Base branca: o relevo tem peça vazia (1 em 3), e sem a base o prédio vira
+     triângulo solto. Com ela, é a parede branca do teatro, só luz e sombra. */
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  opacity: 0.5;
+  animation: pm-teatro 3.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.dg .pm-teatro-legenda {
+  position: absolute;
+  left: 32%;
+  bottom: 3%;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cinza-texto);
+  white-space: nowrap;
+  opacity: 0;
+  animation: pm-teatro-legenda 3.8s ease both;
+}
+/* Computador: o volume sobe atrás da coluna do texto (nunca atrás da montagem). */
+@keyframes pm-teatro {
+  0% {
+    clip-path: polygon(4% 90%, 60% 90%, 60% 90%, 4% 90%);
+    opacity: 1;
+  }
+  34%,
+  58% {
+    clip-path: polygon(18% 16%, 46% 16%, 60% 90%, 4% 90%);
+    opacity: 1;
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 0.5;
+  }
+}
+/* Telefone: a montagem ocupa a largura; o teatro vira o volume largo e baixo atrás
+   do título (a proporção real do prédio) e abre dali. */
+@keyframes pm-teatro-cel {
+  0% {
+    clip-path: polygon(2% 18%, 98% 18%, 98% 18%, 2% 18%);
+    opacity: 1;
+  }
+  34%,
+  58% {
+    clip-path: polygon(24% 2.5%, 76% 2.5%, 98% 18%, 2% 18%);
+    opacity: 1;
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 0.5;
+  }
+}
+@keyframes pm-teatro-legenda {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  34%,
+  54% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
 }
 .dg .pm-hero-texto {
   display: flex;
@@ -763,6 +852,13 @@
   .dg.pm {
     --lado: 20px;
   }
+  .dg .pm-teatro-pano {
+    animation-name: pm-teatro-cel;
+  }
+  /* Sem espaço livre pra legenda no telefone: ela cairia em cima do texto. */
+  .dg .pm-teatro-legenda {
+    display: none;
+  }
   .dg .pm-hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
@@ -819,6 +915,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .dg .pm-teatro-pano,
+  .dg .pm-teatro-legenda {
+    animation: none;
+  }
   .dg.pm {
     scroll-behavior: auto;
   }

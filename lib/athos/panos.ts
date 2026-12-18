@@ -534,6 +534,22 @@ export const PANOS_PARA_MEDICOS = {
   fecho: { motivo: "positivo-negativo", cores: [TEAL], escala: "longe", semente: 4732 },
 } as const;
 
+/**
+ * O FUNDO DO HERÓI da /para-medicos (refino de 2026-12-18, rizzo-os →
+ * AR_LANDING_CAMPANHA_MAPA §9): a linha 4, o RELEVO, que é a trama do Teatro Nacional
+ * (Athos Bulcão, 1966: branco sobre branco, só luz e sombra). O motivo ignora cores por
+ * definição (`maxCores: 0`, usa os TONS_RELEVO do motor). O herói recorta este pano na
+ * silhueta do teatro e depois abre o recorte até virar a textura da seção inteira; a
+ * geometria é toda do motor, o componente só anima o recorte (CSS, zero JS).
+ */
+export const PANO_HEROI_TEATRO = { motivo: "relevo", escala: "perto", semente: 4733, cols: 32, rows: 16 } as const;
+
+export function panoHeroiTeatro(): string {
+  const p = PANO_HEROI_TEATRO;
+  if (!linhaValida(p.motivo, [])) throw new Error(`Linha inválida no herói da /para-medicos: ${p.motivo}`);
+  return pano(p.motivo, [], p.escala, p.semente, p.cols, p.rows);
+}
+
 export function panoLinhaParaMedicos(qual: keyof typeof PANOS_PARA_MEDICOS): string {
   const p = PANOS_PARA_MEDICOS[qual];
   if (!linhaValida(p.motivo, [...p.cores])) throw new Error(`Linha inválida na /para-medicos (${qual}): ${p.motivo} ${p.cores.join(",")}`);
