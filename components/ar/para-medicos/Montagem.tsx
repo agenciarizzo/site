@@ -11,6 +11,7 @@
 // passo por vez. Os nomes dos campos são os que a rota do servidor lê.
 import Link from "next/link";
 import { ROTA_PRIVACIDADE } from "@/lib/nav";
+import { MONTAGEM_CEDO_JS } from "./montagem.inline";
 import {
   BLOCOS_MONTAGEM,
   MONTAGEM,
@@ -43,6 +44,7 @@ function Navegar({ fim = false }: { fim?: boolean }) {
 export function Montagem() {
   const p = MONTAGEM.passos;
   return (
+    <>
     <form id="pm-form" className="pm-form" method="post" action={ROTA_ENVIAR_PARA_MEDICOS} aria-label="Montar proposta">
       <div className="pm-prog" aria-hidden>
         <span data-prog>Passo 1 de 4</span>
@@ -171,5 +173,10 @@ export function Montagem() {
         </p>
       </fieldset>
     </form>
+    {/* O formulário nasce JÁ no passo 1 (antes da 1ª pintura), e não inteiro pra encolher depois: o script da montagem
+        roda no fim da página e, até lá, os 4 grupos empurravam a página e depois sumiam (salto de layout de 0,4 a 0,99
+        no Lighthouse, rizzo-os → AR_LANDING_CAMPANHA_MAPA §9.4). Sem JS, nada disto roda e o formulário segue inteiro. */}
+    <script dangerouslySetInnerHTML={{ __html: MONTAGEM_CEDO_JS }} />
+    </>
   );
 }

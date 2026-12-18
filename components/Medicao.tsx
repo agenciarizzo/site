@@ -358,9 +358,11 @@ export function Medicao() {
           </button>
         </div>
       </aside>
-      <Script id="ar-consent-aviso" strategy="afterInteractive">
-        {AVISO_CONSENTIMENTO}
-      </Script>
+      {/* `<script>` cru logo depois da faixa (não `next/script` afterInteractive): a faixa aparecia só depois da
+          hidratação do Next, segundos depois no celular, e virava a maior pintura tardia da página (LCP de 5 a 8 s no
+          Lighthouse celular da /para-medicos; rizzo-os → AR_LANDING_CAMPANHA_MAPA §9.4). O estado vem do CONSENTIMENTO
+          do topo do <body>; os cliques só chamam gtag/fbq/uetq se já existirem, como antes. A faixa é fixa: não empurra. */}
+      <script id="ar-consent-aviso" dangerouslySetInnerHTML={{ __html: AVISO_CONSENTIMENTO }} />
     </>
   );
 }

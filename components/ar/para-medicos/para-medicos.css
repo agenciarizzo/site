@@ -923,3 +923,49 @@
     scroll-behavior: auto;
   }
 }
+
+/* ── herói v2: o voo de drone por Brasília (rizzo-os → AR_LANDING_CAMPANHA_MAPA §9.4) ──────
+   O carregador (voo.inline.ts) põe .pm-voo-espera no herói quando o voo vai rodar: o relevo
+   CSS fica parado no 1º quadro (invisível) até o voo acabar. O voo.js cria .pm-voo (a tela
+   three.js + o rótulo) atrás do texto e da montagem, acende com .pm-voo-on e, no fim, troca
+   por .pm-voo-fim: a cena some em 1 s enquanto o relevo do Teatro sobe no lugar. Sem o voo
+   (celular, sem WebGL, movimento reduzido, rede lenta), nada disto existe e o herói é o de hoje. */
+.dg .pm-voo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.dg .pm-voo canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dg .pm-voo-on .pm-voo {
+  opacity: 1;
+}
+.dg .pm-voo-fim .pm-voo {
+  opacity: 0;
+  transition-duration: 1s;
+}
+.dg .pm-voo-espera .pm-teatro-pano,
+.dg .pm-voo-espera .pm-teatro-legenda {
+  animation-play-state: paused;
+}
+.dg .pm-voo-rotulo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding-left: 10px;
+  border-left: 1px solid var(--cinza-texto);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cinza-texto);
+  white-space: nowrap;
+  transition: opacity 0.2s linear;
+}
