@@ -307,6 +307,56 @@ export const CHAMADAS_PARA_MEDICOS = {
   fecho: "Quatro perguntas e a proposta chega no seu e-mail.",
 };
 
+/**
+ * "O RizzoOS por dentro" (rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md §9.3): prints do
+ * portal do cliente, capturados do app de verdade (build de produção) com o banco
+ * SIMULADO e uma clínica fictícia. Nenhum dado de cliente: o nome é "Clínica Exemplo",
+ * as artes dos cards são peças publicadas no Instagram da própria AR e os números do
+ * relatório são de exemplo (sobem e descem; a nota diz que é exemplo). Imagens em
+ * public/rizzoos/<id>-computador.webp (1440×900) e <id>-celular.webp (iPhone 13).
+ */
+export interface TelaRizzoos {
+  id: string;
+  titulo: string;
+  texto: string;
+  /** alt do print do computador e do celular (o mesmo momento, nos dois tamanhos). */
+  alt: string;
+}
+
+export const RIZZOOS_PARA_MEDICOS = {
+  kicker: "O RizzoOS por dentro",
+  titulo: "Tudo o que a gente faz por você, num app só.",
+  texto:
+    "Você aprova, acompanha e conversa com a equipe pelo celular ou pelo computador, sem planilha e sem grupo de WhatsApp lotado.",
+  nota: "Telas de exemplo, com uma clínica fictícia.",
+  telas: [
+    {
+      id: "aprovacao",
+      titulo: "Aprovar a peça",
+      texto: "A arte chega em tela cheia. Um toque aprova, outro pede ajuste, e a equipe leva pra publicação.",
+      alt: "Tela de aprovação do RizzoOS: a arte de um post em tela cheia, com os botões Aprovar e ir pra próxima e Pedir ajuste",
+    },
+    {
+      id: "calendario",
+      titulo: "Calendário de conteúdo",
+      texto: "O mês inteiro numa tela: o que já foi publicado, o que está em arte e o que espera o seu ok.",
+      alt: "Calendário de conteúdo do RizzoOS em dezembro, com as publicações do mês marcadas como publicado ou em arte",
+    },
+    {
+      id: "relatorio",
+      titulo: "Relatório do mês",
+      texto: "Google, Meta, site, Instagram e a ficha do Google num painel ao vivo, canal a canal.",
+      alt: "Painel de resultados do RizzoOS com os últimos 28 dias de Google Ads, Meta Ads, site, Instagram e Meu Negócio",
+    },
+    {
+      id: "chat",
+      titulo: "Conversa com a equipe",
+      texto: "Dúvida, ajuste ou pedido novo vão direto pra quem cuida da sua conta, dentro do app.",
+      alt: "Conversa da clínica com a equipe Rizzo dentro do RizzoOS, combinando o ajuste de um vídeo",
+    },
+  ] as TelaRizzoos[],
+};
+
 export const QUEM_PROCURA = {
   kicker: "Para quem é",
   titulo: "Quem procura a Rizzo?",

@@ -26,6 +26,7 @@ import {
   HeroMontagem,
   JanelaSair,
   QuemProcura,
+  RizzoosPorDentro,
   Selos,
   Servicos,
   TopoCampanha,
@@ -58,6 +59,7 @@ export default function ParaMedicos() {
         <Faixa qual="topo" />
         <Fatos />
         <Servicos />
+        <RizzoosPorDentro />
         <QuemProcura />
         <Selos />
         <Faixa qual="fecho" />
