@@ -32,6 +32,7 @@ import {
   HERO_PARA_MEDICOS,
   JANELA_SAIR,
   QUEM_PROCURA,
+  RIZZOOS_PARA_MEDICOS,
   SELOS_PARA_MEDICOS,
   SERVICOS_PARA_MEDICOS,
   type CategoriaParaMedicos,
@@ -217,6 +218,70 @@ export function Servicos() {
         </Link>
       </p>
       <ChamadaMontar texto={CHAMADAS_PARA_MEDICOS.depoisDosServicos} lugar="depois-dos-servicos" />
+    </section>
+  );
+}
+
+/**
+ * "O RizzoOS por dentro" (§9.3 do mapa): 4 telas do portal do cliente, cada uma no
+ * computador (com o celular por cima) e, abaixo de 901 px, só o celular num trilho
+ * que rola de lado. Fundo navy: é o bloco RizzoOS (A4). As imagens são `<img>` com
+ * `loading="lazy"`; o print do computador fica `display: none` no telefone, e o
+ * `<picture>` troca a fonte dele por um GIF vazio abaixo de 901 px (o Chromium baixa
+ * imagem `lazy` escondida: medido em 18/12). Sem chamada própria: a da proposta vem logo antes (fim dos
+ * serviços) e logo depois ("quem procura"), e o corpo segue com as 4 do molde de 2022.
+ */
+const GIF_VAZIO = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+export function RizzoosPorDentro() {
+  const r = RIZZOOS_PARA_MEDICOS;
+  return (
+    <section className="pm-os" aria-labelledby="h-os">
+      <p className="rot">{r.kicker}</p>
+      <h2 id="h-os" className="h2">
+        {r.titulo}
+      </h2>
+      <p className="pm-os-texto">{r.texto}</p>
+      <ol className="pm-telas">
+        {r.telas.map((t, i) => (
+          <li key={t.id} className="pm-tela">
+            <figure>
+              <div className="pm-tela-palco">
+                <picture>
+                  {/* abaixo de 901 px o print do computador não aparece: a fonte vazia faz o telefone nem baixar */}
+                  <source media="(max-width: 900px)" srcSet={GIF_VAZIO} />
+                  <img
+                    className="pm-tela-pc"
+                    src={`/rizzoos/${t.id}-computador.webp`}
+                    alt={`${t.alt}, no computador`}
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <img
+                  className="pm-tela-cel"
+                  src={`/rizzoos/${t.id}-celular.webp`}
+                  alt={`${t.alt}, no celular`}
+                  width={600}
+                  height={1021}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                <b aria-hidden>{String(i + 1).padStart(2, "0")}</b>
+                <span>
+                  <strong>{t.titulo}</strong>
+                  {t.texto}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+      <p className="pm-os-nota">{r.nota}</p>
     </section>
   );
 }
