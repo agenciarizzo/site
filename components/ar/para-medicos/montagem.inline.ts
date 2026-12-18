@@ -209,3 +209,15 @@ export const RECEBIDO_JS = `
   }catch(e){}
 })();
 `;
+
+// O pedaço que roda CEDO (logo depois do </form>, antes da 1ª pintura): só marca o formulário com JS e esconde os passos
+// 2 a 4. O resto (MONTAGEM_JS, no fim da página) refaz o mesmo, sem efeito, e liga a navegação.
+export const MONTAGEM_CEDO_JS = `
+(function(){
+  var f = document.getElementById('pm-form');
+  if (!f) return;
+  f.setAttribute('data-js', '');
+  var p = f.querySelectorAll('[data-passo]');
+  for (var i = 1; i < p.length; i++) p[i].hidden = true;
+})();
+`;
