@@ -1,0 +1,130 @@
+/* A v02 da /para-medicos (rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md §10): só o que é
+   dela. O resto (quem procura, chamada, serviços, RizzoOS, fecho) usa as classes da
+   atual (para-medicos.css) e da linha `.dg`. Herói PARADO: nenhuma animação.
+   Fundo preto da arte do mapa; amarelo só sobre o escuro (A2). */
+
+/* ── barra do topo: praças, telefone e WhatsApp ──────────────────────────── */
+.dg .v2-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: 10px var(--lado);
+  background: #000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.dg .v2-barra p {
+  margin: 0;
+}
+.dg .v2-pracas span {
+  color: #94a3b8;
+}
+.dg .v2-pracas span::before {
+  content: "· ";
+}
+.dg .v2-contato {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.dg .v2-contato a {
+  color: #fff;
+  font-weight: 600;
+}
+.dg .v2-zap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+}
+.dg .v2-zap svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── herói parado sobre o mapa ───────────────────────────────────────────── */
+.dg .v2-hero {
+  position: relative;
+  min-height: clamp(560px, 46vw, 720px);
+  padding: 28px var(--lado) clamp(56px, 7vw, 96px);
+  display: flex;
+  flex-direction: column;
+  background-color: #000;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right center;
+  color: #fff;
+}
+.dg .v2-logo {
+  display: inline-flex;
+  width: max-content;
+}
+.dg .v2-hero-texto {
+  margin-top: auto;
+  max-width: 560px;
+  padding-top: clamp(48px, 7vw, 96px);
+}
+.dg .v2-hero h1 {
+  margin: 0;
+  font-size: clamp(40px, 5.2vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #fff;
+  text-wrap: balance;
+}
+.dg .v2-destaque {
+  margin: 18px 0 0;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--amarelo);
+  text-wrap: balance;
+}
+.dg .v2-frase {
+  margin: 18px 0 32px;
+  max-width: 44ch;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+.dg .v2-hero .btn:hover {
+  background: #fff;
+  color: var(--chumbo);
+}
+
+@media (max-width: 900px) {
+  .dg .v2-barra {
+    justify-content: center;
+    text-align: center;
+  }
+  .dg .v2-pracas span {
+    display: block;
+  }
+  .dg .v2-pracas span::before {
+    content: none;
+  }
+  /* o mapa fica atrás do texto: um véu escuro embaixo segura a leitura */
+  .dg .v2-hero {
+    min-height: 600px;
+    background-position: 72% center;
+  }
+  .dg .v2-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.75) 55%, #000 100%);
+  }
+  .dg .v2-logo,
+  .dg .v2-hero-texto {
+    position: relative;
+  }
+  .dg .v2-frase {
+    font-size: 16px;
+  }
+}
