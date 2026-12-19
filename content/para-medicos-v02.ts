@@ -27,9 +27,11 @@ export const HERO_V02 = {
   titulo: "Marketing médico digital",
   destaque: "Do anúncio ao paciente na recepção.",
   texto: "Site, Google, Meta e WhatsApp cuidados por uma equipe só, dentro das normas do CFM.",
-  /** Fundo provisório: o mapa da América do Sul à noite com os pinos (AR-BG-3). A arte
-   *  pedida, com os quartos de círculo teal e amarelos, ainda não está no repo. */
-  fundo: "/AR-BG-3.jpg",
+  /** A arte do herói (mandada pelo dono em 19/12): preto, quartos de círculo teal à esquerda
+   *  e amarelos à direita, mapa da América do Sul à noite com os pinos. Larga no computador,
+   *  em pé no celular (a versão em pé já vem escurecida para o texto por cima). */
+  fundo: "/AR-BG-1920-x-1080-px.webp",
+  fundoCelular: "/AR-BG-1080-x-1920-px-v02.webp",
 };
 
 export const QUEM_PROCURA_V02 = {

@@ -2,6 +2,7 @@
 // barra de topo (praças, telefone, WhatsApp pelo portão), herói PARADO sobre a arte do
 // mapa, "quem procura" e o fecho. O resto da página reaproveita as seções da atual
 // (serviços e o RizzoOS por dentro) com o botão trocado pelo link do app. SSG, zero JS.
+import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PortaProposta } from "@/components/PortaProposta";
@@ -32,7 +33,7 @@ export function BarraV02() {
 export function HeroV02() {
   const h = HERO_V02;
   return (
-    <section className="v2-hero" aria-labelledby="h1" style={{ backgroundImage: `url(${h.fundo})` }}>
+    <section className="v2-hero" aria-labelledby="h1" style={{ "--v2-fundo": `url(${h.fundo})`, "--v2-fundo-cel": `url(${h.fundoCelular})` } as React.CSSProperties}>
       <Link className="v2-logo" href="/" aria-label="Agência Rizzo, página inicial">
         <Image src="/logo_fundo_escuro_horizontal.png" alt="Agência Rizzo, marketing médico digital" width={176} height={22} priority />
       </Link>
