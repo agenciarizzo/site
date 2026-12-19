@@ -9,10 +9,12 @@
 import { PROPOSTA_URL } from "@/lib/site";
 import { CTA_PROPOSTA } from "@/lib/nav";
 
-export function PortaProposta({ className, seta = true }: { className?: string; seta?: boolean }) {
+/** `rotulo` (opcional, 2026-12-19): texto próprio de uma página que testa outra chamada
+ *  (a v02 da /para-medicos); sem ele, o rótulo de sempre. Destino e medição não mudam. */
+export function PortaProposta({ className, seta = true, rotulo = CTA_PROPOSTA }: { className?: string; seta?: boolean; rotulo?: string }) {
   return (
     <a className={className} data-cta="proposta" href={PROPOSTA_URL}>
-      {CTA_PROPOSTA}
+      {rotulo}
       {seta && (
         <>
           {" "}

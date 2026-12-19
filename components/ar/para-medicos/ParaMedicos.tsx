@@ -38,6 +38,7 @@ import {
   type CategoriaParaMedicos,
 } from "@/content/para-medicos";
 import { Montagem } from "./Montagem";
+import { PortaProposta } from "@/components/PortaProposta";
 
 /** O botão da proposta no corpo: âncora pra montagem (nunca o link do app: a porta é aqui). */
 export function BotaoMontar({ lugar, className = "btn" }: { lugar: string; className?: string }) {
@@ -189,16 +190,18 @@ function Trilho({ cat }: { cat: CategoriaParaMedicos }) {
   );
 }
 
-export function ChamadaMontar({ texto, lugar }: { texto: string; lugar: string }) {
+/** `rotuloProposta` (v02, 2026-12-19): na página sem montagem embutida, o botão é o link do
+ *  qualificador do app (PortaProposta), com o rótulo dela. Sem ele, a âncora da montagem. */
+export function ChamadaMontar({ texto, lugar, rotuloProposta }: { texto: string; lugar: string; rotuloProposta?: string }) {
   return (
     <div className="pm-chamada">
       <p>{texto}</p>
-      <BotaoMontar lugar={lugar} />
+      {rotuloProposta ? <PortaProposta className="btn" rotulo={rotuloProposta} /> : <BotaoMontar lugar={lugar} />}
     </div>
   );
 }
 
-export function Servicos() {
+export function Servicos({ rotuloProposta }: { rotuloProposta?: string } = {}) {
   const s = SERVICOS_PARA_MEDICOS;
   const [sites, ...demais] = s.categorias;
   return (
@@ -208,7 +211,7 @@ export function Servicos() {
         {s.titulo}
       </h2>
       <Trilho cat={sites} />
-      <ChamadaMontar texto={CHAMADAS_PARA_MEDICOS.depoisDosSites} lugar="depois-dos-sites" />
+      <ChamadaMontar texto={CHAMADAS_PARA_MEDICOS.depoisDosSites} lugar="depois-dos-sites" rotuloProposta={rotuloProposta} />
       {demais.map((c) => (
         <Trilho key={c.id} cat={c} />
       ))}
@@ -217,7 +220,7 @@ export function Servicos() {
           {s.completo} <span aria-hidden>→</span>
         </Link>
       </p>
-      <ChamadaMontar texto={CHAMADAS_PARA_MEDICOS.depoisDosServicos} lugar="depois-dos-servicos" />
+      <ChamadaMontar texto={CHAMADAS_PARA_MEDICOS.depoisDosServicos} lugar="depois-dos-servicos" rotuloProposta={rotuloProposta} />
     </section>
   );
 }

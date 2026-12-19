@@ -33,7 +33,9 @@ const paginas = htmls
 // pra não aparecer pra quem já está no site. Ela mesma segue obrigada a linkar todas.
 // 2026-12-17: a página do fim da montagem (`/para-medicos/recebido`) só existe pra quem
 // enviou o formulário (mapa §7): mesma exceção, pelo mesmo motivo.
-const FORA_DA_MALHA = new Set(["/para-medicos", "/para-medicos/recebido"]);
+// 2026-12-19: a v02 da landing (`/para-medicos/v02`, a comparação no molde da home de 2022)
+// é URL de teste lado a lado, mesma exceção.
+const FORA_DA_MALHA = new Set(["/para-medicos", "/para-medicos/recebido", "/para-medicos/v02"]);
 const rotas = paginas.map((x) => x.rota).filter((r) => !FORA_DA_MALHA.has(r));
 
 let faltas = 0;
