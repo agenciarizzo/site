@@ -106,9 +106,13 @@ export function Fatos() {
 
 /* ───────────────────────────────────────── serviços com trabalhos reais ── */
 
-type Item =
-  | { tipo: "peca"; chave: string; p: PecaPortfolio }
-  | { tipo: "video"; chave: string; v: (typeof PORTFOLIO_VIDEOS)[string] };
+type Video = (typeof PORTFOLIO_VIDEOS)[string];
+type Item = { tipo: "peca"; chave: string; p: PecaPortfolio } | { tipo: "video"; chave: string; v: Video };
+
+/** Opções da v02 (2026-12-21). Sem elas, a /para-medicos gera o mesmo HTML de antes.
+ *  · `videos`: a lista do trilho de vídeo (a v02 tem a sua, um por cliente);
+ *  · `setas`: os botões ← → de cada trilho (o script da v02 os liga; sem JS ficam escondidos). */
+export type OpcoesTrilho = { videos?: Record<string, Video>; setas?: boolean };
 
 /**
  * As peças de uma categoria, do acervo: as mais novas primeiro (o registro cresce
@@ -116,7 +120,7 @@ type Item =
  * home. Categoria sem peça quebra o build (§⚖️: seção de prova vazia não vai ao ar).
  * Com `destaques` (a curadoria), vale só a lista escolhida, conferida contra o acervo.
  */
-function itensDa(cat: CategoriaParaMedicos): Item[] {
+function itensDa(cat: CategoriaParaMedicos, fonteVideos: Record<string, Video> = PORTFOLIO_VIDEOS): Item[] {
   const max = SERVICOS_PARA_MEDICOS.porCategoria;
   if (cat.destaques) {
     const escolhidas = cat.destaques.map((img) => {
@@ -145,7 +149,7 @@ function itensDa(cat: CategoriaParaMedicos): Item[] {
     vistos.add(p.cliente);
   }
   const videos: Item[] = cat.videos
-    ? Object.entries(PORTFOLIO_VIDEOS).map(([id, v]) => ({ tipo: "video", chave: `video:${id}`, v }))
+    ? Object.entries(fonteVideos).map(([id, v]) => ({ tipo: "video", chave: `video:${id}`, v }))
     : [];
   const pecas: Item[] = [...primeira, ...resto].map((p) => ({ tipo: "peca", chave: p.imagem, p }));
   const itens = [...videos, ...pecas].slice(0, max);
@@ -153,8 +157,55 @@ function itensDa(cat: CategoriaParaMedicos): Item[] {
   return itens;
 }
 
-function Trilho({ cat }: { cat: CategoriaParaMedicos }) {
-  const itens = itensDa(cat);
+function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: OpcoesTrilho }) {
+  const itens = itensDa(cat, opcoes.videos);
+  const idTrilho = `trilho-${cat.id}`;
+  const lista = (
+    <ul className="pm-trilho" id={opcoes.setas ? idTrilho : undefined} tabIndex={0} aria-label={`Trabalhos de ${cat.titulo}`}>
+      {itens.map((it) => {
+        const d = it.tipo === "peca" ? it.p : it.v;
+        return (
+          <li key={it.chave}>
+            <figure>
+              {it.tipo === "peca" ? (
+                <img src={it.p.imagem} alt={it.p.alt} width={it.p.largura} height={it.p.altura} loading="lazy" decoding="async" />
+              ) : (
+                <video muted loop playsInline controls preload="none" poster={it.v.poster} width={it.v.largura} height={it.v.altura} aria-label={it.v.alt}>
+                  {it.v.webm && <source src={it.v.webm} type="video/webm" />}
+                  <source src={it.v.src} type="video/mp4" />
+                </video>
+              )}
+              <figcaption>
+                <b>{d.cliente}</b>
+                <span>
+                  {d.espec} · {d.praca}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  if (opcoes.setas)
+    return (
+      <div className="pm-cat" id={`servico-${cat.id}`}>
+        <div className="pm-cat-cabeca">
+          <h3>{cat.titulo}</h3>
+          <p>{cat.linha}</p>
+        </div>
+        <div className="pm-trilho-caixa" data-trilho>
+          {lista}
+          {/* `hidden` até o script da v02 ligar: sem JS, o trilho segue rolando de lado (dedo, barra, teclado). */}
+          <button type="button" className="pm-seta pm-seta-ant" data-seta="-1" aria-controls={idTrilho} aria-label={`Voltar em ${cat.titulo}`} hidden>
+            <span aria-hidden>←</span>
+          </button>
+          <button type="button" className="pm-seta pm-seta-prox" data-seta="1" aria-controls={idTrilho} aria-label={`Avançar em ${cat.titulo}`} hidden>
+            <span aria-hidden>→</span>
+          </button>
+        </div>
+      </div>
+    );
   return (
     <div className="pm-cat" id={`servico-${cat.id}`}>
       <div className="pm-cat-cabeca">
@@ -201,7 +252,7 @@ export function ChamadaMontar({ texto, lugar, rotuloProposta }: { texto: string;
   );
 }
 
-export function Servicos({ rotuloProposta }: { rotuloProposta?: string } = {}) {
+export function Servicos({ rotuloProposta, trilho }: { rotuloProposta?: string; trilho?: OpcoesTrilho } = {}) {
   const s = SERVICOS_PARA_MEDICOS;
   const [sites, ...demais] = s.categorias;
   return (
@@ -210,10 +261,10 @@ export function Servicos({ rotuloProposta }: { rotuloProposta?: string } = {}) {
       <h2 id="h-servicos" className="h2">
         {s.titulo}
       </h2>
-      <Trilho cat={sites} />
+      <Trilho cat={sites} opcoes={trilho} />
       <ChamadaMontar texto={CHAMADAS_PARA_MEDICOS.depoisDosSites} lugar="depois-dos-sites" rotuloProposta={rotuloProposta} />
       {demais.map((c) => (
-        <Trilho key={c.id} cat={c} />
+        <Trilho key={c.id} cat={c} opcoes={trilho} />
       ))}
       <p className="pm-completo">
         <Link href="/portfolio">

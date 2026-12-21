@@ -1,52 +1,44 @@
 /* A v02 da /para-medicos (rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md §10): só o que é
    dela. O resto (quem procura, chamada, serviços, RizzoOS, fecho) usa as classes da
-   atual (para-medicos.css) e da linha `.dg`. Herói PARADO: nenhuma animação.
+   atual (para-medicos.css) e da linha `.dg`. Desde 21/12 o herói tem lasers (só CSS,
+   transform/opacity) e os trilhos têm setas.
    Fundo preto da arte do mapa; amarelo só sobre o escuro (A2). */
 
-/* ── barra do topo: praças, telefone e WhatsApp ──────────────────────────── */
+/* ── barra do topo: só as redes, em ícone (21/12) ──────────────────────── */
 .dg .v2-barra {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px 24px;
-  padding: 10px var(--lado);
+  justify-content: flex-end;
+  padding: 8px var(--lado);
   background: #000;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
-  font-size: 13px;
-  line-height: 1.4;
 }
-.dg .v2-barra p {
-  margin: 0;
-}
-.dg .v2-pracas span {
-  color: #94a3b8;
-}
-.dg .v2-pracas span::before {
-  content: "· ";
-}
-.dg .v2-contato {
+.dg .v2-redes,
+.dg .v2-redes-lista {
   display: flex;
   align-items: center;
-  gap: 18px;
-}
-.dg .v2-contato a {
-  color: #fff;
-  font-weight: 600;
-}
-.dg .v2-zap {
-  display: inline-flex;
-  align-items: center;
   gap: 6px;
+}
+.dg .v2-redes a {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #e2e8f0;
+  transition: background-color 0.2s, color 0.2s;
+}
+.dg .v2-redes a:hover,
+.dg .v2-redes a:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
   color: #fff;
 }
-.dg .v2-zap svg {
-  width: 16px;
-  height: 16px;
+.dg .v2-redes svg {
+  width: 18px;
+  height: 18px;
 }
 
-/* ── herói parado sobre o mapa ───────────────────────────────────────────── */
+/* ── herói sobre o mapa ───────────────────────────────────────────── */
 .dg .v2-hero {
   position: relative;
   min-height: clamp(560px, 46vw, 720px);
@@ -59,6 +51,15 @@
   background-size: cover;
   background-position: right center;
   color: #fff;
+}
+.dg .v2-hero {
+  overflow: hidden;
+  isolation: isolate;
+}
+.dg .v2-logo,
+.dg .v2-hero-texto {
+  position: relative;
+  z-index: 1;
 }
 .dg .v2-logo {
   display: inline-flex;
@@ -102,13 +103,6 @@
 @media (max-width: 900px) {
   .dg .v2-barra {
     justify-content: center;
-    text-align: center;
-  }
-  .dg .v2-pracas span {
-    display: block;
-  }
-  .dg .v2-pracas span::before {
-    content: none;
   }
   /* o mapa fica atrás do texto: um véu escuro embaixo segura a leitura */
   /* no celular, a arte em pé (já escurecida); o véu só firma o pé, onde fica o botão */
@@ -129,5 +123,211 @@
   }
   .dg .v2-frase {
     font-size: 16px;
+  }
+}
+
+/* ── lasers do herói (21/12) ─────────────────────────────────────────────
+   Feixes finos que cruzam a arte na diagonal, teal e amarelo sobre o PRETO (A2: amarelo
+   nunca sobre papel). Só transform e opacity (composição na GPU, sem repintar), um feixe
+   por vez na maior parte do tempo: é brilho de fundo, não show. No celular ficam 2 dos 5,
+   mais lentos; com `prefers-reduced-motion` somem. */
+.dg .v2-lasers {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.dg .v2-laser {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 2px;
+  opacity: 0;
+  transform-origin: center;
+  will-change: transform, opacity;
+  mix-blend-mode: screen;
+  animation: v2-laser 9s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.dg .v2-laser::after {
+  /* o halo: a mesma linha, borrada, mais larga */
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+  background: inherit;
+  filter: blur(6px);
+  opacity: 0.55;
+}
+.dg .l1 {
+  top: 22%;
+  --giro: -14deg;
+  background: linear-gradient(90deg, transparent 0 30%, rgba(45, 212, 191, 0.9) 50%, transparent 70%);
+  animation-delay: 0s;
+}
+.dg .l2 {
+  top: 58%;
+  --giro: 9deg;
+  background: linear-gradient(90deg, transparent 0 35%, rgba(255, 210, 0, 0.85) 50%, transparent 65%);
+  animation-delay: 1.8s;
+  animation-duration: 11s;
+}
+.dg .l3 {
+  top: 40%;
+  --giro: -32deg;
+  background: linear-gradient(90deg, transparent 0 38%, rgba(45, 212, 191, 0.7) 50%, transparent 62%);
+  animation-delay: 4.1s;
+  animation-duration: 10s;
+}
+.dg .l4 {
+  top: 78%;
+  --giro: -6deg;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0 30%, rgba(255, 255, 255, 0.7) 50%, transparent 70%);
+  animation-delay: 6.2s;
+  animation-duration: 12s;
+}
+.dg .l5 {
+  top: 12%;
+  --giro: 22deg;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0 36%, rgba(255, 210, 0, 0.7) 50%, transparent 64%);
+  animation-delay: 7.5s;
+  animation-duration: 13s;
+}
+@keyframes v2-laser {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--giro)) translateX(-45%);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  38% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0;
+    transform: rotate(var(--giro)) translateX(45%);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--giro)) translateX(45%);
+  }
+}
+@media (max-width: 900px) {
+  .dg .l3,
+  .dg .l4,
+  .dg .l5 {
+    display: none;
+  }
+  .dg .v2-laser::after {
+    filter: none;
+    inset: -2px 0;
+    opacity: 0.35;
+  }
+  .dg .l1 {
+    animation-duration: 12s;
+  }
+  .dg .l2 {
+    animation-duration: 14s;
+  }
+  /* o véu do celular fica por cima dos feixes, embaixo do texto */
+  .dg .v2-hero::before {
+    z-index: 0;
+  }
+}
+
+/* ── trilhos com setas e arrasto (21/12) ─────────────────────────────────── */
+.dg .pm-trilho-caixa {
+  position: relative;
+}
+.dg .pm-trilho-caixa .pm-trilho {
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+.dg .pm-trilho-caixa[data-ligado] .pm-trilho {
+  cursor: grab;
+}
+.dg .pm-trilho[data-arrastando] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.dg .pm-trilho[data-arrastando] * {
+  pointer-events: none;
+}
+/* a dica de que tem mais: a borda direita esmaece enquanto houver o que rolar */
+.dg .pm-trilho-caixa[data-ligado]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 14px;
+  width: min(12vw, 96px);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--papel, #f4efe6));
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.dg .pm-trilho-caixa[data-fim]::after {
+  opacity: 0;
+}
+.dg .pm-seta {
+  position: absolute;
+  z-index: 2;
+  top: calc(clamp(220px, 24vw, 320px) / 2 - 26px);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--chumbo);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s, background-color 0.2s, color 0.2s;
+}
+.dg .pm-seta:hover {
+  background: var(--amarelo);
+  color: var(--chumbo);
+}
+.dg .pm-seta:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+.dg .pm-seta:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.dg .pm-seta-ant {
+  left: max(8px, calc(var(--lado) - 26px));
+}
+.dg .pm-seta-prox {
+  right: max(8px, calc(var(--lado) - 26px));
+}
+@media (max-width: 900px) {
+  .dg .pm-seta {
+    width: 44px;
+    height: 44px;
+    top: calc(clamp(220px, 24vw, 320px) / 2 - 22px);
+    font-size: 19px;
+  }
+}
+
+/* ── fecho na vinheta da home (21/12) ────────────────────────────────────── */
+.dg .v2-vinheta {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg .v2-laser {
+    animation: none;
+    display: none;
+  }
+  .dg .pm-seta {
+    transition: none;
   }
 }
