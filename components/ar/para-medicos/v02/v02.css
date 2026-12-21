@@ -331,3 +331,57 @@
     transition: none;
   }
 }
+
+/* ── peça que amplia e site que abre (21/12) ───────────────────────────────
+   Clique na peça abre o lightbox da casa (PecaLightbox, `:target`, regras em
+   globals.css) com setas pela categoria; peça de site com endereço no cadastro
+   ganha "Ver o site" na legenda e no lightbox. */
+.dg .pm-amplia {
+  display: block;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+.dg .pm-amplia img {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.dg .pm-amplia:hover img,
+.dg .pm-amplia:focus-visible img {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+}
+.dg .pm-amplia:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+.dg .pm-ver-site {
+  margin-top: 4px;
+  width: max-content;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dg .pm-ver-site:hover {
+  color: var(--chumbo);
+}
+.dg .pm-cat .peca-lightbox a {
+  color: var(--ink, #16130e);
+}
+.dg .pm-cat .peca-lightbox .peca-site {
+  justify-self: center;
+  margin-top: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--chumbo);
+  font-weight: 700;
+  text-decoration: none;
+}
+.dg .pm-cat .peca-lightbox img {
+  border-radius: 8px;
+}
+/* fundo cheio: a 93% da casa, sobre o papel claro desta página, deixava ler o bloco de trás */
+.dg .pm-cat .peca-lightbox:target {
+  background: #16130e;
+}

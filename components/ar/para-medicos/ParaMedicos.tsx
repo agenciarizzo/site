@@ -39,6 +39,9 @@ import {
 } from "@/content/para-medicos";
 import { Montagem } from "./Montagem";
 import { PortaProposta } from "@/components/PortaProposta";
+import { PecaLightbox } from "@/components/PecaLightbox";
+import { slugPeca } from "@/components/PortfolioPecas";
+import { enderecoDe } from "@/lib/enderecos";
 
 /** O botão da proposta no corpo: âncora pra montagem (nunca o link do app: a porta é aqui). */
 export function BotaoMontar({ lugar, className = "btn" }: { lugar: string; className?: string }) {
@@ -111,7 +114,10 @@ type Item = { tipo: "peca"; chave: string; p: PecaPortfolio } | { tipo: "video";
 
 /** Opções da v02 (2026-12-21). Sem elas, a /para-medicos gera o mesmo HTML de antes.
  *  · `videos`: a lista do trilho de vídeo (a v02 tem a sua, um por cliente);
- *  · `setas`: os botões ← → de cada trilho (o script da v02 os liga; sem JS ficam escondidos). */
+ *  · `setas`: os botões ← → de cada trilho (o script da v02 os liga; sem JS ficam escondidos),
+ *    e cada peça abre GRANDE no lightbox da casa (PecaLightbox, `:target`, zero JS), com as
+ *    setas andando pelas peças da mesma categoria (galeria). Peça de site com endereço no
+ *    cadastro (lib/enderecos.ts, regra 9) ganha "Ver o site" na legenda e no lightbox. */
 export type OpcoesTrilho = { videos?: Record<string, Video>; setas?: boolean };
 
 /**
@@ -157,6 +163,9 @@ function itensDa(cat: CategoriaParaMedicos, fonteVideos: Record<string, Video> =
   return itens;
 }
 
+/** O site no ar de uma peça de SITE, só com endereço no cadastro (regra 9). */
+const siteDa = (p: PecaPortfolio) => (p.servico === "Site" ? enderecoDe(p.cliente) : undefined);
+
 function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: OpcoesTrilho }) {
   const itens = itensDa(cat, opcoes.videos);
   const idTrilho = `trilho-${cat.id}`;
@@ -168,7 +177,9 @@ function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: Opco
           <li key={it.chave}>
             <figure>
               {it.tipo === "peca" ? (
-                <img src={it.p.imagem} alt={it.p.alt} width={it.p.largura} height={it.p.altura} loading="lazy" decoding="async" />
+                <a className="pm-amplia" href={`#${slugPeca(it.p.imagem)}`} aria-label={`Ampliar: ${it.p.alt}`}>
+                  <img src={it.p.imagem} alt={it.p.alt} width={it.p.largura} height={it.p.altura} loading="lazy" decoding="async" />
+                </a>
               ) : (
                 <video muted loop playsInline controls preload="none" poster={it.v.poster} width={it.v.largura} height={it.v.altura} aria-label={it.v.alt}>
                   {it.v.webm && <source src={it.v.webm} type="video/webm" />}
@@ -180,6 +191,11 @@ function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: Opco
                 <span>
                   {d.espec} · {d.praca}
                 </span>
+                {it.tipo === "peca" && siteDa(it.p) && (
+                  <a className="pm-ver-site" href={siteDa(it.p)} target="_blank" rel="noopener">
+                    Ver o site <span aria-hidden>↗</span>
+                  </a>
+                )}
               </figcaption>
             </figure>
           </li>
@@ -187,6 +203,18 @@ function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: Opco
       })}
     </ul>
   );
+  const pecas = itens.flatMap((it) => (it.tipo === "peca" ? [it.p] : []));
+  const galeria = pecas.map((p, i) => (
+    <PecaLightbox
+      key={p.imagem}
+      p={p}
+      id={slugPeca(p.imagem)}
+      anterior={i > 0 ? slugPeca(pecas[i - 1].imagem) : undefined}
+      proxima={i < pecas.length - 1 ? slugPeca(pecas[i + 1].imagem) : undefined}
+      voltar={`#servico-${cat.id}`}
+      site={siteDa(p)}
+    />
+  ));
   if (opcoes.setas)
     return (
       <div className="pm-cat" id={`servico-${cat.id}`}>
@@ -204,6 +232,7 @@ function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: Opco
             <span aria-hidden>→</span>
           </button>
         </div>
+        {galeria}
       </div>
     );
   return (
