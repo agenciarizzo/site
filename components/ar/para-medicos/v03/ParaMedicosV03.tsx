@@ -14,7 +14,7 @@ import { SBH_PARCERIA } from "@/content/home";
 import { IconeWhats } from "@/components/athos/IconeWhats";
 import { IconesSociais } from "@/components/athos/IconesSociais";
 import { CTA_WHATSAPP, ROTA_PORTAO } from "@/lib/nav";
-import { BotaoMontar, QuemProcura, RizzoosPorDentro } from "../ParaMedicos";
+import { BotaoMontar, QuemProcura } from "../ParaMedicos";
 import { Passagem } from "./Passagem";
 
 /** O avião da entrada do RizzoOS e dos banners (rizzo-os → src/components/login/voo/desenho.ts), verbatim. */
@@ -33,7 +33,7 @@ export function Rota() {
   );
 }
 
-function Azulejo({ codigo, semente, cols, rows, className = "" }: { codigo: CodigoKit; semente: number; cols: number; rows: number; className?: string }) {
+export function Azulejo({ codigo, semente, cols, rows, className = "" }: { codigo: CodigoKit; semente: number; cols: number; rows: number; className?: string }) {
   return (
     <div
       className={`v3-azulejo ${className}`}
@@ -47,7 +47,7 @@ function Azulejo({ codigo, semente, cols, rows, className = "" }: { codigo: Codi
 type Cor = "ca" | "cb" | "ac" | "bc";
 
 /** Um bilhete inteiro: corpo + canhoto com o código de barras. `cor` é a dupla do kit. */
-function Bilhete({ cor, children }: { cor: Cor; children: ReactNode }) {
+export function Bilhete({ cor, children }: { cor: Cor; children: ReactNode }) {
   return (
     <div className={`v3-moldura v3-${cor}`}>
       <div className="v3-bilhete">
@@ -135,16 +135,6 @@ export function HeroV03() {
         </div>
       </div>
     </section>
-  );
-}
-
-/** Ticket 1 (chumbo com papel): o RizzoOS por dentro. */
-export function RizzoosV03() {
-  return (
-    <Bilhete cor="cb">
-      <Azulejo codigo="T01-CB" semente={1155} cols={20} rows={2} />
-      <RizzoosPorDentro />
-    </Bilhete>
   );
 }
 

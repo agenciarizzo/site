@@ -76,14 +76,15 @@ export function Passagem() {
                     {i + 1}. {d.rotulo}
                   </span>
                 </label>
-                <div className="pm-niveis" role="group" aria-label={d.rotulo}>
-                  {d.niveis.map((n, k) => (
-                    <label key={n.id}>
-                      <input type="radio" name={`nivel_${d.id}`} value={n.id} defaultChecked={k === 0} />
-                      <span>{n.rotulo}</span>
-                    </label>
+                {/* O detalhe do serviço mora DENTRO da linha, em lugar já reservado: marcar não faz o bilhete
+                    crescer (dono, 2026-12-22: "não quero que desça quando aciona o menu"). */}
+                <select className="v3-nivel" name={`nivel_${d.id}`} defaultValue={d.niveis[0].id} aria-label={`Detalhe de ${d.rotulo}`}>
+                  {d.niveis.map((n) => (
+                    <option key={n.id} value={n.id}>
+                      {n.rotulo}
+                    </option>
                   ))}
-                </div>
+                </select>
               </li>
             ))}
           </ol>

@@ -22,9 +22,9 @@ export const DESTINOS_V03: { id: string; rotulo: string; niveis: { id: string; r
     id: "trafego",
     rotulo: "Tráfego pago",
     niveis: [
-      { id: "os_dois", rotulo: "Google, Instagram e Facebook", blocos: [{ id: "google" }, { id: "meta" }] },
+      { id: "os_dois", rotulo: "Google e Meta", blocos: [{ id: "google" }, { id: "meta" }] },
       { id: "google", rotulo: "Só Google", blocos: [{ id: "google" }] },
-      { id: "meta", rotulo: "Só Instagram e Facebook", blocos: [{ id: "meta" }] },
+      { id: "meta", rotulo: "Só Meta (Instagram e Facebook)", blocos: [{ id: "meta" }] },
     ],
   },
   {
@@ -33,14 +33,14 @@ export const DESTINOS_V03: { id: string; rotulo: string; niveis: { id: string; r
     niveis: [
       { id: "1_post", rotulo: "1 post por semana", blocos: [{ id: "redes", nivel: "1_post" }] },
       { id: "2_posts", rotulo: "2 posts por semana", blocos: [{ id: "redes", nivel: "2_posts" }] },
-      { id: "constante", rotulo: "Reels, carrosséis e stories toda semana", blocos: [{ id: "redes", nivel: "constante" }] },
+      { id: "constante", rotulo: "Completo: reels, carrosséis e stories", blocos: [{ id: "redes", nivel: "constante" }] },
     ],
   },
   {
     id: "videos",
     rotulo: "Vídeos",
     niveis: [
-      { id: "edicao", rotulo: "Eu gravo e vocês editam", blocos: [{ id: "videos", nivel: "edicao" }] },
+      { id: "edicao", rotulo: "Eu gravo, vocês editam", blocos: [{ id: "videos", nivel: "edicao" }] },
       { id: "animacoes", rotulo: "Animações", blocos: [{ id: "videos", nivel: "animacoes" }] },
     ],
   },

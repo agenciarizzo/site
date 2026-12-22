@@ -29,3 +29,5 @@ export const CASAS: number = publicada.length + novasDaViva.length;
 export const ESTADOS: number = new Set(publicada.map((c) => c.uf)).size;
 /** Cidades com casa na carteira publicada (= `alcanceDaCasa().cidades`). */
 export const CIDADES: number = new Set(publicada.map((c) => c.cidade)).size;
+/** Casas da carteira publicada numa cidade (mesma régua de cima: sem os `OCULTOS`). */
+export const casasEm = (cidade: string): number => publicada.filter((c) => c.cidade === cidade).length;

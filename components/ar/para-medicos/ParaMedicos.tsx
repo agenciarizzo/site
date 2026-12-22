@@ -204,6 +204,8 @@ function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: Opco
     </ul>
   );
   const pecas = itens.flatMap((it) => (it.tipo === "peca" ? [it.p] : []));
+  // `#fechar` não existe na página, de propósito: tira o `:target` da peça sem mover a rolagem (dono,
+  // 2026-12-22). Com a âncora da seção, fechar a peça pulava a página para o alto do trilho.
   const galeria = pecas.map((p, i) => (
     <PecaLightbox
       key={p.imagem}
@@ -211,7 +213,7 @@ function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: Opco
       id={slugPeca(p.imagem)}
       anterior={i > 0 ? slugPeca(pecas[i - 1].imagem) : undefined}
       proxima={i < pecas.length - 1 ? slugPeca(pecas[i + 1].imagem) : undefined}
-      voltar={`#servico-${cat.id}`}
+      voltar="#fechar"
       site={siteDa(p)}
     />
   ));
