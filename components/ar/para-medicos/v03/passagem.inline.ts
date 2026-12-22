@@ -1,6 +1,6 @@
 // O pouco de JS que a passagem (v03) tem a mais que a montagem. `<script>` cru, zero "use client".
 
-/** Quem vem da peça chega com os itens dela marcados: `/para-medicos/v03?servicos=site,redes`. */
+/** Quem vem da peça chega com os itens dela marcados: `/para-medicos?servicos=site,redes`. */
 export const DESTINO_JS = `
 (function(){
   try{

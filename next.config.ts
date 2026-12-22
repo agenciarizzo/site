@@ -129,6 +129,8 @@ const EXATOS: Array<{ de: string; para: string }> = [
   // sitemap, então esta linha faz a inscrição velha passar a ler o sitemap novo sozinha —
   // sem depender de alguém lembrar de trocar a inscrição na mão (§23.6-1).
   { de: "/sitemap-estatico.xml", para: "/sitemap.xml" },
+  // O fim da v03, que virou a /para-medicos em 2026-12-22 (só pra quem recarregar a aba).
+  { de: "/para-medicos/v03/recebido", para: "/para-medicos/recebido" },
 ];
 
 /**

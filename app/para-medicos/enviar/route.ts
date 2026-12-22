@@ -1,4 +1,4 @@
-// /para-medicos/enviar — o servidor do site recebe a MONTAGEM da landing e repassa
+// /para-medicos/enviar — o servidor do site recebe o PEDIDO da landing e repassa
 // à edge `proposta-entrada` do RizzoOS (rizzo-os → supabase/functions/proposta-entrada,
 // viva desde 13/12; esta rota USA a edge, não muda nada nela).
 //
@@ -17,6 +17,7 @@
 // recebe o IP de quem preencheu em `x-lead-ip` (só o hash é gravado).
 import { NextResponse, type NextRequest } from "next/server";
 import { BLOCOS_MONTAGEM, ROTA_PARA_MEDICOS, ROTA_RECEBIDO_PARA_MEDICOS } from "@/content/para-medicos";
+import { DESTINOS_V03 } from "@/content/para-medicos-v03";
 
 export const dynamic = "force-dynamic";
 
@@ -63,13 +64,17 @@ export async function POST(req: NextRequest) {
   // a isca: quem preenche é robô, e recebe a mesma página de quem é gente (sem contar conversão)
   if (campo(d, "site", 200) !== "") return recebido(req, false);
 
-  // Os blocos: só id e nível, e só os que a montagem oferece (o resto mora no banco do RizzoOS).
+  // Os serviços: só os que a página oferece, traduzidos pros blocos do funil (o resto mora no banco do RizzoOS).
   const marcados = new Set(d.getAll("bloco").map((v) => String(v)));
-  const blocos = BLOCOS_MONTAGEM.filter((b) => marcados.has(b.id)).map((b) => {
-    if (!b.niveis) return { id: b.id };
-    const nivel = campo(d, `nivel_${b.id}`, 40);
-    return { id: b.id, nivel: b.niveis.some((n) => n.id === nivel) ? nivel : b.niveis[0].id };
+  const blocos = DESTINOS_V03.filter((x) => marcados.has(x.id)).flatMap((x) => {
+    const nivel = campo(d, `nivel_${x.id}`, 40);
+    return (x.niveis.find((n) => n.id === nivel) ?? x.niveis[0]).blocos;
   });
+  // Quem abriu a página ANTES da troca de 22/12 ainda envia a montagem antiga: os blocos que o menu novo não
+  // tem (google, meta, artigos, marca, tv) entram pelo id, e o CRM ou CNPJ que ela pedia vai junto (abaixo).
+  for (const b of BLOCOS_MONTAGEM) {
+    if (marcados.has(b.id) && !DESTINOS_V03.some((x) => x.id === b.id)) blocos.push({ id: b.id });
+  }
   const tipo = campo(d, "tipo", 10);
   if (blocos.length === 0 || (tipo !== "medico" && tipo !== "clinica")) return volta(req, "nao-enviado");
 
@@ -78,10 +83,13 @@ export async function POST(req: NextRequest) {
     email: campo(d, "email", 160),
     whatsapp: campo(d, "whatsapp", 20),
     tipo,
-    ...(tipo === "medico" ? { crm: campo(d, "crm", 10), uf: campo(d, "uf", 2) } : { cnpj: campo(d, "cnpj", 18) }),
+    // só a montagem antiga manda (acima); o pedido em três passos não pede registro (dono, 22/12)
+    ...(d.has("crm") || d.has("cnpj") ? (tipo === "medico" ? { crm: campo(d, "crm", 10), uf: campo(d, "uf", 2) } : { cnpj: campo(d, "cnpj", 18) }) : {}),
     blocos,
     aceita_noticias: d.get("aceita_noticias") === "sim",
     pagina: ROTA_PARA_MEDICOS,
+    especialidade: campo(d, "especialidade", 80),
+    cidade: campo(d, "cidade", 80),
     ...(PRODUCAO ? {} : { test_to: TESTE_PARA }),
   };
   for (const k of CLIQUE) {
