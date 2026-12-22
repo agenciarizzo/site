@@ -1,0 +1,307 @@
+/* A v03 da /para-medicos: a cor do kit "Zero fricção" por cima da folha da atual.
+   Só amarelo #FFD200, chumbo, papel, branco e teal; sem ouro e sem navy. */
+
+/* topo e herói: o bilhete CA (chumbo com amarelo) */
+.dg.v3 .pm-topo {
+  background: var(--chumbo);
+  border-bottom: 0;
+}
+.dg.v3 .pm-logo img {
+  height: 22px;
+}
+.dg.v3 .btn:hover {
+  background: #fff;
+  color: var(--chumbo);
+}
+.dg.v3 .pm-hero {
+  background: var(--chumbo);
+  padding-top: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+.dg.v3 .pm-hero-texto {
+  gap: 0;
+}
+.dg.v3 .v3-assinatura {
+  margin: 0;
+  font-size: clamp(46px, 7vw, 104px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: #fff;
+}
+.dg.v3 .v3-assinatura > * {
+  display: block;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+.dg.v3 .v3-assinatura b {
+  color: var(--amarelo);
+}
+.dg.v3 .pm-hero h1 {
+  margin-top: clamp(24px, 2.6vw, 40px);
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.dg.v3 .pm-hero h1 span {
+  display: inline;
+}
+.dg.v3 .pm-lede {
+  margin-top: 14px;
+  color: var(--bege);
+}
+
+/* a montagem: o bilhete de papel, com o picote embaixo do passo */
+.dg.v3 .pm-cartao {
+  position: relative;
+  background: var(--papel);
+  color: var(--chumbo);
+  border-radius: 6px;
+  box-shadow: none;
+}
+.dg.v3 .pm-form[data-js] .pm-prog {
+  position: relative;
+  color: var(--chumbo);
+  margin: 0 calc(-1 * clamp(20px, 2.4vw, 32px)) 6px;
+  padding: 0 clamp(20px, 2.4vw, 32px) 22px;
+  border-bottom: 2px dashed var(--chumbo);
+}
+.dg.v3 .pm-prog::before,
+.dg.v3 .pm-prog::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--chumbo);
+}
+.dg.v3 .pm-prog::before {
+  left: -11px;
+}
+.dg.v3 .pm-prog::after {
+  right: -11px;
+}
+.dg.v3 .pm-prog i {
+  height: 6px;
+  border-radius: 0;
+  background: var(--bege-escuro);
+}
+.dg.v3 .pm-prog b {
+  background: var(--chumbo);
+}
+.dg.v3 .pm-form legend,
+.dg.v3 .pm-pergunta,
+.dg.v3 .pm-campo,
+.dg.v3 .pm-nota,
+.dg.v3 .pm-privacidade,
+.dg.v3 .pm-privacidade a,
+.dg.v3 .pm-niveis label,
+.dg.v3 .pm-noticias,
+.dg.v3 .pm-cartao .pm-volta {
+  color: var(--chumbo);
+}
+.dg.v3 .pm-cartao .pm-volta:hover {
+  color: #000;
+}
+.dg.v3 .pm-opcao span {
+  background: var(--chumbo);
+  color: #fff;
+  border-radius: 6px;
+}
+.dg.v3 .pm-opcao:hover span,
+.dg.v3 .pm-opcao input:checked + span {
+  background: var(--amarelo);
+  color: var(--chumbo);
+}
+.dg.v3 .pm-opcao input:focus-visible + span,
+.dg.v3 .pm-bloco input:focus-visible + span {
+  outline-color: var(--chumbo);
+}
+.dg.v3 .pm-campo input,
+.dg.v3 .pm-campo select {
+  background: #fff;
+  border-color: var(--cinza-neutro);
+  border-radius: 6px;
+}
+.dg.v3 .pm-campo input:focus,
+.dg.v3 .pm-campo select:focus {
+  border-color: var(--chumbo);
+  box-shadow: 0 0 0 3px var(--amarelo);
+}
+.dg.v3 .pm-campo input::placeholder {
+  color: var(--cinza-texto);
+}
+.dg.v3 .pm-bloco span {
+  color: var(--chumbo);
+  border-color: var(--cinza-neutro);
+  border-radius: 6px;
+}
+.dg.v3 .pm-bloco input:checked + span {
+  border-color: var(--chumbo);
+}
+.dg.v3 .pm-niveis input,
+.dg.v3 .pm-noticias input {
+  accent-color: var(--chumbo);
+}
+.dg.v3 .pm-cartao .pm-aviso {
+  background: var(--amarelo);
+}
+.dg.v3 .pm-cartao .btn:hover {
+  background: var(--chumbo);
+  color: #fff;
+}
+
+/* as paredes: 16 módulos no computador, 8 no telefone; sangram de ponta a ponta */
+.dg.v3 .v3-faixa {
+  overflow: hidden;
+  aspect-ratio: 16 / 2;
+}
+.dg.v3 .v3-encaixa > div > div {
+  animation: v3-encaixe 0.75s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+@keyframes v3-encaixe {
+  from {
+    opacity: 0;
+    transform: translateX(60%) rotate(90deg);
+  }
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 1) {
+  animation-delay: 0.15s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 2) {
+  animation-delay: 0.22s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 3) {
+  animation-delay: 0.29s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 4) {
+  animation-delay: 0.36s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 5) {
+  animation-delay: 0.43s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 6) {
+  animation-delay: 0.50s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 7) {
+  animation-delay: 0.57s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 8) {
+  animation-delay: 0.64s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 9) {
+  animation-delay: 0.71s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 10) {
+  animation-delay: 0.78s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 11) {
+  animation-delay: 0.85s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 12) {
+  animation-delay: 0.92s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 13) {
+  animation-delay: 0.99s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 14) {
+  animation-delay: 1.06s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 15) {
+  animation-delay: 1.13s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(16n + 16) {
+  animation-delay: 1.20s;
+}
+
+/* fatos: AC */
+.dg.v3 .pm-fatos {
+  background: var(--amarelo);
+  border: 0;
+}
+.dg.v3 .pm-trilho img,
+.dg.v3 .pm-trilho video {
+  border-radius: 6px;
+}
+.dg.v3 .pm-chamada {
+  border-radius: 6px;
+}
+.dg.v3 .pm-chamada p {
+  font-weight: 500;
+}
+.dg.v3 .pm-completo a {
+  color: var(--chumbo);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* o RizzoOS por dentro: TC no lugar do navy */
+.dg.v3 .pm-os {
+  background: var(--chumbo);
+}
+.dg.v3 .pm-os > .rot,
+.dg.v3 .pm-tela figcaption b {
+  color: var(--amarelo);
+}
+.dg.v3 .pm-os-texto,
+.dg.v3 .pm-os-nota,
+.dg.v3 .pm-tela figcaption span {
+  color: var(--bege);
+}
+
+/* quem procura: AC, fundo amarelo inteiro com a letra toda chumbo */
+.dg.v3 .pm-quem {
+  background: var(--amarelo);
+}
+.dg.v3 .pm-perfis li {
+  border-color: var(--chumbo);
+}
+.dg.v3 .pm-perfis b {
+  color: var(--chumbo);
+}
+
+/* o fecho: TB (branco grande sobre o teal) */
+.dg.v3 .pm-fecho {
+  background: var(--teal);
+}
+.dg.v3 .pm-fecho .h2 {
+  color: #fff;
+}
+.dg.v3 .pm-sair {
+  border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+  .dg.v3 .v3-faixa {
+    aspect-ratio: 8 / 2;
+  }
+  .dg.v3 .v3-faixa > div {
+    width: 200% !important;
+  }
+  .dg.v3 .pm-hero {
+    gap: 0;
+    padding-top: 14px;
+  }
+  .dg.v3 .v3-assinatura {
+    order: 1;
+    font-size: clamp(42px, 13.4vw, 84px);
+  }
+  .dg.v3 .pm-hero h1 {
+    margin: 12px 0 18px;
+    font-size: clamp(18px, 5.1vw, 28px);
+  }
+  .dg.v3 .pm-hero h1 span {
+    display: block;
+  }
+  .dg.v3 .pm-lede {
+    margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg.v3 .v3-encaixa > div > div {
+    animation: none;
+  }
+}
