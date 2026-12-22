@@ -540,7 +540,7 @@ body:has(.dg.v3) .consent-aceita {
 }
 .dg.v3 .v3-parceiros > div {
   display: grid;
-  gap: 8px;
+  gap: 12px;
   min-width: 0;
 }
 .dg.v3 .v3-parceiros p {
@@ -549,14 +549,6 @@ body:has(.dg.v3) .consent-aceita {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-.dg.v3 .v3-parceiros a {
-  color: var(--tinta);
-  font-size: 14px;
-  font-weight: 600;
-}
-.dg.v3 .v3-parceiros > div a:hover {
-  text-decoration: underline;
 }
 .dg.v3 .v3-parceiros > div img {
   display: block;

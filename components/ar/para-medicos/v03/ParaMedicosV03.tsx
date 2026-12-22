@@ -93,12 +93,11 @@ export function Assinatura() {
 }
 
 /** A barra de autoridade no canhoto (dono, 2026-12-22). O selo do Google é a imagem oficial, com o link
- *  do snippet: a regra do programa proíbe mudar cor ou proporção e pede meia altura livre em volta. A
- *  Meta entra em texto: o selo dela é só de quem tem o nível "com selo", e a casa é membro. */
+ *  do snippet: a regra do programa proíbe mudar cor ou proporção e pede meia altura livre em volta. O
+ *  SBH recomenda a agência (dono, 2026-12-22). A Meta fica fora até a casa ter o selo dela. */
 function Parceiros() {
   const google = SELOS.find((s) => "selo" in s);
-  const meta = SELOS.find((s) => s.rotulo === "Meta Business Partners");
-  if (!google || !("selo" in google) || !meta) throw new Error("[para-medicos/v03] SELOS sem Google ou Meta");
+  if (!google || !("selo" in google)) throw new Error("[para-medicos/v03] SELOS sem o selo do Google");
   const sbh = SBH_PARCERIA;
   return (
     <div className="v3-parceiros">
@@ -106,12 +105,9 @@ function Parceiros() {
         <img src={google.selo} alt="Selo Google Partner" width={67} height={64} />
       </a>
       <div>
-        <p>{PARCEIROS_V03.rotulo}</p>
+        <p>{PARCEIROS_V03.sbh}</p>
         <a href={sbh.link.href} target="_blank" rel="noopener">
           <img src={sbh.logo.src} alt={sbh.logo.alt} width={sbh.logo.w} height={sbh.logo.h} />
-        </a>
-        <a href={meta.href} target="_blank" rel="noopener">
-          {meta.rotulo} · {PARCEIROS_V03.nivelMeta}
         </a>
       </div>
     </div>
