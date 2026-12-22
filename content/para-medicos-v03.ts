@@ -6,50 +6,53 @@ export const ASSINATURA_V03 = { nome: "Agência Rizzo.", mote: "Zero fricção."
 
 /**
  * Os quatro serviços da PEÇA (dono, 2026-12-22), na mesma ordem e com os mesmos nomes: o anúncio
- * simula este menu, então o que ele mostra tem de existir aqui. `blocos` são os ids do funil do
- * RizzoOS (os mesmos de BLOCOS_MONTAGEM); a rota de envio traduz.
+ * simula este menu, então o que ele mostra tem de existir aqui. As opções (`niveis`) são o 2º passo, só dos
+ * serviços marcados (dono, mesmo dia: "não ficou claro que tem possibilidade de escolher item" e "ficou
+ * espremido"); `curto` é o que cabe no botão, `rotulo` é o que o leitor de tela diz. `blocos` são os ids do funil
+ * do RizzoOS (os mesmos de BLOCOS_MONTAGEM); a rota de envio traduz.
  */
-export const DESTINOS_V03: { id: string; rotulo: string; niveis: { id: string; rotulo: string; blocos: { id: string; nivel?: string }[] }[] }[] = [
+export const DESTINOS_V03: { id: string; rotulo: string; niveis: { id: string; rotulo: string; curto: string; blocos: { id: string; nivel?: string }[] }[] }[] = [
   {
     id: "site",
     rotulo: "Site e landing pages",
     niveis: [
-      { id: "pagina_unica", rotulo: "Uma página só", blocos: [{ id: "site", nivel: "pagina_unica" }] },
-      { id: "site_completo", rotulo: "Site completo", blocos: [{ id: "site", nivel: "site_completo" }] },
+      { id: "pagina_unica", rotulo: "Uma página só", curto: "Uma página", blocos: [{ id: "site", nivel: "pagina_unica" }] },
+      { id: "site_completo", rotulo: "Site completo", curto: "Site completo", blocos: [{ id: "site", nivel: "site_completo" }] },
     ],
   },
   {
     id: "trafego",
     rotulo: "Tráfego pago",
     niveis: [
-      { id: "os_dois", rotulo: "Google e Meta", blocos: [{ id: "google" }, { id: "meta" }] },
-      { id: "google", rotulo: "Só Google", blocos: [{ id: "google" }] },
-      { id: "meta", rotulo: "Só Meta (Instagram e Facebook)", blocos: [{ id: "meta" }] },
+      { id: "os_dois", rotulo: "Google, Instagram e Facebook", curto: "Google e Meta", blocos: [{ id: "google" }, { id: "meta" }] },
+      { id: "google", rotulo: "Só Google", curto: "Só Google", blocos: [{ id: "google" }] },
+      { id: "meta", rotulo: "Só Instagram e Facebook", curto: "Só Meta", blocos: [{ id: "meta" }] },
     ],
   },
   {
     id: "redes",
     rotulo: "Redes sociais",
     niveis: [
-      { id: "1_post", rotulo: "1 post por semana", blocos: [{ id: "redes", nivel: "1_post" }] },
-      { id: "2_posts", rotulo: "2 posts por semana", blocos: [{ id: "redes", nivel: "2_posts" }] },
-      { id: "constante", rotulo: "Completo: reels, carrosséis e stories", blocos: [{ id: "redes", nivel: "constante" }] },
+      { id: "1_post", rotulo: "1 post por semana", curto: "1 post por semana", blocos: [{ id: "redes", nivel: "1_post" }] },
+      { id: "2_posts", rotulo: "2 posts por semana", curto: "2 posts por semana", blocos: [{ id: "redes", nivel: "2_posts" }] },
+      { id: "constante", rotulo: "Reels, carrosséis e stories toda semana", curto: "Reels e stories", blocos: [{ id: "redes", nivel: "constante" }] },
     ],
   },
   {
     id: "videos",
     rotulo: "Vídeos",
     niveis: [
-      { id: "edicao", rotulo: "Eu gravo, vocês editam", blocos: [{ id: "videos", nivel: "edicao" }] },
-      { id: "animacoes", rotulo: "Animações", blocos: [{ id: "videos", nivel: "animacoes" }] },
+      { id: "edicao", rotulo: "Eu gravo e vocês editam", curto: "Eu gravo, vocês editam", blocos: [{ id: "videos", nivel: "edicao" }] },
+      { id: "animacoes", rotulo: "Animações", curto: "Animações", blocos: [{ id: "videos", nivel: "animacoes" }] },
     ],
   },
 ];
 
 /** O pedido como compra de passagem, em três passos (dono, 2026-12-22). */
 export const PASSAGEM_V03 = {
-  destino: { rotulo: "Destino", pergunta: "O que você precisa?" },
-  origem: { rotulo: "Origem", pergunta: "De onde você parte?", especialidade: "Especialidade", cidade: "Cidade e estado", tipo: "O projeto é", medico: "Para médico(a)", clinica: "Para clínica ou hospital" },
+  destino: { rotulo: "Destino", pergunta: "O que você precisa?", dica: "Escolha um ou mais.", escolher: "Escolher", escolhido: "Escolhido" },
+  classe: { rotulo: "Classe", pergunta: "Como você quer?", tipo: "O projeto é", medico: "Para médico(a)", clinica: "Para clínica ou hospital" },
+  origem: { rotulo: "Origem", especialidade: "Especialidade", cidade: "Cidade e estado" },
   passageiro: { rotulo: "Passageiro", pergunta: "Em nome de quem?" },
   enviar: "Receber proposta",
 };

@@ -5,7 +5,7 @@
 // foram contados).
 import { existsSync } from "fs";
 import { join } from "path";
-import { CASAS, CIDADES, ESTADOS, casasEm } from "@/lib/casa";
+import { CASAS, CIDADES, ESTADOS } from "@/lib/casa";
 import { poolGaleria } from "@/lib/portfolio-galeria";
 
 const acervo = poolGaleria();
@@ -13,51 +13,13 @@ const PECAS = acervo.length;
 const ESPECIALIDADES_ACERVO = new Set(acervo.map((p) => p.espec)).size;
 const HOJE = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo" }).format(new Date());
 
-export const ONDE_ESTA = {
-  kicker: "Onde a agência está",
-  titulo: "De Anápolis",
-  acento: "para o país",
-  paradas: [
-    {
-      img: "/para-medicos/parada-a.webp",
-      w: 960,
-      h: 720,
-      alt: "Mapa das ruas do Centro de Anápolis com a sede da Agência Rizzo marcada",
-      titulo: "Rua Barão do Rio Branco, 531, sala 101",
-      texto: "A sede fica no Centro de Anápolis, em Goiás. Daqui a equipe atende médicos, clínicas e hospitais desde 2012.",
-    },
-    {
-      img: "/para-medicos/parada-b.webp",
-      w: 960,
-      h: 720,
-      alt: "Mapa de Anápolis no meio do caminho entre Brasília e Goiânia",
-      titulo: "Entre Brasília e Goiânia",
-      texto: `As duas capitais têm mais casas na carteira do que qualquer outra cidade: ${casasEm("Brasília")} em Brasília e ${casasEm("Goiânia")} em Goiânia.`,
-    },
-    {
-      img: "/para-medicos/parada-c.webp",
-      w: 900,
-      h: 915,
-      alt: `Mapa do Brasil com os ${ESTADOS} estados que têm casa atendida pela agência preenchidos`,
-      titulo: `${ESTADOS} estados e ${CIDADES} cidades`,
-      texto: "Os estados preenchidos têm pelo menos uma casa atendida. Depois do DF e de Goiás, São Paulo é o estado com mais casas.",
-    },
-  ],
-  fontes: "Mapas: © colaboradores do OpenStreetMap (ODbL), relevo SRTM/USGS e limites do IBGE.",
-};
-
-export const CARTEIRA_NUMEROS = {
-  kicker: "A carteira",
-  titulo: "Do consultório",
-  acento: "ao hospital",
-  texto: "Os números saem do cadastro de clientes e do portfólio publicados no site, contados na data abaixo.",
-  dados: [
-    { n: CASAS, t: "médicos, clínicas e hospitais atendidos", f: `cadastro da agência, ${HOJE}` },
-    { n: ESTADOS, t: "estados", f: `carteira publicada, ${HOJE}` },
-    { n: CIDADES, t: "cidades", f: `carteira publicada, ${HOJE}` },
-    { n: PECAS, t: `peças no portfólio, de ${ESPECIALIDADES_ACERVO} especialidades`, f: `portfólio do site, ${HOJE}` },
-  ],
-};
+/** Contados a cada build; a data ao lado é a dele. */
+export const CARTEIRA_NUMEROS = [
+  { n: CASAS, t: "médicos, clínicas e hospitais atendidos", f: `cadastro da agência, ${HOJE}` },
+  { n: ESTADOS, t: "estados", f: `carteira publicada, ${HOJE}` },
+  { n: CIDADES, t: "cidades", f: `carteira publicada, ${HOJE}` },
+  { n: PECAS, t: `peças no portfólio, de ${ESPECIALIDADES_ACERVO} especialidades`, f: `portfólio do site, ${HOJE}` },
+];
 
 export const FRENTES = {
   kicker: "Serviços",
@@ -109,24 +71,7 @@ export const CLIENTES_AUTORIDADE = {
     logo("icmo-instituto-de-clinica-e-microcirurgia-ocular", "ICMO"),
     logo("via-oftalmocenter", "Via Oftalmocenter"),
   ],
-  nomes: "Hospital de Olhos Sobradinho · Clínica de Veias · Bonvena · Ecomed · Hospital Edmundo Fernandes",
   link: "Ver a lista inteira, por especialidade e estado",
-};
-
-export const QUEM_FAZ = {
-  kicker: "Quem faz",
-  titulo: "Uma equipe",
-  acento: "em Anápolis",
-  textos: [
-    "Raphael Rizzo foi gerente de comunicação de hospital por cinco anos (de 2007 a 2012), na época das certificações ONA e ISO, e desde então só trabalha com saúde.",
-    "A metodologia não nasceu em sala de reunião, mas na rotina de um hospital.",
-  ],
-  fatos: [
-    { t: "2007 a 2012", d: "gerente de comunicação de hospital certificado ONA/ISO" },
-    { t: "Desde 2012", d: "marketing médico, e só saúde" },
-    { t: "Anápolis/GO", d: "sede e equipe, com atendimento em todo o país" },
-  ],
-  foto: { src: "/sobre/equipe-agencia-rizzo-anapolis.webp", alt: "Equipe da Agência Rizzo no escritório em Anápolis", w: 1360, h: 1020, legenda: "Equipe, Anápolis/GO" },
 };
 
 /**

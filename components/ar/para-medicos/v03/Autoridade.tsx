@@ -1,12 +1,12 @@
 // As seções de autoridade da /para-medicos (dono, 2026-12-22), trazidas da /apresentacao para a linha
-// dos bilhetes: onde a agência está + a carteira, as seis frentes, os clientes, quem faz, e o RizzoOS
-// como ficha de loja de aplicativo. SSG, zero JS; textos e números em content/para-medicos-autoridade.ts.
-// O mapa em 3D de lá (750 KB de script e quatro telas de rolagem) vira três quadros parados em duas cores.
+// dos bilhetes: as seis frentes, os clientes com os números da carteira, e o RizzoOS como ficha de loja
+// de aplicativo. SSG, zero JS; textos e números em content/para-medicos-autoridade.ts. O mapa ("De
+// Anápolis para o país") e o "Quem faz" saíram no mesmo dia: entraram os depoimentos e o Sobre da home.
 import Link from "next/link";
 import { RIZZOOS_PARA_MEDICOS } from "@/content/para-medicos";
-import { CARTEIRA_NUMEROS, CLIENTES_AUTORIDADE, FICHA_RIZZOOS, FRENTES, FUNCOES_RIZZOOS, LOJA_RIZZOOS, ONDE_ESTA, QUEM_FAZ } from "@/content/para-medicos-autoridade";
+import { CARTEIRA_NUMEROS, CLIENTES_AUTORIDADE, FICHA_RIZZOOS, FRENTES, FUNCOES_RIZZOOS, LOJA_RIZZOOS } from "@/content/para-medicos-autoridade";
 import { BotaoMontar } from "../ParaMedicos";
-import { Azulejo, Bilhete, Rota } from "./ParaMedicosV03";
+import { Azulejo, Bilhete } from "./ParaMedicosV03";
 
 function Cabeca({ id, s }: { id: string; s: { kicker: string; titulo: string; acento: string } }) {
   return (
@@ -16,42 +16,6 @@ function Cabeca({ id, s }: { id: string; s: { kicker: string; titulo: string; ac
         {s.titulo} <span className="leve">{s.acento}</span>
       </h2>
     </>
-  );
-}
-
-/** Ticket amarelo: as três paradas (rua, eixo, país) e, depois do picote, os números da carteira. */
-export function OndeEstaV03() {
-  const c = CARTEIRA_NUMEROS;
-  return (
-    <Bilhete cor="ac">
-      <section className="v3-sec" aria-labelledby="h-onde">
-        <Rota />
-        <Cabeca id="h-onde" s={ONDE_ESTA} />
-        <ol className="v3-paradas">
-          {ONDE_ESTA.paradas.map((p) => (
-            <li key={p.img}>
-              <img src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
-              <h3>{p.titulo}</h3>
-              <p>{p.texto}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="v3-fontes">{ONDE_ESTA.fontes}</p>
-      </section>
-      <section className="v3-sec v3-picote" aria-labelledby="h-carteira">
-        <Cabeca id="h-carteira" s={c} />
-        <p className="v3-lede">{c.texto}</p>
-        <ul className="v3-dados">
-          {c.dados.map((d) => (
-            <li key={d.t}>
-              <b>{d.n}</b>
-              <span>{d.t}</span>
-              <small>{d.f}</small>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </Bilhete>
   );
 }
 
@@ -74,11 +38,21 @@ export function FrentesV03() {
   );
 }
 
+/** Os logos com os quatro números da carteira. */
 export function ClientesV03() {
   const c = CLIENTES_AUTORIDADE;
   return (
     <section className="v3-clientes" aria-labelledby="h-clientes">
       <Cabeca id="h-clientes" s={c} />
+      <ul className="v3-dados">
+        {CARTEIRA_NUMEROS.map((d) => (
+          <li key={d.t}>
+            <b>{d.n}</b>
+            <span>{d.t}</span>
+            <small>{d.f}</small>
+          </li>
+        ))}
+      </ul>
       <ul className="v3-logos">
         {c.logos.map((l) => (
           <li key={l.src}>
@@ -86,43 +60,12 @@ export function ClientesV03() {
           </li>
         ))}
       </ul>
-      <p className="v3-nomes">{c.nomes}</p>
       <p className="pm-completo">
         <Link href="/clientes">
           {c.link} <span aria-hidden>→</span>
         </Link>
       </p>
     </section>
-  );
-}
-
-export function QuemFazV03() {
-  const q = QUEM_FAZ;
-  return (
-    <Bilhete cor="bc">
-      <section className="v3-sec v3-quem" aria-labelledby="h-quem-faz">
-        <div>
-          <Cabeca id="h-quem-faz" s={q} />
-          {q.textos.map((t) => (
-            <p key={t} className="v3-lede">
-              {t}
-            </p>
-          ))}
-          <ul className="v3-fatos">
-            {q.fatos.map((f) => (
-              <li key={f.t}>
-                <b>{f.t}</b>
-                <span>{f.d}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <figure>
-          <img src={q.foto.src} alt={q.foto.alt} width={q.foto.w} height={q.foto.h} loading="lazy" decoding="async" />
-          <figcaption>{q.foto.legenda}</figcaption>
-        </figure>
-      </section>
-    </Bilhete>
   );
 }
 

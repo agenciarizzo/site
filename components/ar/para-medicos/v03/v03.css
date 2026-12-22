@@ -323,51 +323,144 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.dg.v3 .v3-destinos {
-  --linha: 62px;
-  grid-template-columns: minmax(0, 1fr);
+.dg.v3 .pm-form legend small {
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
-/* cada serviço tem a altura FIXA de duas linhas: o detalhe entra no lugar já reservado, e marcar
-   não faz o bilhete crescer (dono, 2026-12-22) */
-.dg.v3 .v3-destinos li {
-  position: relative;
-  height: var(--linha);
+/* cada serviço é um bilhete pequeno: à direita do picote, a palavra que diz que dá pra escolher */
+.dg.v3 .v3-destinos {
+  --linha: 60px;
+  --meia: 7px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.dg.v3 .v3-destinos li,
+.dg.v3 .v3-destinos li:has(input:checked) {
+  grid-column: auto;
 }
 .dg.v3 .v3-destinos .pm-bloco span {
-  height: 100%;
+  position: relative;
+  height: var(--linha);
   min-height: 0;
-  font-size: 18px;
+  box-sizing: border-box;
+  padding: 0 0 0 14px;
+  gap: 12px;
+  font-size: 19px;
+  line-height: 1.15;
 }
-.dg.v3 .v3-nivel {
+.dg.v3 .v3-destinos .pm-bloco b {
+  flex: 1;
+  font-weight: inherit;
+}
+.dg.v3 .v3-destinos .pm-bloco em {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  border-left: 2px dashed currentColor;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+.dg.v3 .v3-destinos .pm-bloco i {
+  grid-area: 1 / 1;
+  font-style: normal;
+}
+.dg.v3 .v3-destinos .pm-bloco input:not(:checked) + span i:last-child,
+.dg.v3 .v3-destinos .pm-bloco input:checked + span i:first-child {
   visibility: hidden;
+}
+/* os dois furos do picote, na cor do papel de baixo */
+.dg.v3 .v3-destinos .pm-bloco em::before,
+.dg.v3 .v3-destinos .pm-bloco em::after {
+  content: "";
   position: absolute;
-  left: 36px;
-  right: 8px;
-  bottom: 5px;
-  height: 26px;
-  padding: 0 20px 0 2px;
-  border: 0;
-  border-radius: 4px;
-  font: 500 15px/1.2 inherit;
-  font-family: inherit;
-  text-overflow: ellipsis;
-  color: var(--chao);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23323c46' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 4px center / 12px 8px;
-  appearance: none;
+  right: calc(95px - var(--meia));
+  width: calc(2 * var(--meia));
+  height: var(--meia);
+  box-sizing: border-box;
+  border: 2px solid var(--tinta);
+  background: var(--chao);
+}
+.dg.v3 .v3-destinos .pm-bloco em::before {
+  top: -2px;
+  border-top: 0;
+  border-radius: 0 0 var(--meia) var(--meia);
+}
+.dg.v3 .v3-destinos .pm-bloco em::after {
+  bottom: -2px;
+  border-bottom: 0;
+  border-radius: var(--meia) var(--meia) 0 0;
+}
+.dg.v3 .v3-destinos input:focus-visible + span {
+  outline: 2px solid var(--papel);
+  outline-offset: 2px;
+}
+/* a classe: uma fileira de opções por serviço marcado; a escolhida fica cheia */
+.dg.v3 .v3-classe > b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.dg.v3 .v3-classe > div {
+  display: flex;
+  height: 46px;
+  box-sizing: border-box;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.dg.v3 .v3-classe label {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
   cursor: pointer;
 }
-.dg.v3 .v3-nivel option {
-  background: var(--chao);
-  color: var(--tinta);
+.dg.v3 .v3-classe label + label {
+  border-left: 2px solid var(--tinta);
 }
-.dg.v3 .v3-nivel:focus-visible {
-  outline: 2px solid var(--chao);
+.dg.v3 .v3-classe input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
 }
-.dg.v3 .v3-destinos li:has(input:checked) .v3-nivel {
-  visibility: visible;
+.dg.v3 .v3-classe span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0 8px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.15;
 }
-.dg.v3 .v3-destinos li:has(input:checked) .pm-bloco span {
-  padding-bottom: 32px;
+.dg.v3 .v3-classe input:checked + span {
+  background: var(--tinta);
+  color: var(--chao);
+  font-weight: 700;
+}
+.dg.v3 .v3-classe input:focus-visible + span {
+  outline: 2px solid var(--papel);
+  outline-offset: -5px;
+}
+.dg.v3 .pm-form:not(:has([value="site"]:checked)) [data-classe="site"],
+.dg.v3 .pm-form:not(:has([value="trafego"]:checked)) [data-classe="trafego"],
+.dg.v3 .pm-form:not(:has([value="redes"]:checked)) [data-classe="redes"],
+.dg.v3 .pm-form:not(:has([value="videos"]:checked)) [data-classe="videos"] {
+  display: none;
+}
+.dg.v3 .v3-origem {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 .dg.v3 .v3-tipo {
   display: grid;
@@ -662,53 +755,38 @@ body:has(.dg.v3) .consent-aceita {
     margin-bottom: 0;
   }
   .dg.v3 .v3-destinos {
-    --linha: 54px;
-    gap: 6px;
+    --linha: 52px;
+    gap: 7px;
   }
-  .dg.v3 .v3-destinos .pm-bloco span {
-    padding-top: 4px;
-    padding-bottom: 4px;
-    font-size: 17px;
+  .dg.v3 .v3-classe > b {
+    margin-bottom: 3px;
   }
-  .dg.v3 .v3-destinos li:has(input:checked) .pm-bloco span {
-    padding-bottom: 28px;
-  }
-  .dg.v3 .v3-nivel {
-    bottom: 3px;
+  .dg.v3 .v3-classe > div {
+    height: 40px;
   }
   .dg.v3 .pm-cartao .v3-barras {
     min-height: 0;
     height: 24px;
   }
 }
-/* os quatro destinos em dois por dois. O detalhe fica em 16 px encolhido por escala: abaixo de 16 o
-   iPhone dá zoom na página ao abrir a lista. */
-@media (max-width: 900px), (max-height: 610px) {
+@media (max-width: 900px) {
   .dg.v3 .v3-destinos {
-    --linha: 62px;
-    grid-template-columns: 1fr 1fr;
+    --linha: 54px;
     gap: 8px;
   }
   .dg.v3 .v3-destinos .pm-bloco span {
-    padding: 4px 8px;
-    gap: 8px;
-    font-size: 15px;
-    line-height: 1.1;
+    font-size: 17px;
   }
-  .dg.v3 .v3-destinos li:has(input:checked) .pm-bloco span {
-    padding-top: 2px;
-    padding-bottom: 23px;
-    line-height: 1.05;
+  .dg.v3 .v3-classe > b {
+    margin-bottom: 4px;
+    font-size: 14px;
   }
-  .dg.v3 .v3-nivel {
-    left: 6px;
-    right: auto;
-    bottom: 0;
-    width: calc((100% - 10px) / 0.82);
-    height: 30px;
-    font-size: 16px;
-    transform: scale(0.82);
-    transform-origin: 0 100%;
+  .dg.v3 .v3-classe > div {
+    height: 44px;
+  }
+  .dg.v3 .v3-classe span {
+    padding: 0 5px;
+    font-size: 14px;
   }
 }
 @media (max-width: 1180px) and (min-width: 901px) {
@@ -811,11 +889,8 @@ body:has(.dg.v3) .consent-aceita {
   }
 }
 @media (max-width: 380px) {
-  .dg.v3 .v3-destinos .pm-bloco span {
-    padding-left: 8px;
-    padding-right: 4px;
-    font-size: 14px;
-    letter-spacing: -0.01em;
+  .dg.v3 .v3-classe span {
+    font-size: 13px;
   }
   .dg.v3 .v3-heroi .pm-lede {
     margin: 4px 0 8px;
@@ -832,25 +907,34 @@ body:has(.dg.v3) .consent-aceita {
     display: none;
   }
 }
-/* telefone muito baixo: a capa ainda fecha na tela com as linhas de altura fixa */
-@media (max-width: 900px) and (max-height: 700px) {
-  .dg.v3 .v3-destinos {
-    --linha: 58px;
-    gap: 6px;
+/* telefone: o texto de apoio repete o título e o 1º passo; dá lugar aos serviços */
+@media (max-width: 600px) {
+  .dg.v3 .v3-heroi .pm-lede {
+    display: none;
   }
-  .dg.v3 .v3-heroi .v3-rota svg {
-    width: 26px;
-  }
-  .dg.v3 .v3-assinatura {
-    font-size: 11vw;
+  .dg.v3 .v3-heroi h1 {
+    margin-bottom: 14px;
   }
 }
-/* tela baixa ou telefone: nos passos 2 e 3 os campos ficam com o lugar dos selos e do código de
-   barras, e o bilhete não cresce de um passo pro outro */
-@media (max-width: 900px), (max-height: 860px) {
-  .dg.v3 .pm-cartao:has([data-passo="blocos"][hidden]) :is(.v3-parceiros, .v3-barras),
-  .dg.v3 .pm-cartao:has([data-passo="blocos"][hidden]) > .v3-barras {
+@media (max-width: 900px) and (max-height: 700px) {
+  .dg.v3 .v3-destinos {
+    --linha: 48px;
+    gap: 6px;
+  }
+}
+/* tela baixa ou telefone: nos passos 2 e 3 os campos ficam com o lugar dos selos, e o bilhete não cresce de um passo pro outro */
+@media (max-width: 900px), (max-height: 1000px) {
+  .dg.v3 .pm-cartao:has([data-passo="blocos"][hidden]) .v3-parceiros {
     display: none;
+  }
+  .dg.v3 .pm-cartao:has([data-passo="passageiro"]:not([hidden])) .v3-barras {
+    display: none;
+  }
+  .dg.v3 [data-passo="passageiro"] .pm-campo input {
+    min-height: 0;
+    height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

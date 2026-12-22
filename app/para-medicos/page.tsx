@@ -8,8 +8,8 @@
 //
 // A /para-medicos/v03 abre ESTA página: há anúncio apontando pra lá (AQUISICAO_AR_MAPA §15.35).
 //
-// As seções de autoridade (onde está, carteira, seis frentes, clientes, quem faz) vieram da
-// /apresentacao no mesmo dia, no lugar da tarja de fatos: v03/Autoridade.tsx.
+// Autoridade (dono, no mesmo dia): as seis frentes, os clientes e os números da carteira vieram da
+// /apresentacao (v03/Autoridade.tsx); os depoimentos e o Sobre são os da home, o mesmo componente.
 //
 // Sem WhatsApp no corpo (dono, 17/12): a única porta é a proposta. É rota do Next (e não HTML em
 // public/) porque a medição vem do layout (components/Medicao.tsx): a captura do gclid/fbclid/UTM é o
@@ -25,10 +25,11 @@ import "@/components/ar/para-medicos/v03/autoridade.css";
 import { HERO_PARA_MEDICOS, META_PARA_MEDICOS, ROTA_PARA_MEDICOS, WA_PARA_MEDICOS } from "@/content/para-medicos";
 import { SAIR_V03, TRILHOS_V03 } from "@/content/para-medicos-v03";
 import { VIDEOS_V02 } from "@/content/para-medicos-v02";
+import { Depoimentos, Sobre } from "@/components/ar/home/Casa";
 import { Rodape } from "@/components/ar/home/Fecho";
 import { JanelaSair, Servicos } from "@/components/ar/para-medicos/ParaMedicos";
 import { FechoV03, HeroV03, QuemProcuraV03, TopoV03 } from "@/components/ar/para-medicos/v03/ParaMedicosV03";
-import { ClientesV03, FrentesV03, OndeEstaV03, QuemFazV03, RizzoosV03 } from "@/components/ar/para-medicos/v03/Autoridade";
+import { ClientesV03, FrentesV03, RizzoosV03 } from "@/components/ar/para-medicos/v03/Autoridade";
 import { MONTAGEM_JS } from "@/components/ar/para-medicos/montagem.inline";
 import { GUARDA_CARTAO_JS } from "@/components/ar/para-medicos/v03/passagem.inline";
 import { TRILHO_V02_JS } from "@/components/ar/para-medicos/v02/trilho.inline";
@@ -53,12 +54,12 @@ export default function ParaMedicos() {
       <main>
         <HeroV03 />
         <TopoV03 />
-        <OndeEstaV03 />
+        <Depoimentos />
         <FrentesV03 />
-        <Servicos so={TRILHOS_V03} trilho={{ videos: VIDEOS_V02, setas: true }} />
+        <Servicos so={TRILHOS_V03} trilho={{ videos: VIDEOS_V02, setas: true }} semTitulo />
         <ClientesV03 />
         <RizzoosV03 />
-        <QuemFazV03 />
+        <Sobre />
         <QuemProcuraV03 />
         <FechoV03 />
       </main>
