@@ -508,53 +508,34 @@ body:has(.dg.v3) .consent-aceita {
   scroll-margin-top: 84px;
 }
 
-/* lasers da v02, só em amarelo, atrás da letra */
-.dg.v3 .v3-heroi .v3-bilhete > :is(.v2-lasers, .v3-corpo) {
-  grid-area: 1 / 1;
-}
-.dg.v3 .v3-heroi .v2-lasers {
-  position: relative;
-  inset: auto;
-}
-.dg.v3 .v3-heroi .v3-corpo,
-.dg.v3 .v3-heroi .v3-corpo > *,
-.dg.v3 .v3-heroi .v3-canhoto {
-  position: relative;
-  z-index: 1;
-}
-.dg.v3 .v2-laser {
-  background: linear-gradient(90deg, transparent 0 32%, var(--amarelo) 50%, transparent 68%);
-}
-
-/* a barra de autoridade: meia altura do selo livre em volta dele */
+/* a barra de autoridade: rótulos numa linha, logos no mesmo eixo, de borda a borda do botão.
+   O vão entre rótulo e selo é a meia altura livre que o programa do Google pede. */
 .dg.v3 .v3-parceiros {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  margin: 8px 0;
-}
-.dg.v3 .v3-google img {
-  display: block;
-  width: auto;
-  height: 64px;
-}
-.dg.v3 .v3-parceiros > div {
   display: grid;
-  gap: 12px;
-  min-width: 0;
+  grid-template-columns: auto minmax(0, 320px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 26px 32px;
+  margin-top: 12px;
 }
 .dg.v3 .v3-parceiros p {
   margin: 0;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.dg.v3 .v3-parceiros > div img {
+.dg.v3 .v3-parceiros img {
   display: block;
   width: 100%;
-  max-width: 250px;
   height: auto;
+}
+/* o arquivo do selo tem 2 px de respiro em volta: encosta na borda do botão */
+.dg.v3 .v3-parceiros .v3-google img {
+  width: auto;
+  height: 52px;
+  margin-left: -2px;
 }
 
 /* trilhos: as setas e a galeria da v02, nas cores do bilhete */
@@ -602,17 +583,84 @@ body:has(.dg.v3) .consent-aceita {
   animation-direction: alternate-reverse;
 }
 
-/* tela baixa (notebook): o passo 1, os parceiros e o código de barras cabem na dobra */
-@media (min-width: 901px) and (max-height: 780px) {
+/* tela baixa (notebook): letra, azulejo e canhoto encolhem com a altura, e a moldura fecha na tela */
+@media (min-width: 901px) and (max-height: 860px) {
+  .dg.v3 .v3-heroi .v3-corpo {
+    padding-top: 3.4svh;
+  }
+  .dg.v3 .v3-assinatura {
+    margin-top: 1.8svh;
+    font-size: clamp(46px, min(7.3vw, 13.6svh), 124px);
+  }
+  .dg.v3 .v3-heroi h1 {
+    margin-top: 2.2svh;
+    font-size: clamp(22px, min(2.3vw, 4.4svh), 36px);
+  }
+  .dg.v3 .v3-heroi .pm-lede {
+    margin: 1.4svh 0 2.4svh;
+    font-size: clamp(16px, 2.7svh, 19px);
+    line-height: 1.45;
+  }
+  .dg.v3 .v3-heroi .v3-azulejo {
+    aspect-ratio: 12 / 2 !important;
+  }
+  /* duas fileiras inteiras das três: a peça não espreme */
+  .dg.v3 .v3-heroi .v3-azulejo > div {
+    height: 150% !important;
+  }
   .dg.v3 .v3-heroi .v3-canhoto {
-    padding-top: 18px;
-    padding-bottom: 16px;
+    padding-top: 16px;
+    padding-bottom: 14px;
   }
   .dg.v3 .pm-cartao {
     gap: 14px;
   }
+  .dg.v3 .pm-cartao :is(.pm-form, fieldset) {
+    gap: 12px;
+  }
+  .dg.v3 .pm-cartao legend {
+    margin-bottom: 0;
+  }
+  .dg.v3 .v3-destinos {
+    gap: 6px;
+  }
+  .dg.v3 .v3-destinos .pm-bloco span {
+    min-height: 44px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
   .dg.v3 .pm-cartao .v3-barras {
-    height: 36px;
+    min-height: 0;
+    height: 24px;
+  }
+}
+/* os quatro destinos em dois por dois; os níveis do que foi marcado abrem embaixo, com o nome */
+@media (max-width: 900px), (max-height: 610px) {
+  .dg.v3 .v3-destinos {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .dg.v3 .v3-destinos li {
+    display: contents;
+  }
+  .dg.v3 .v3-destinos .pm-bloco span {
+    height: 100%;
+    min-height: 46px;
+    padding: 6px 10px;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.15;
+  }
+  .dg.v3 .v3-destinos .pm-niveis {
+    grid-column: 1 / -1;
+    order: 1;
+    padding-top: 4px;
+  }
+  .dg.v3 .v3-destinos .pm-niveis::before {
+    content: attr(aria-label);
+    flex-basis: 100%;
+    font-size: 13px;
+    font-weight: 700;
   }
 }
 @media (max-width: 1180px) and (min-width: 901px) {
@@ -650,49 +698,59 @@ body:has(.dg.v3) .consent-aceita {
     flex: none;
     height: 44px;
   }
-  /* 1ª dobra: rota, assinatura, título e o 1º passo; o texto de apoio e o azulejo vêm depois */
-  .dg.v3 .v3-heroi .v3-corpo {
-    display: contents;
+  /* a capa no celular: a moldura fecha na tela com o texto, o 1º passo e os parceiros dentro */
+  .dg.v3 .v3-heroi .v3-bilhete {
+    grid-template-rows: 1fr auto;
   }
-  .dg.v3 .v3-heroi .v2-lasers {
-    position: absolute;
-    inset: 0 0 auto;
-    height: clamp(200px, 56vw, 420px);
+  .dg.v3 .v3-heroi .v3-corpo {
+    padding-top: 8px;
+  }
+  .dg.v3 .v3-assinatura {
+    margin-top: 2px;
+    font-size: clamp(38px, 12.4vw, 84px);
+  }
+  .dg.v3 .v3-heroi h1 {
+    margin-top: 8px;
+    font-size: clamp(15px, 4.3vw, 28px);
+  }
+  .dg.v3 .v3-heroi .pm-lede {
+    order: 0;
+    margin: 6px 0 12px;
+    font-size: clamp(14px, 3.9vw, 18px);
+    line-height: 1.4;
+  }
+  .dg.v3 .v3-heroi .v3-azulejo {
+    aspect-ratio: 12 / 2 !important;
+  }
+  /* duas fileiras inteiras das três: a peça não espreme */
+  .dg.v3 .v3-heroi .v3-azulejo > div {
+    height: 150% !important;
   }
   .dg.v3 .v3-redes {
     display: none;
   }
-  .dg.v3 .v3-heroi .v3-corpo > * {
-    margin-left: 18px;
-    margin-right: 18px;
+  .dg.v3 .v3-heroi .v3-canhoto {
+    padding: 14px 18px;
   }
-  .dg.v3 .v3-heroi .v3-rota {
-    margin-top: 12px;
+  .dg.v3 .pm-cartao {
+    gap: 14px;
   }
-  .dg.v3 .v3-assinatura {
+  .dg.v3 .pm-cartao :is(.pm-form, fieldset) {
+    gap: 10px;
+  }
+  .dg.v3 .pm-cartao legend {
+    margin-bottom: 0;
+  }
+  .dg.v3 .pm-cartao .v3-campo-rotulo {
+    display: none;
+  }
+  .dg.v3 .v3-parceiros {
+    column-gap: 26px;
     margin-top: 4px;
-    font-size: clamp(40px, 12.6vw, 84px);
   }
-  .dg.v3 .v3-heroi h1 {
-    margin-top: 10px;
-    margin-bottom: 16px;
-    font-size: clamp(18px, 5.1vw, 28px);
-  }
-  .dg.v3 .v3-heroi h1 span {
-    display: block;
-  }
-  .dg.v3 .v3-heroi .pm-cartao {
-    order: 1;
-  }
-  .dg.v3 .v3-heroi .pm-lede {
-    order: 2;
-    font-size: 18px;
-    margin-top: 4px;
-    margin-bottom: 20px;
-  }
-  .dg.v3 .v3-heroi .v3-azulejo {
-    order: 3;
-    margin: 0;
+  .dg.v3 .pm-cartao .v3-barras {
+    min-height: 0;
+    height: 28px;
   }
   .dg.v3 .v3-corpo > .v3-azulejo:not(.v3-encaixa) {
     aspect-ratio: 10 / 2 !important;
@@ -702,6 +760,28 @@ body:has(.dg.v3) .consent-aceita {
   }
   .dg.v3 .pm-fecho {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 380px) {
+  .dg.v3 .v3-destinos .pm-bloco span {
+    padding-left: 8px;
+    padding-right: 4px;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  .dg.v3 .v3-heroi .pm-lede {
+    margin: 4px 0 8px;
+  }
+}
+/* celular baixo: a moldura de baixo vale mais que o azulejo e o código de barras */
+@media (max-width: 900px) and (max-height: 820px) {
+  .dg.v3 .v3-heroi .v3-canhoto {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+  .dg.v3 .pm-cartao .v3-barras,
+  .dg.v3 .v3-heroi .v3-azulejo {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

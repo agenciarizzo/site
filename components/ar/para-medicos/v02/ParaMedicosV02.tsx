@@ -42,7 +42,7 @@ export function BarraV02() {
 /** Os lasers do herói (dono, 2026-12-21: "animar o Hero com lasers, sem exagerar"). Só CSS
  *  (transform + opacity, na GPU), decorativo. No celular ficam 2 dos 5 feixes, mais lentos;
  *  com `prefers-reduced-motion` param. */
-export function Lasers() {
+function Lasers() {
   return (
     <div className="v2-lasers" aria-hidden>
       <i className="v2-laser l1" />
