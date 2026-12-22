@@ -10,8 +10,8 @@
 // conversão"): a edge `proposta-entrada` do RizzoOS os aceita vazios desde o mesmo dia.
 import Link from "next/link";
 import { ROTA_PRIVACIDADE } from "@/lib/nav";
-import { MONTAGEM } from "@/content/para-medicos";
-import { DESTINOS_V03, PASSAGEM_V03, ROTA_ENVIAR_V03, ROTA_PARA_MEDICOS_V03 } from "@/content/para-medicos-v03";
+import { MONTAGEM, ROTA_ENVIAR_PARA_MEDICOS, ROTA_PARA_MEDICOS } from "@/content/para-medicos";
+import { DESTINOS_V03, PASSAGEM_V03 } from "@/content/para-medicos-v03";
 import { MONTAGEM_CEDO_JS } from "../montagem.inline";
 import { DESTINO_JS } from "./passagem.inline";
 
@@ -51,7 +51,7 @@ export function Passagem() {
   const c = MONTAGEM.passos.contato;
   return (
     <>
-      <form id="pm-form" className="pm-form" method="post" action={ROTA_ENVIAR_V03} aria-label="Pedir proposta">
+      <form id="pm-form" className="pm-form" method="post" action={ROTA_ENVIAR_PARA_MEDICOS} aria-label="Pedir proposta">
         <div className="pm-prog" aria-hidden>
           <span data-prog>Passo 1 de 3</span>
           <i>
@@ -139,7 +139,7 @@ export function Passagem() {
               <input type="text" name="site" tabIndex={-1} autoComplete="off" />
             </label>
           </div>
-          <input type="hidden" name="pagina" value={ROTA_PARA_MEDICOS_V03} />
+          <input type="hidden" name="pagina" value={ROTA_PARA_MEDICOS} />
           {CLIQUE.map((k) => (
             <input key={k} type="hidden" name={k} />
           ))}

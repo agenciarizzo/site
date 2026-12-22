@@ -185,7 +185,7 @@ export const MONTAGEM_JS = `
 
 // A página do fim. A conversão só conta com o cookie que a rota do servidor põe quando
 // a edge confirmou (visita direta à URL não soma), e uma vez só. `Lead` no Pixel: aqui
-// é lead de verdade (contato + CRM ou CNPJ), diferente do `proposta_click`, que é clique.
+// é lead de verdade (deixou contato), diferente do `proposta_click`, que é clique.
 export const RECEBIDO_JS = `
 (function(){
   try{

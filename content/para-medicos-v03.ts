@@ -1,14 +1,8 @@
-// A v03 da landing da campanha (/para-medicos/v03): a /para-medicos na linha do kit
-// "Zero fricção" (dono, 2026-12-22: "vamos colocar a landing page no bojo"). As seções, os
-// textos e a montagem são os da /para-medicos (content/para-medicos.ts); de texto novo só
-// entra a assinatura dos banners, que é o mote público da agência (dono, 2026-12-21).
-export const ROTA_PARA_MEDICOS_V03 = "/para-medicos/v03";
-
+// O texto próprio da landing na linha do kit "Zero fricção" (dono, 2026-12-22: "vamos colocar a
+// landing page no bojo"), que nasceu como v03 e é a /para-medicos desde o mesmo dia. Os demais
+// textos moram em content/para-medicos.ts; de texto novo só entra a assinatura
+// dos banners, que é o mote público da agência (dono, 2026-12-21).
 export const ASSINATURA_V03 = { nome: "Agência Rizzo.", mote: "Zero fricção." };
-
-/** O envio e o fim da v03: rotas próprias, pra a /para-medicos do anúncio não mudar. */
-export const ROTA_ENVIAR_V03 = "/para-medicos/v03/enviar";
-export const ROTA_RECEBIDO_V03 = "/para-medicos/v03/recebido";
 
 /**
  * Os quatro serviços da PEÇA (dono, 2026-12-22), na mesma ordem e com os mesmos nomes: o anúncio
@@ -70,7 +64,7 @@ export const CARTAO_V03 = {
  *  ordem do registro. O resto do acervo fica em "Ver o portfólio completo". */
 export const TRILHOS_V03 = ["sites", "videos", "redes", "campanha"] as const;
 
-/** O pedido da v03 tem três passos; a página atual segue com as "quatro perguntas" dela (dono, 2026-12-22). */
+/** O pedido tem três passos; a montagem anterior tinha "quatro perguntas" (dono, 2026-12-22). */
 export const FECHO_V03 = "Três passos e a proposta chega no seu e-mail.";
 export const SAIR_V03 = "São três passos e ela chega no seu e-mail.";
 
