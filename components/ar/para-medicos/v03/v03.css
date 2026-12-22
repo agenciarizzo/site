@@ -1,6 +1,7 @@
 /* A v03 da /para-medicos: a cor do kit "Zero fricção" por cima da folha da atual.
    Só amarelo #FFD200, chumbo, papel, branco e teal; sem ouro e sem navy. Nenhuma letra em
-   amarelo (dono, 2026-12-22): ele fica no azulejo, no fundo e no botão. */
+   amarelo e nenhuma seção com três cores, botão incluído (dono, 2026-12-22): chumbo com papel,
+   amarelo com chumbo (fatos, quem procura) e teal com branco (fecho). */
 
 /* topo e herói: o bilhete CA (chumbo com amarelo) */
 .dg.v3 .pm-topo {
@@ -9,6 +10,11 @@
 }
 .dg.v3 .pm-logo img {
   height: 22px;
+}
+.dg.v3 .btn {
+  background: var(--papel);
+  color: var(--chumbo);
+  border-radius: 6px;
 }
 .dg.v3 .btn:hover {
   background: #fff;
@@ -28,7 +34,7 @@
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.045em;
-  color: #fff;
+  color: var(--papel);
 }
 .dg.v3 .v3-assinatura > * {
   display: block;
@@ -41,14 +47,14 @@
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--papel);
 }
 .dg.v3 .pm-hero h1 span {
   display: inline;
 }
 .dg.v3 .pm-lede {
   margin-top: 14px;
-  color: var(--bege);
+  color: var(--papel);
 }
 
 /* a montagem: o bilhete de papel, com o picote embaixo do passo */
@@ -106,12 +112,13 @@
 }
 .dg.v3 .pm-opcao span {
   background: var(--chumbo);
-  color: #fff;
+  color: var(--papel);
+  border: 2px solid var(--chumbo);
   border-radius: 6px;
 }
 .dg.v3 .pm-opcao:hover span,
 .dg.v3 .pm-opcao input:checked + span {
-  background: var(--amarelo);
+  background: var(--papel);
   color: var(--chumbo);
 }
 .dg.v3 .pm-opcao input:focus-visible + span,
@@ -121,35 +128,49 @@
 .dg.v3 .pm-campo input,
 .dg.v3 .pm-campo select {
   background: #fff;
-  border-color: var(--cinza-neutro);
+  border-color: var(--chumbo);
   border-radius: 6px;
 }
 .dg.v3 .pm-campo input:focus,
 .dg.v3 .pm-campo select:focus {
   border-color: var(--chumbo);
-  box-shadow: 0 0 0 3px var(--amarelo);
+  box-shadow: 0 0 0 2px var(--chumbo);
 }
 .dg.v3 .pm-campo input::placeholder {
   color: var(--cinza-texto);
 }
 .dg.v3 .pm-bloco span {
   color: var(--chumbo);
-  border-color: var(--cinza-neutro);
+  border-color: var(--chumbo);
   border-radius: 6px;
 }
 .dg.v3 .pm-bloco input:checked + span {
+  background: var(--chumbo);
   border-color: var(--chumbo);
+  color: var(--papel);
+}
+.dg.v3 .pm-bloco input:checked + span::before {
+  background: var(--papel);
+  border-color: var(--papel);
+  box-shadow: inset 0 0 0 3px var(--chumbo);
 }
 .dg.v3 .pm-niveis input,
 .dg.v3 .pm-noticias input {
   accent-color: var(--chumbo);
 }
 .dg.v3 .pm-cartao .pm-aviso {
-  background: var(--amarelo);
-}
-.dg.v3 .pm-cartao .btn:hover {
   background: var(--chumbo);
-  color: #fff;
+  color: var(--papel);
+}
+.dg.v3 .pm-cartao .btn,
+.dg.v3 .pm-sair .btn {
+  background: var(--chumbo);
+  color: var(--papel);
+}
+.dg.v3 .pm-cartao .btn:hover,
+.dg.v3 .pm-sair .btn:hover {
+  background: #000;
+  color: var(--papel);
 }
 
 /* as paredes: 16 módulos no computador, 8 no telefone; sangram de ponta a ponta */
@@ -236,7 +257,7 @@
   text-underline-offset: 4px;
 }
 
-/* o RizzoOS por dentro: TC no lugar do navy */
+/* o RizzoOS por dentro: CB no lugar do navy */
 .dg.v3 .pm-os {
   background: var(--chumbo);
 }
@@ -247,7 +268,7 @@
 .dg.v3 .pm-os-texto,
 .dg.v3 .pm-os-nota,
 .dg.v3 .pm-tela figcaption span {
-  color: var(--bege);
+  color: var(--papel);
 }
 
 /* quem procura: AC, fundo amarelo inteiro com a letra toda chumbo */
@@ -260,6 +281,20 @@
 .dg.v3 .pm-perfis b {
   color: var(--chumbo);
 }
+.dg.v3 .pm-quem .pm-chamada {
+  background: none;
+  border: 2px solid var(--chumbo);
+}
+.dg.v3 .pm-quem .pm-chamada p {
+  color: var(--chumbo);
+}
+.dg.v3 .pm-quem .btn {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--chumbo);
+}
+.dg.v3 .pm-quem .btn:hover {
+  box-shadow: inset 0 0 0 4px var(--chumbo);
+}
 
 /* o fecho: TB (branco grande sobre o teal) */
 .dg.v3 .pm-fecho {
@@ -267,6 +302,12 @@
 }
 .dg.v3 .pm-fecho .h2 {
   color: #fff;
+}
+/* teal no branco dá 3,5: só passa em letra grande e negrito */
+.dg.v3 .pm-fecho .btn {
+  background: #fff;
+  color: var(--teal);
+  font-size: 20px;
 }
 .dg.v3 .pm-sair {
   border-radius: 6px;
@@ -277,7 +318,9 @@
   color: var(--papel);
 }
 body:has(.dg.v3) .consent-aceita {
-  color: #fff;
+  background: #323c46;
+  border-color: #323c46;
+  color: #f4efe6;
 }
 
 @media (max-width: 900px) {

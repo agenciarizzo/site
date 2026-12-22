@@ -33,10 +33,10 @@ export default function ParaMedicosV03() {
       <TopoV03 />
       <main>
         <HeroV03 />
-        <FaixaKit codigo="T05-CA" semente={1968} encaixa />
+        <FaixaKit codigo="T05-CB" semente={1968} encaixa />
         <Fatos />
         <Servicos />
-        <FaixaKit codigo="T10-TC" semente={1958} />
+        <FaixaKit codigo="T10-CB" semente={1958} />
         <RizzoosPorDentro />
         <FaixaKit codigo="T08-AC" semente={1960} />
         <QuemProcura />
