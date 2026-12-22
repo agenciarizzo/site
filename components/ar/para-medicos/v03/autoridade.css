@@ -6,14 +6,8 @@
 .dg.v3 .v3-sec :is(.rot, .h2, .v3-lede) {
   color: var(--tinta);
 }
-.dg.v3 .v3-sec > .v3-rota {
-  margin-bottom: 28px;
-}
 .dg.v3 :is(.v3-sec, .v3-clientes) .h2 {
   margin-top: 12px;
-}
-.dg.v3 .v3-picote {
-  border-top: 3px dashed var(--tinta);
 }
 .dg.v3 .v3-sec h3 {
   margin: 0;
@@ -35,44 +29,13 @@
   font-size: 13px;
   line-height: 1.45;
 }
-.dg:where(.v3) :where(.v3-paradas, .v3-dados, .v3-frentes, .v3-logos, .v3-fatos, .v3-telas, .v3-loja header ul, .v3-funcoes ul) {
+.dg:where(.v3) :where(.v3-dados, .v3-frentes, .v3-logos, .v3-telas, .v3-loja header ul, .v3-funcoes ul) {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-/* ── onde a agência está ─────────────────────────────────────────────────── */
-.dg.v3 .v3-paradas {
-  margin-top: clamp(28px, 3vw, 48px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 40px);
-}
-.dg.v3 .v3-paradas img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  box-sizing: border-box;
-  border: 3px solid var(--tinta);
-  background: var(--chao);
-}
-.dg.v3 .v3-paradas li:last-child img {
-  object-fit: contain;
-  padding: 10px;
-}
-.dg.v3 .v3-paradas h3 {
-  margin-top: 18px;
-}
-.dg.v3 .v3-paradas p {
-  margin: 8px 0 0;
-  font-size: 17px;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-/* ── a carteira ──────────────────────────────────────────────────────────── */
+/* ── os números da carteira ──────────────────────────────────────────────────────────── */
 .dg.v3 .v3-dados {
   margin-top: clamp(28px, 3vw, 44px);
   display: grid;
@@ -80,7 +43,7 @@
   gap: 28px clamp(20px, 2.4vw, 40px);
 }
 .dg.v3 .v3-dados li {
-  border-top: 3px solid var(--tinta);
+  border-top: 3px solid var(--chumbo);
   padding-top: 14px;
 }
 .dg.v3 .v3-dados b {
@@ -161,52 +124,6 @@
   filter: grayscale(1);
   mix-blend-mode: multiply;
 }
-.dg.v3 .v3-nomes {
-  margin: 20px 0 0;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--chumbo);
-  text-wrap: balance;
-}
-
-/* ── quem faz ────────────────────────────────────────────────────────────── */
-.dg.v3 .v3-quem {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 72px);
-}
-.dg.v3 .v3-fatos {
-  margin-top: 28px;
-}
-.dg.v3 .v3-fatos li {
-  display: grid;
-  grid-template-columns: 130px minmax(0, 1fr);
-  gap: 16px;
-  padding: 12px 0;
-  border-top: 1px solid var(--tinta);
-  font-size: 17px;
-  line-height: 1.4;
-}
-.dg.v3 .v3-fatos span {
-  text-wrap: balance;
-}
-.dg.v3 .v3-quem figure {
-  margin: 0;
-}
-.dg.v3 .v3-quem img {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: auto;
-  border: 3px solid var(--tinta);
-  filter: grayscale(1) contrast(1.05);
-}
-.dg.v3 .v3-quem figcaption {
-  margin-top: 10px;
-  font-size: 13px;
-}
-
 /* ── o RizzoOS como ficha de loja ────────────────────────────────────────── */
 .dg.v3 .v3-loja header {
   display: grid;
@@ -342,7 +259,7 @@
     padding-top: 32px;
     padding-bottom: 32px;
   }
-  .dg.v3 :is(.v3-paradas, .v3-frentes, .v3-quem) {
+  .dg.v3 .v3-frentes {
     grid-template-columns: minmax(0, 1fr);
   }
   .dg.v3 .v3-dados {
@@ -385,9 +302,6 @@
   .dg.v3 .v3-loja header li span {
     display: block;
     text-wrap: balance;
-  }
-  .dg.v3 .v3-fatos li {
-    grid-template-columns: 112px minmax(0, 1fr);
   }
   /* no telefone as telas e as funções correm de lado, como numa loja */
   .dg.v3 :is(.v3-telas, .v3-funcoes) {

@@ -284,18 +284,22 @@ export function ChamadaMontar({ texto, lugar, rotuloProposta }: { texto: string;
 }
 
 /** `so` (v03, 2026-12-22): os ids das categorias à vista, na ordem do registro; o resto fica no
- *  "Ver o portfólio completo". Sem ele, todas. Id que não existe quebra o build. */
-export function Servicos({ rotuloProposta, trilho, so }: { rotuloProposta?: string; trilho?: OpcoesTrilho; so?: readonly string[] } = {}) {
+ *  "Ver o portfólio completo". Sem ele, todas. Id que não existe quebra o build. `semTitulo` (dono, 2026-12-22): já começa nos Sites. */
+export function Servicos({ rotuloProposta, trilho, so, semTitulo = false }: { rotuloProposta?: string; trilho?: OpcoesTrilho; so?: readonly string[]; semTitulo?: boolean } = {}) {
   const s = SERVICOS_PARA_MEDICOS;
   const fora = so?.find((id) => !s.categorias.some((c) => c.id === id));
   if (fora) throw new Error(`[para-medicos] categoria inexistente: "${fora}"`);
   const [sites, ...demais] = so ? s.categorias.filter((c) => so.includes(c.id)) : s.categorias;
   return (
-    <section className="pm-servicos" aria-labelledby="h-servicos">
-      <p className="rot">{s.kicker}</p>
-      <h2 id="h-servicos" className="h2">
-        {s.titulo}
-      </h2>
+    <section className="pm-servicos" aria-label={semTitulo ? s.titulo : undefined} aria-labelledby={semTitulo ? undefined : "h-servicos"}>
+      {!semTitulo && (
+        <>
+          <p className="rot">{s.kicker}</p>
+          <h2 id="h-servicos" className="h2">
+            {s.titulo}
+          </h2>
+        </>
+      )}
       <Trilho cat={sites} opcoes={trilho} />
       <ChamadaMontar texto={CHAMADAS_PARA_MEDICOS.depoisDosSites} lugar="depois-dos-sites" rotuloProposta={rotuloProposta} />
       {demais.map((c) => (

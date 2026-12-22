@@ -1,6 +1,7 @@
 // O PEDIDO COMO PASSAGEM (dono, 2026-12-22; rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md §11): três
-// passos no canhoto do bilhete. Destino (os quatro serviços da peça) · Origem (especialidade,
-// cidade e pra quem é) · Passageiro (contato). Sai o cartão de embarque.
+// passos no canhoto do bilhete. Destino (os quatro serviços da peça, só escolher) · Classe (como é
+// cada serviço marcado, e pra quem é) · Passageiro (contato, especialidade e cidade). Sai o cartão de
+// embarque. As opções moram no 2º passo pra lista do 1º ficar clara e o bilhete não crescer (dono, 22/12).
 //
 // Usa o MESMO script da montagem (montagem.inline.ts): os passos, a conferência e os eventos são os
 // de lá, pelos mesmos `data-*`. Server component, zero "use client". Sem JS, os três grupos
@@ -38,10 +39,11 @@ function Navegar({ inicio = false, fim = false }: { inicio?: boolean; fim?: bool
   );
 }
 
-function Titulo({ passo }: { passo: { rotulo: string; pergunta: string } }) {
+function Titulo({ passo }: { passo: { rotulo: string; pergunta: string; dica?: string } }) {
   return (
     <legend>
       <span className="v3-campo-rotulo">{passo.rotulo}</span> {passo.pergunta}
+      {passo.dica && <small>{passo.dica}</small>}
     </legend>
   );
 }
@@ -73,18 +75,15 @@ export function Passagem() {
                 <label className="pm-bloco">
                   <input type="checkbox" name="bloco" value={d.id} data-rotulo={d.rotulo} />
                   <span>
-                    {i + 1}. {d.rotulo}
+                    <b>
+                      {i + 1}. {d.rotulo}
+                    </b>
+                    <em aria-hidden>
+                      <i>{p.destino.escolher}</i>
+                      <i>{p.destino.escolhido}</i>
+                    </em>
                   </span>
                 </label>
-                {/* O detalhe do serviço mora DENTRO da linha, em lugar já reservado: marcar não faz o bilhete
-                    crescer (dono, 2026-12-22: "não quero que desça quando aciona o menu"). */}
-                <select className="v3-nivel" name={`nivel_${d.id}`} defaultValue={d.niveis[0].id} aria-label={`Detalhe de ${d.rotulo}`}>
-                  {d.niveis.map((n) => (
-                    <option key={n.id} value={n.id}>
-                      {n.rotulo}
-                    </option>
-                  ))}
-                </select>
               </li>
             ))}
           </ol>
@@ -94,21 +93,27 @@ export function Passagem() {
           <Navegar inicio />
         </fieldset>
 
-        <fieldset data-passo="origem">
-          <Titulo passo={p.origem} />
-          <label className="pm-campo">
-            <span>{p.origem.especialidade}</span>
-            <input type="text" name="especialidade" autoComplete="off" required minLength={3} maxLength={80} />
-          </label>
-          <label className="pm-campo">
-            <span>{p.origem.cidade}</span>
-            <input type="text" name="cidade" autoComplete="off" required minLength={3} maxLength={80} />
-          </label>
-          <div className="v3-tipo" role="radiogroup" aria-label={p.origem.tipo}>
+        {/* Só as opções dos serviços marcados aparecem (v03.css, `data-classe`); a primeira já vem escolhida. */}
+        <fieldset data-passo="classe">
+          <Titulo passo={p.classe} />
+          {DESTINOS_V03.map((d) => (
+            <div key={d.id} className="v3-classe" data-classe={d.id} role="radiogroup" aria-label={d.rotulo}>
+              <b aria-hidden>{d.rotulo}</b>
+              <div>
+                {d.niveis.map((n, k) => (
+                  <label key={n.id}>
+                    <input type="radio" name={`nivel_${d.id}`} value={n.id} defaultChecked={k === 0} aria-label={n.rotulo} />
+                    <span>{n.curto}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="v3-tipo" role="radiogroup" aria-label={p.classe.tipo}>
             {(["medico", "clinica"] as const).map((t) => (
               <label key={t} className="pm-bloco">
                 <input type="radio" name="tipo" value={t} required />
-                <span>{p.origem[t]}</span>
+                <span>{p.classe[t]}</span>
               </label>
             ))}
           </div>
@@ -129,6 +134,16 @@ export function Passagem() {
             <span>{c.email}</span>
             <input type="email" name="email" autoComplete="email" required maxLength={160} />
           </label>
+          <div className="v3-origem">
+            <label className="pm-campo">
+              <span>{p.origem.especialidade}</span>
+              <input type="text" name="especialidade" autoComplete="off" required minLength={3} maxLength={80} />
+            </label>
+            <label className="pm-campo">
+              <span>{p.origem.cidade}</span>
+              <input type="text" name="cidade" autoComplete="off" required minLength={3} maxLength={80} />
+            </label>
+          </div>
           <label className="pm-noticias">
             <input type="checkbox" name="aceita_noticias" value="sim" />
             <span>{MONTAGEM.noticias}</span>
