@@ -78,8 +78,11 @@ export const CNPJ = "15.728.480/0001-89";
 // `aria-label` do ícone: sem texto visível, é ele que nomeia o link.
 // Só o Instagram, por decisão do cliente (2026-10-28): Facebook e LinkedIn saíram
 // da tela e, com eles, do `sameAs` (o schema só cita perfil que a tela linka).
+// O YouTube entrou em 2026-12-22, a pedido do cliente ("Põe no rodapé"): `soRodape`
+// tira o ícone do topo e do menu.
 export const SOCIAIS = [
-  { nome: "Instagram", url: "https://www.instagram.com/agencia.rizzo/", rotulo: "Instagram da Agência Rizzo" },
+  { nome: "Instagram", url: "https://www.instagram.com/agencia.rizzo/", rotulo: "Instagram da Agência Rizzo", soRodape: false },
+  { nome: "YouTube", url: "https://www.youtube.com/@agenciarizzo", rotulo: "YouTube da Agência Rizzo", soRodape: true },
 ] as const;
 
 export const FATOS =
