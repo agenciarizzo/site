@@ -15,7 +15,6 @@ import { IconeWhats } from "@/components/athos/IconeWhats";
 import { IconesSociais } from "@/components/athos/IconesSociais";
 import { CTA_WHATSAPP, ROTA_PORTAO } from "@/lib/nav";
 import { BotaoMontar, QuemProcura, RizzoosPorDentro } from "../ParaMedicos";
-import { Lasers } from "../v02/ParaMedicosV02";
 import { Passagem } from "./Passagem";
 
 /** O avião da entrada do RizzoOS e dos banners (rizzo-os → src/components/login/voo/desenho.ts), verbatim. */
@@ -101,26 +100,25 @@ function Parceiros() {
   const sbh = SBH_PARCERIA;
   return (
     <div className="v3-parceiros">
+      <p>{PARCEIROS_V03.google}</p>
+      <p>{PARCEIROS_V03.sbh}</p>
       <a className="v3-google" href={google.href} target="_blank" rel="noopener">
-        <img src={google.selo} alt="Selo Google Partner" width={67} height={64} />
+        <img src={google.selo} alt="Selo Google Partner" width={54} height={52} />
       </a>
-      <div>
-        <p>{PARCEIROS_V03.sbh}</p>
-        <a href={sbh.link.href} target="_blank" rel="noopener">
-          <img src={sbh.logo.src} alt={sbh.logo.alt} width={sbh.logo.w} height={sbh.logo.h} />
-        </a>
-      </div>
+      <a href={sbh.link.href} target="_blank" rel="noopener">
+        <img src={sbh.logo.src} alt={sbh.logo.alt} width={sbh.logo.w} height={sbh.logo.h} />
+      </a>
     </div>
   );
 }
 
-/** O herói é o ticket 4 (T05-CA): chumbo, com letra, azulejo e moldura amarelos. O canhoto é a montagem. */
+/** A capa: a moldura fecha na altura da tela, em qualquer aparelho (dono, 2026-12-22: "faz ficar full").
+ *  O herói é o ticket 4 (T05-CA): chumbo, com letra, azulejo e moldura amarelos. O canhoto é a montagem. */
 export function HeroV03() {
   const h = HERO_PARA_MEDICOS;
   return (
     <section className="v3-moldura v3-ca v3-heroi" aria-labelledby="h1">
       <div className="v3-bilhete">
-        <Lasers />
         <div className="v3-corpo">
           <Rota />
           <Assinatura />
