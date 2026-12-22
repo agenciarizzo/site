@@ -1,0 +1,75 @@
+// A v03 da landing da campanha (/para-medicos/v03): a /para-medicos na linha do kit
+// "Zero fricção" (dono, 2026-12-22: "vamos colocar a landing page no bojo"). As seções, os
+// textos e a montagem são os da /para-medicos (content/para-medicos.ts); de texto novo só
+// entra a assinatura dos banners, que é o mote público da agência (dono, 2026-12-21).
+export const ROTA_PARA_MEDICOS_V03 = "/para-medicos/v03";
+
+export const ASSINATURA_V03 = { nome: "Agência Rizzo.", mote: "Zero fricção." };
+
+/** O envio e o fim da v03: rotas próprias, pra a /para-medicos do anúncio não mudar. */
+export const ROTA_ENVIAR_V03 = "/para-medicos/v03/enviar";
+export const ROTA_RECEBIDO_V03 = "/para-medicos/v03/recebido";
+
+/**
+ * Os quatro serviços da PEÇA (dono, 2026-12-22), na mesma ordem e com os mesmos nomes: o anúncio
+ * simula este menu, então o que ele mostra tem de existir aqui. `blocos` são os ids do funil do
+ * RizzoOS (os mesmos de BLOCOS_MONTAGEM); a rota de envio traduz.
+ */
+export const DESTINOS_V03: { id: string; rotulo: string; niveis: { id: string; rotulo: string; blocos: { id: string; nivel?: string }[] }[] }[] = [
+  {
+    id: "site",
+    rotulo: "Site e landing pages",
+    niveis: [
+      { id: "pagina_unica", rotulo: "Uma página só", blocos: [{ id: "site", nivel: "pagina_unica" }] },
+      { id: "site_completo", rotulo: "Site completo", blocos: [{ id: "site", nivel: "site_completo" }] },
+    ],
+  },
+  {
+    id: "trafego",
+    rotulo: "Tráfego pago",
+    niveis: [
+      { id: "os_dois", rotulo: "Google, Instagram e Facebook", blocos: [{ id: "google" }, { id: "meta" }] },
+      { id: "google", rotulo: "Só Google", blocos: [{ id: "google" }] },
+      { id: "meta", rotulo: "Só Instagram e Facebook", blocos: [{ id: "meta" }] },
+    ],
+  },
+  {
+    id: "redes",
+    rotulo: "Redes sociais",
+    niveis: [
+      { id: "1_post", rotulo: "1 post por semana", blocos: [{ id: "redes", nivel: "1_post" }] },
+      { id: "2_posts", rotulo: "2 posts por semana", blocos: [{ id: "redes", nivel: "2_posts" }] },
+      { id: "constante", rotulo: "Reels, carrosséis e stories toda semana", blocos: [{ id: "redes", nivel: "constante" }] },
+    ],
+  },
+  {
+    id: "videos",
+    rotulo: "Vídeos",
+    niveis: [
+      { id: "edicao", rotulo: "Eu gravo e vocês editam", blocos: [{ id: "videos", nivel: "edicao" }] },
+      { id: "animacoes", rotulo: "Animações", blocos: [{ id: "videos", nivel: "animacoes" }] },
+    ],
+  },
+];
+
+/** O pedido como compra de passagem, em três passos (dono, 2026-12-22). */
+export const PASSAGEM_V03 = {
+  destino: { rotulo: "Destino", pergunta: "O que você precisa?" },
+  origem: { rotulo: "Origem", pergunta: "De onde você parte?", especialidade: "Especialidade", cidade: "Cidade e estado", tipo: "O projeto é", medico: "Para médico(a)", clinica: "Para clínica ou hospital" },
+  passageiro: { rotulo: "Passageiro", pergunta: "Em nome de quem?" },
+  enviar: "Receber proposta",
+};
+
+export const CARTAO_V03 = {
+  title: "Cartão de embarque",
+  titulo: "Pedido recebido.",
+  rotulo: "Cartão de embarque",
+};
+
+/** Os trilhos à vista na v03 (dono, 2026-12-22: 4 no lugar de 8): um por serviço do menu acima, na
+ *  ordem do registro. O resto do acervo fica em "Ver o portfólio completo". */
+export const TRILHOS_V03 = ["sites", "videos", "redes", "campanha"] as const;
+
+/** O pedido da v03 tem três passos; a página atual segue com as "quatro perguntas" dela (dono, 2026-12-22). */
+export const FECHO_V03 = "Três passos e a proposta chega no seu e-mail.";
+export const SAIR_V03 = "São três passos e ela chega no seu e-mail.";

@@ -281,9 +281,13 @@ export function ChamadaMontar({ texto, lugar, rotuloProposta }: { texto: string;
   );
 }
 
-export function Servicos({ rotuloProposta, trilho }: { rotuloProposta?: string; trilho?: OpcoesTrilho } = {}) {
+/** `so` (v03, 2026-12-22): os ids das categorias à vista, na ordem do registro; o resto fica no
+ *  "Ver o portfólio completo". Sem ele, todas. Id que não existe quebra o build. */
+export function Servicos({ rotuloProposta, trilho, so }: { rotuloProposta?: string; trilho?: OpcoesTrilho; so?: readonly string[] } = {}) {
   const s = SERVICOS_PARA_MEDICOS;
-  const [sites, ...demais] = s.categorias;
+  const fora = so?.find((id) => !s.categorias.some((c) => c.id === id));
+  if (fora) throw new Error(`[para-medicos] categoria inexistente: "${fora}"`);
+  const [sites, ...demais] = so ? s.categorias.filter((c) => so.includes(c.id)) : s.categorias;
   return (
     <section className="pm-servicos" aria-labelledby="h-servicos">
       <p className="rot">{s.kicker}</p>
@@ -420,7 +424,8 @@ export function FechoMontar() {
   );
 }
 
-export function JanelaSair() {
+/** `texto` (v03): a frase da janela, quando o pedido da página não é a montagem de quatro passos. */
+export function JanelaSair({ texto }: { texto?: string } = {}) {
   const j = JANELA_SAIR;
   return (
     <dialog id="pm-sair" className="pm-sair" aria-labelledby="pm-sair-t">
@@ -430,7 +435,7 @@ export function JanelaSair() {
       <p className="pm-sair-t" id="pm-sair-t">
         {j.titulo}
       </p>
-      <p>{j.texto}</p>
+      <p>{texto ?? j.texto}</p>
       <div className="pm-sair-acoes">
         <BotaoMontar lugar="janela-sair" />
         <button type="button" className="pm-volta" data-fecha>

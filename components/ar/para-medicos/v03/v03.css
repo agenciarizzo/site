@@ -1,0 +1,565 @@
+/* A v03 da /para-medicos: os quatro TICKETS do kit "Zero fricção" viram a página (dono, 2026-12-22).
+   Cada bloco é um bilhete com moldura, picote, furo e código de barras, em duas cores:
+   --chao (o papel do bilhete) e --tinta (letra, azulejo e moldura). Letra amarela só no chumbo
+   com amarelo, como no ticket 4. Sem ouro, sem navy e sem teal. */
+.dg.v3 {
+  --canto: clamp(10px, 1vw, 16px);
+  --furo: clamp(9px, 0.9vw, 14px);
+}
+.dg.v3 .v3-ca {
+  --chao: var(--chumbo);
+  --tinta: var(--amarelo);
+}
+.dg.v3 .v3-cb {
+  --chao: var(--chumbo);
+  --tinta: var(--papel);
+}
+.dg.v3 .v3-ac {
+  --chao: var(--amarelo);
+  --tinta: var(--chumbo);
+}
+.dg.v3 .v3-bc {
+  --chao: var(--papel);
+  --tinta: var(--chumbo);
+}
+
+/* ── o bilhete ───────────────────────────────────────────────────────────── */
+.dg.v3 .v3-moldura {
+  padding: var(--canto);
+  background: var(--tinta);
+  color: var(--tinta);
+}
+.dg.v3 .v3-bilhete {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(96px, 9vw, 148px);
+  background: var(--chao);
+}
+.dg.v3 .v3-corpo {
+  min-width: 0;
+  --lado: clamp(28px, 3.4vw, 56px);
+}
+/* o canhoto: picote na borda e um furo em cada ponta */
+.dg.v3 .v3-canhoto {
+  position: relative;
+  border-left: 3px dashed var(--tinta);
+  padding: clamp(20px, 2vw, 32px);
+}
+.dg.v3 .v3-canhoto::before,
+.dg.v3 .v3-canhoto::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--furo) - 1.5px);
+  width: calc(2 * var(--furo));
+  height: calc(2 * var(--furo));
+  border-radius: 50%;
+  background: var(--tinta);
+}
+.dg.v3 .v3-canhoto::before {
+  top: calc(-1 * var(--furo));
+}
+.dg.v3 .v3-canhoto::after {
+  bottom: calc(-1 * var(--furo));
+}
+/* código de barras decorativo: não codifica nada */
+.dg.v3 .v3-barras {
+  display: block;
+  height: 100%;
+  min-height: 44px;
+  --b: var(--tinta);
+  background: repeating-linear-gradient(
+    var(--barra, 180deg),
+    var(--b) 0 3px,
+    transparent 3px 8px,
+    var(--b) 8px 16px,
+    transparent 16px 19px,
+    var(--b) 19px 21px,
+    transparent 21px 26px,
+    var(--b) 26px 31px,
+    transparent 31px 33px,
+    var(--b) 33px 36px,
+    transparent 36px 41px
+  );
+}
+.dg.v3 .v3-rota {
+  display: flex;
+  align-items: center;
+}
+.dg.v3 .v3-rota i {
+  flex: 1;
+  height: 3px;
+  background: var(--tinta);
+}
+.dg.v3 .v3-rota svg {
+  flex: none;
+  width: clamp(38px, 3.6vw, 58px);
+  height: auto;
+  margin-left: -4px;
+  fill: var(--tinta);
+}
+.dg.v3 .v3-azulejo {
+  overflow: hidden;
+}
+/* meio pixel de sobreposição fecha o risco na emenda das peças (o pano é de uma cor só) */
+.dg.v3 .v3-azulejo > div > div {
+  margin: -0.5px;
+}
+
+/* ── topo ────────────────────────────────────────────────────────────────── */
+.dg.v3 .pm-topo {
+  background: var(--chumbo);
+  border-bottom: 0;
+}
+.dg.v3 .pm-logo img {
+  height: 22px;
+}
+.dg.v3 .btn {
+  background: var(--tinta);
+  color: var(--chao);
+  border-radius: 6px;
+}
+.dg.v3 .btn:hover {
+  background: var(--chao);
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 2px var(--tinta);
+}
+.dg.v3 .pm-topo,
+.dg.v3 .pm-chamada {
+  --chao: var(--chumbo);
+  --tinta: var(--amarelo);
+}
+
+/* ── o herói: ticket 4, e a montagem é o canhoto ─────────────────────────── */
+.dg.v3 .v3-heroi .v3-bilhete {
+  grid-template-columns: minmax(0, 1fr) clamp(400px, 34vw, 520px);
+}
+.dg.v3 .v3-heroi .v3-corpo {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.6vw, 44px) var(--lado) 0;
+}
+.dg.v3 .v3-assinatura {
+  margin: clamp(14px, 1.6vw, 26px) 0 0;
+  font-size: clamp(46px, 7.3vw, 124px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.dg.v3 .v3-assinatura > * {
+  display: block;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+.dg.v3 .v3-heroi h1 {
+  margin: clamp(18px, 2vw, 32px) 0 0;
+  font-size: clamp(24px, 2.3vw, 36px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.dg.v3 .pm-os-texto {
+  text-wrap: balance;
+}
+.dg.v3 .pm-lede {
+  margin: 14px 0 clamp(24px, 2.4vw, 40px);
+  max-width: 600px;
+  text-wrap: balance;
+  font-size: clamp(18px, 1.4vw, 21px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--tinta);
+}
+.dg.v3 .v3-heroi .v3-azulejo {
+  margin: auto calc(-1 * var(--lado)) 0;
+}
+.dg.v3 .v3-encaixa > div > div {
+  animation: v3-encaixe 0.75s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+@keyframes v3-encaixe {
+  from {
+    opacity: 0;
+    transform: translateX(60%) rotate(90deg);
+  }
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 1) {
+  animation-delay: 0.15s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 2) {
+  animation-delay: 0.22s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 3) {
+  animation-delay: 0.29s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 4) {
+  animation-delay: 0.36s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 5) {
+  animation-delay: 0.43s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 6) {
+  animation-delay: 0.50s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 7) {
+  animation-delay: 0.57s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 8) {
+  animation-delay: 0.64s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 9) {
+  animation-delay: 0.71s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 10) {
+  animation-delay: 0.78s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 11) {
+  animation-delay: 0.85s;
+}
+.dg.v3 .v3-encaixa > div > div:nth-child(12n + 12) {
+  animation-delay: 0.92s;
+}
+
+/* ── a montagem no canhoto ───────────────────────────────────────────────── */
+.dg.v3 .pm-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: none;
+  color: var(--tinta);
+  border-radius: 0;
+  box-shadow: none;
+}
+.dg.v3 .pm-cartao .v3-barras {
+  --barra: 90deg;
+  flex: none;
+  height: 64px;
+  margin-top: auto;
+}
+.dg.v3 .pm-cartao :is(legend, .pm-prog, .pm-pergunta, .pm-campo, .pm-nota, .pm-privacidade, .pm-privacidade a, .pm-niveis label, .pm-noticias, .pm-volta) {
+  color: var(--tinta);
+}
+.dg.v3 .pm-cartao :is(.pm-nota, .pm-privacidade, .pm-niveis label, .pm-noticias) {
+  font-size: 15px;
+  font-weight: 500;
+}
+.dg.v3 .pm-cartao .pm-volta:hover {
+  text-decoration: underline;
+}
+.dg.v3 .pm-prog i {
+  height: 6px;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--tinta);
+}
+.dg.v3 .pm-prog b {
+  background: var(--tinta);
+}
+.dg.v3 .pm-opcao span {
+  background: var(--tinta);
+  color: var(--chao);
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+}
+.dg.v3 .pm-opcao:hover span,
+.dg.v3 .pm-opcao input:checked + span {
+  background: var(--chao);
+  color: var(--tinta);
+}
+.dg.v3 .pm-campo input,
+.dg.v3 .pm-campo select {
+  background: var(--chao);
+  color: var(--tinta);
+  border-color: var(--tinta);
+  border-radius: 6px;
+  color-scheme: dark;
+}
+.dg.v3 .pm-campo input:focus,
+.dg.v3 .pm-campo select:focus {
+  border-color: var(--tinta);
+  box-shadow: 0 0 0 2px var(--tinta);
+}
+/* O preenchimento automático do Chrome pinta o campo de azul: volta às cores do bilhete. */
+.dg.v3 .pm-campo input:-webkit-autofill {
+  -webkit-text-fill-color: var(--tinta);
+  box-shadow: inset 0 0 0 60px var(--chao);
+}
+.dg.v3 .pm-campo input::placeholder {
+  color: var(--tinta);
+  opacity: 0.75;
+}
+.dg.v3 .pm-bloco span {
+  color: var(--tinta);
+  border-color: var(--tinta);
+  border-radius: 6px;
+}
+.dg.v3 .pm-bloco span::before {
+  border-color: currentColor;
+}
+.dg.v3 .pm-bloco input:checked + span {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--chao);
+}
+.dg.v3 .pm-bloco input:checked + span::before {
+  background: var(--chao);
+  border-color: var(--chao);
+  box-shadow: inset 0 0 0 3px var(--tinta);
+}
+.dg.v3 .pm-niveis input,
+.dg.v3 .pm-noticias input {
+  accent-color: var(--tinta);
+  color-scheme: dark;
+}
+.dg.v3 .pm-cartao .pm-aviso {
+  background: var(--tinta);
+  color: var(--chao);
+}
+
+/* a passagem: os serviços em lista, como no menu da peça */
+.dg.v3 .v3-campo-rotulo {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.dg.v3 .v3-destinos {
+  grid-template-columns: minmax(0, 1fr);
+}
+.dg.v3 .v3-destinos .pm-bloco span {
+  font-size: 18px;
+}
+.dg.v3 .v3-tipo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dg.v3 .pm-nav .btn:only-child {
+  flex: 1;
+  justify-content: center;
+}
+
+/* o cartão de embarque */
+.dg.v3 .v3-embarque {
+  padding: clamp(28px, 4vw, 64px) var(--lado);
+}
+.dg.v3 .v3-embarque .rot {
+  margin-top: 24px;
+}
+.dg.v3 .v3-embarque h1 {
+  margin: 8px 0 0;
+  font-size: clamp(40px, 6vw, 88px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.dg.v3 .v3-embarque dl {
+  margin: clamp(24px, 3vw, 44px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px clamp(20px, 3vw, 48px);
+}
+.dg.v3 .v3-embarque dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.dg.v3 .v3-embarque dd {
+  margin: 4px 0 0;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.dg.v3 .v3-embarque p:not(.rot) {
+  max-width: 52ch;
+  margin: clamp(24px, 3vw, 40px) 0 24px;
+  line-height: 1.55;
+}
+
+/* ── fatos, serviços e chamadas ──────────────────────────────────────────── */
+.dg.v3 .pm-fatos {
+  background: var(--papel);
+  border: 0;
+  border-bottom: 3px dashed var(--chumbo);
+}
+.dg.v3 .pm-trilho img,
+.dg.v3 .pm-trilho video {
+  border-radius: 6px;
+}
+.dg.v3 .pm-chamada {
+  position: relative;
+  border-radius: 0;
+  padding-left: clamp(32px, 3.4vw, 48px);
+  padding-right: clamp(32px, 3.4vw, 48px);
+}
+/* a chamada é um bilhete pequeno: meio furo em cada lado */
+.dg.v3 .pm-chamada::before,
+.dg.v3 .pm-chamada::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 14px);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--papel);
+}
+.dg.v3 .pm-chamada::before {
+  left: -14px;
+}
+.dg.v3 .pm-chamada::after {
+  right: -14px;
+}
+.dg.v3 .pm-chamada p {
+  font-weight: 500;
+  color: var(--tinta);
+}
+.dg.v3 .pm-completo a {
+  color: var(--chumbo);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dg.v3 .pm-selos a:hover {
+  color: var(--chumbo);
+  text-decoration: underline;
+}
+
+/* ── os bilhetes 1, 3 e 2 ────────────────────────────────────────────────── */
+.dg.v3 .v3-corpo > .v3-azulejo:first-child {
+  border-bottom: 3px solid var(--tinta);
+}
+.dg.v3 .pm-os,
+.dg.v3 .pm-quem,
+.dg.v3 .pm-fecho {
+  background: none;
+  padding-top: clamp(36px, 4.4vw, 72px);
+  padding-bottom: clamp(36px, 4.4vw, 72px);
+}
+.dg.v3 .v3-bilhete :is(.rot, .h2, .pm-os-texto, .pm-os-nota, .pm-tela figcaption b, .pm-tela figcaption span, .pm-tela figcaption strong, .pm-perfis b, .pm-perfis p) {
+  color: var(--tinta);
+}
+.dg.v3 .pm-perfis li {
+  border-color: var(--tinta);
+}
+.dg.v3 .pm-quem .pm-chamada {
+  --chao: var(--amarelo);
+  --tinta: var(--chumbo);
+  background: none;
+  border: 2px solid var(--tinta);
+}
+.dg.v3 .pm-quem .pm-chamada::before,
+.dg.v3 .pm-quem .pm-chamada::after {
+  content: none;
+}
+.dg.v3 .pm-fecho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  align-items: center;
+  gap: clamp(28px, 4vw, 72px);
+}
+.dg.v3 .pm-fecho .h2 {
+  margin: 28px 0;
+}
+.dg.v3 .pm-sair {
+  --chao: var(--papel);
+  --tinta: var(--chumbo);
+  border-radius: 6px;
+}
+
+/* rodapé geral e aviso de cookies: a letra amarela vira papel só nesta página */
+.dg.v3 .rodape-col h3 {
+  color: var(--papel);
+}
+body:has(.dg.v3) .consent-aceita {
+  background: #323c46;
+  border-color: #323c46;
+  color: #f4efe6;
+}
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .dg.v3 .v3-heroi .v3-bilhete {
+    grid-template-columns: minmax(0, 1fr) 390px;
+  }
+}
+/* telefone: o canhoto vai pra baixo e o código de barras deita */
+@media (max-width: 900px) {
+  .dg.v3 .v3-bilhete,
+  .dg.v3 .v3-heroi .v3-bilhete {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dg.v3 .v3-corpo {
+    --lado: 18px;
+  }
+  .dg.v3 .v3-canhoto {
+    border-left: 0;
+    border-top: 3px dashed var(--tinta);
+    padding: 18px;
+  }
+  .dg.v3 .v3-canhoto::before,
+  .dg.v3 .v3-canhoto::after {
+    top: calc(-1 * var(--furo) - 1.5px);
+    bottom: auto;
+    left: calc(-1 * var(--furo));
+  }
+  .dg.v3 .v3-canhoto::after {
+    left: auto;
+    right: calc(-1 * var(--furo));
+  }
+  .dg.v3 .v3-barras,
+  .dg.v3 .pm-cartao .v3-barras {
+    --barra: 90deg;
+    flex: none;
+    height: 44px;
+  }
+  /* 1ª dobra: rota, assinatura, título e o 1º passo; o texto de apoio e o azulejo vêm depois */
+  .dg.v3 .v3-heroi .v3-corpo {
+    display: contents;
+  }
+  .dg.v3 .v3-heroi .v3-corpo > * {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+  .dg.v3 .v3-heroi .v3-rota {
+    margin-top: 12px;
+  }
+  .dg.v3 .v3-assinatura {
+    margin-top: 4px;
+    font-size: clamp(40px, 12.6vw, 84px);
+  }
+  .dg.v3 .v3-heroi h1 {
+    margin-top: 10px;
+    margin-bottom: 16px;
+    font-size: clamp(18px, 5.1vw, 28px);
+  }
+  .dg.v3 .v3-heroi h1 span {
+    display: block;
+  }
+  .dg.v3 .v3-heroi .pm-cartao {
+    order: 1;
+  }
+  .dg.v3 .v3-heroi .pm-lede {
+    order: 2;
+    font-size: 18px;
+    margin-top: 4px;
+    margin-bottom: 20px;
+  }
+  .dg.v3 .v3-heroi .v3-azulejo {
+    order: 3;
+    margin: 0;
+  }
+  .dg.v3 .v3-corpo > .v3-azulejo:not(.v3-encaixa) {
+    aspect-ratio: 10 / 2 !important;
+  }
+  .dg.v3 .v3-corpo > .v3-azulejo:not(.v3-encaixa) > div {
+    width: 200% !important;
+  }
+  .dg.v3 .pm-fecho {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg.v3 .v3-encaixa > div > div {
+    animation: none;
+  }
+}
