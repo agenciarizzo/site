@@ -5,3 +5,7 @@
 export const ROTA_PARA_MEDICOS_V03 = "/para-medicos/v03";
 
 export const ASSINATURA_V03 = { nome: "Agência Rizzo.", mote: "Zero fricção." };
+
+/** Os trilhos à vista na v03 (dono, 2026-12-22: 4 no lugar de 8): os serviços que o texto do
+ *  herói promete. O resto do acervo fica em "Ver o portfólio completo". */
+export const TRILHOS_V03 = ["sites", "videos", "redes", "marca"] as const;

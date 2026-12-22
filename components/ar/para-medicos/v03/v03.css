@@ -100,6 +100,10 @@
 .dg.v3 .v3-azulejo {
   overflow: hidden;
 }
+/* meio pixel de sobreposição fecha o risco na emenda das peças (o pano é de uma cor só) */
+.dg.v3 .v3-azulejo > div > div {
+  margin: -0.5px;
+}
 
 /* ── topo ────────────────────────────────────────────────────────────────── */
 .dg.v3 .pm-topo {
@@ -157,7 +161,12 @@
   text-wrap: balance;
 }
 .dg.v3 .pm-lede {
-  margin: 12px 0 clamp(24px, 2.4vw, 40px);
+  margin: 14px 0 clamp(24px, 2.4vw, 40px);
+  max-width: 600px;
+  text-wrap: balance;
+  font-size: clamp(18px, 1.4vw, 21px);
+  font-weight: 500;
+  line-height: 1.5;
   color: var(--tinta);
 }
 .dg.v3 .v3-heroi .v3-azulejo {
@@ -221,12 +230,16 @@
 }
 .dg.v3 .pm-cartao .v3-barras {
   --barra: 90deg;
-  flex: 1 0 52px;
-  max-height: 260px;
+  flex: none;
+  height: 64px;
   margin-top: auto;
 }
 .dg.v3 .pm-cartao :is(legend, .pm-prog, .pm-pergunta, .pm-campo, .pm-nota, .pm-privacidade, .pm-privacidade a, .pm-niveis label, .pm-noticias, .pm-volta) {
   color: var(--tinta);
+}
+.dg.v3 .pm-cartao :is(.pm-nota, .pm-privacidade) {
+  font-size: 15px;
+  font-weight: 500;
 }
 .dg.v3 .pm-cartao .pm-volta:hover {
   text-decoration: underline;
@@ -245,6 +258,13 @@
   color: var(--chao);
   border: 2px solid var(--tinta);
   border-radius: 6px;
+}
+/* no computador as duas opções crescem e ocupam o canhoto, no lugar do código de barras alto */
+@media (min-width: 901px) {
+  .dg.v3 .pm-opcao span {
+    min-height: clamp(104px, 9.6vw, 148px);
+    font-size: 22px;
+  }
 }
 .dg.v3 .pm-opcao:hover span,
 .dg.v3 .pm-opcao input:checked + span {
@@ -463,6 +483,7 @@ body:has(.dg.v3) .consent-aceita {
   }
   .dg.v3 .v3-heroi .pm-lede {
     order: 2;
+    font-size: 18px;
     margin-top: 4px;
     margin-bottom: 20px;
   }
