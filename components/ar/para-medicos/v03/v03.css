@@ -477,6 +477,152 @@ body:has(.dg.v3) .consent-aceita {
   color: #f4efe6;
 }
 
+/* ── o herói ocupa a tela, e o topo chega depois da dobra ────────────────── */
+.dg.v3 .v3-heroi {
+  display: grid;
+  min-height: 100svh;
+}
+.dg.v3 .v3-topo-lado,
+.dg.v3 .v3-redes,
+.dg.v3 .v3-redes-lista {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dg.v3 .v3-topo-lado {
+  gap: 18px;
+}
+.dg.v3 .v3-redes a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  color: var(--tinta);
+}
+.dg.v3 .v3-redes svg {
+  width: 20px;
+  height: 20px;
+}
+.dg.v3 .pm-cat {
+  scroll-margin-top: 84px;
+}
+
+/* lasers da v02, só em amarelo, atrás da letra */
+.dg.v3 .v3-heroi .v3-bilhete > :is(.v2-lasers, .v3-corpo) {
+  grid-area: 1 / 1;
+}
+.dg.v3 .v3-heroi .v2-lasers {
+  position: relative;
+  inset: auto;
+}
+.dg.v3 .v3-heroi .v3-corpo,
+.dg.v3 .v3-heroi .v3-corpo > *,
+.dg.v3 .v3-heroi .v3-canhoto {
+  position: relative;
+  z-index: 1;
+}
+.dg.v3 .v2-laser {
+  background: linear-gradient(90deg, transparent 0 32%, var(--amarelo) 50%, transparent 68%);
+}
+
+/* a barra de autoridade: meia altura do selo livre em volta dele */
+.dg.v3 .v3-parceiros {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 8px 0;
+}
+.dg.v3 .v3-google img {
+  display: block;
+  width: auto;
+  height: 64px;
+}
+.dg.v3 .v3-parceiros > div {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.dg.v3 .v3-parceiros p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.dg.v3 .v3-parceiros a {
+  color: var(--tinta);
+  font-size: 14px;
+  font-weight: 600;
+}
+.dg.v3 .v3-parceiros > div a:hover {
+  text-decoration: underline;
+}
+.dg.v3 .v3-parceiros > div img {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+}
+
+/* trilhos: as setas e a galeria da v02, nas cores do bilhete */
+.dg.v3 .pm-ver-site {
+  color: var(--chumbo);
+}
+.dg.v3 :is(.pm-seta, .pm-amplia):focus-visible {
+  outline-color: var(--chumbo);
+}
+
+/* o fecho: 6 colunas à vista e 1 de sobra em cada lado, pra fileira correr uma peça */
+.dg.v3 .v3-corre {
+  aspect-ratio: 6 / 4 !important;
+}
+.dg.v3 .v3-corre > div {
+  width: 133.34% !important;
+  margin-left: -16.67%;
+}
+/* anda uma peça inteira e para: em repouso as curvas sempre se encontram */
+@keyframes v3-corre {
+  0%,
+  26% {
+    translate: -100% 0;
+  }
+  37%,
+  63% {
+    translate: 0 0;
+  }
+  74%,
+  100% {
+    translate: 100% 0;
+  }
+}
+.dg.v3 .v3-corre > div > div {
+  animation: v3-corre 14s cubic-bezier(0.7, 0, 0.3, 1) infinite alternate;
+}
+.dg.v3 .v3-corre > div > div:nth-child(16n + 9),
+.dg.v3 .v3-corre > div > div:nth-child(16n + 10),
+.dg.v3 .v3-corre > div > div:nth-child(16n + 11),
+.dg.v3 .v3-corre > div > div:nth-child(16n + 12),
+.dg.v3 .v3-corre > div > div:nth-child(16n + 13),
+.dg.v3 .v3-corre > div > div:nth-child(16n + 14),
+.dg.v3 .v3-corre > div > div:nth-child(16n + 15),
+.dg.v3 .v3-corre > div > div:nth-child(16n + 16) {
+  animation-direction: alternate-reverse;
+}
+
+/* tela baixa (notebook): o passo 1, os parceiros e o código de barras cabem na dobra */
+@media (min-width: 901px) and (max-height: 780px) {
+  .dg.v3 .v3-heroi .v3-canhoto {
+    padding-top: 18px;
+    padding-bottom: 16px;
+  }
+  .dg.v3 .pm-cartao {
+    gap: 14px;
+  }
+  .dg.v3 .pm-cartao .v3-barras {
+    height: 36px;
+  }
+}
 @media (max-width: 1180px) and (min-width: 901px) {
   .dg.v3 .v3-heroi .v3-bilhete {
     grid-template-columns: minmax(0, 1fr) 390px;
@@ -515,6 +661,14 @@ body:has(.dg.v3) .consent-aceita {
   /* 1ª dobra: rota, assinatura, título e o 1º passo; o texto de apoio e o azulejo vêm depois */
   .dg.v3 .v3-heroi .v3-corpo {
     display: contents;
+  }
+  .dg.v3 .v3-heroi .v2-lasers {
+    position: absolute;
+    inset: 0 0 auto;
+    height: clamp(200px, 56vw, 420px);
+  }
+  .dg.v3 .v3-redes {
+    display: none;
   }
   .dg.v3 .v3-heroi .v3-corpo > * {
     margin-left: 18px;
@@ -559,7 +713,8 @@ body:has(.dg.v3) .consent-aceita {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dg.v3 .v3-encaixa > div > div {
+  .dg.v3 .v3-encaixa > div > div,
+  .dg.v3 .v3-corre > div > div {
     animation: none;
   }
 }
