@@ -7,9 +7,15 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { paredeKit, type CodigoKit } from "@/lib/athos/kit-zero-friccao";
-import { ANCORA_MONTAR, HERO_PARA_MEDICOS } from "@/content/para-medicos";
-import { ASSINATURA_V03, FECHO_V03 } from "@/content/para-medicos-v03";
+import { ANCORA_MONTAR, HERO_PARA_MEDICOS, WA_PARA_MEDICOS } from "@/content/para-medicos";
+import { ASSINATURA_V03, FECHO_V03, PARCEIROS_V03 } from "@/content/para-medicos-v03";
+import { SELOS } from "@/content/landing-v3";
+import { SBH_PARCERIA } from "@/content/home";
+import { IconeWhats } from "@/components/athos/IconeWhats";
+import { IconesSociais } from "@/components/athos/IconesSociais";
+import { CTA_WHATSAPP, ROTA_PORTAO } from "@/lib/nav";
 import { BotaoMontar, QuemProcura, RizzoosPorDentro } from "../ParaMedicos";
+import { Lasers } from "../v02/ParaMedicosV02";
 import { Passagem } from "./Passagem";
 
 /** O avião da entrada do RizzoOS e dos banners (rizzo-os → src/components/login/voo/desenho.ts), verbatim. */
@@ -55,13 +61,25 @@ function Bilhete({ cor, children }: { cor: Cor; children: ReactNode }) {
   );
 }
 
+/** Na landing o topo vem DEPOIS do herói (dono, 2026-12-22: "faz sentido após a dobra"): o `sticky`
+ *  só gruda quando a rolagem chega nele, sem JS. As redes são as da v02. */
 export function TopoV03({ comBotao = true }: { comBotao?: boolean }) {
   return (
     <header className="pm-topo">
       <Link className="pm-logo" href="/" aria-label="Agência Rizzo, página inicial">
         <Image src="/logo_fundo_escuro_horizontal.png" alt="Agência Rizzo, marketing médico digital" width={176} height={22} priority />
       </Link>
-      {comBotao && <BotaoMontar lugar="topo" className="btn pm-topo-cta" />}
+      {comBotao && (
+        <div className="v3-topo-lado">
+          <div className="v3-redes">
+            <IconesSociais className="v3-redes-lista" />
+            <Link href={ROTA_PORTAO} data-wa={WA_PARA_MEDICOS} aria-label={`Falar no ${CTA_WHATSAPP}`}>
+              <IconeWhats />
+            </Link>
+          </div>
+          <BotaoMontar lugar="topo" className="btn pm-topo-cta" />
+        </div>
+      )}
     </header>
   );
 }
@@ -74,12 +92,35 @@ export function Assinatura() {
   );
 }
 
+/** A barra de autoridade no canhoto (dono, 2026-12-22). O selo do Google é a imagem oficial, com o link
+ *  do snippet: a regra do programa proíbe mudar cor ou proporção e pede meia altura livre em volta. O
+ *  SBH recomenda a agência (dono, 2026-12-22). A Meta fica fora até a casa ter o selo dela. */
+function Parceiros() {
+  const google = SELOS.find((s) => "selo" in s);
+  if (!google || !("selo" in google)) throw new Error("[para-medicos/v03] SELOS sem o selo do Google");
+  const sbh = SBH_PARCERIA;
+  return (
+    <div className="v3-parceiros">
+      <a className="v3-google" href={google.href} target="_blank" rel="noopener">
+        <img src={google.selo} alt="Selo Google Partner" width={67} height={64} />
+      </a>
+      <div>
+        <p>{PARCEIROS_V03.sbh}</p>
+        <a href={sbh.link.href} target="_blank" rel="noopener">
+          <img src={sbh.logo.src} alt={sbh.logo.alt} width={sbh.logo.w} height={sbh.logo.h} />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 /** O herói é o ticket 4 (T05-CA): chumbo, com letra, azulejo e moldura amarelos. O canhoto é a montagem. */
 export function HeroV03() {
   const h = HERO_PARA_MEDICOS;
   return (
     <section className="v3-moldura v3-ca v3-heroi" aria-labelledby="h1">
       <div className="v3-bilhete">
+        <Lasers />
         <div className="v3-corpo">
           <Rota />
           <Assinatura />
@@ -91,6 +132,7 @@ export function HeroV03() {
         </div>
         <div className="v3-canhoto pm-cartao" id={ANCORA_MONTAR}>
           <Passagem />
+          <Parceiros />
           <span className="v3-barras" aria-hidden />
         </div>
       </div>
@@ -118,7 +160,8 @@ export function QuemProcuraV03() {
   );
 }
 
-/** Ticket 2 (papel com chumbo): o fecho. */
+/** Ticket 2 (papel com chumbo): o fecho. As fileiras do azulejo correm em sentidos opostos: é a vinheta
+ *  da home, que a v02 usa, feita com as peças do kit. Só CSS; para com movimento reduzido. */
 export function FechoV03() {
   return (
     <Bilhete cor="bc">
@@ -130,7 +173,7 @@ export function FechoV03() {
           </h2>
           <BotaoMontar lugar="fecho" />
         </div>
-        <Azulejo codigo="T06-BC" semente={1960} cols={6} rows={4} />
+        <Azulejo codigo="T06-BC" semente={1960} cols={8} rows={4} className="v3-corre" />
       </section>
     </Bilhete>
   );

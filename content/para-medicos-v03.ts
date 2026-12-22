@@ -73,3 +73,7 @@ export const TRILHOS_V03 = ["sites", "videos", "redes", "campanha"] as const;
 /** O pedido da v03 tem três passos; a página atual segue com as "quatro perguntas" dela (dono, 2026-12-22). */
 export const FECHO_V03 = "Três passos e a proposta chega no seu e-mail.";
 export const SAIR_V03 = "São três passos e ela chega no seu e-mail.";
+
+/** A barra de autoridade do herói: o selo do Google já se nomeia; o rótulo é do SBH, que recomenda a
+ *  agência (dono, 2026-12-22). A Meta entra quando a casa tiver o selo dela. */
+export const PARCEIROS_V03 = { sbh: "Recomendado por" };
