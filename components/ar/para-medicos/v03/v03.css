@@ -237,7 +237,7 @@
 .dg.v3 .pm-cartao :is(legend, .pm-prog, .pm-pergunta, .pm-campo, .pm-nota, .pm-privacidade, .pm-privacidade a, .pm-niveis label, .pm-noticias, .pm-volta) {
   color: var(--tinta);
 }
-.dg.v3 .pm-cartao :is(.pm-nota, .pm-privacidade) {
+.dg.v3 .pm-cartao :is(.pm-nota, .pm-privacidade, .pm-niveis label, .pm-noticias) {
   font-size: 15px;
   font-weight: 500;
 }
@@ -258,13 +258,6 @@
   color: var(--chao);
   border: 2px solid var(--tinta);
   border-radius: 6px;
-}
-/* no computador as duas opções crescem e ocupam o canhoto, no lugar do código de barras alto */
-@media (min-width: 901px) {
-  .dg.v3 .pm-opcao span {
-    min-height: clamp(104px, 9.6vw, 148px);
-    font-size: 22px;
-  }
 }
 .dg.v3 .pm-opcao:hover span,
 .dg.v3 .pm-opcao input:checked + span {
@@ -319,6 +312,70 @@
 .dg.v3 .pm-cartao .pm-aviso {
   background: var(--tinta);
   color: var(--chao);
+}
+
+/* a passagem: os serviços em lista, como no menu da peça */
+.dg.v3 .v3-campo-rotulo {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.dg.v3 .v3-destinos {
+  grid-template-columns: minmax(0, 1fr);
+}
+.dg.v3 .v3-destinos .pm-bloco span {
+  font-size: 18px;
+}
+.dg.v3 .v3-tipo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dg.v3 .pm-nav .btn:only-child {
+  flex: 1;
+  justify-content: center;
+}
+
+/* o cartão de embarque */
+.dg.v3 .v3-embarque {
+  padding: clamp(28px, 4vw, 64px) var(--lado);
+}
+.dg.v3 .v3-embarque .rot {
+  margin-top: 24px;
+}
+.dg.v3 .v3-embarque h1 {
+  margin: 8px 0 0;
+  font-size: clamp(40px, 6vw, 88px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.dg.v3 .v3-embarque dl {
+  margin: clamp(24px, 3vw, 44px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px clamp(20px, 3vw, 48px);
+}
+.dg.v3 .v3-embarque dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.dg.v3 .v3-embarque dd {
+  margin: 4px 0 0;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.dg.v3 .v3-embarque p:not(.rot) {
+  max-width: 52ch;
+  margin: clamp(24px, 3vw, 40px) 0 24px;
+  line-height: 1.55;
 }
 
 /* ── fatos, serviços e chamadas ──────────────────────────────────────────── */

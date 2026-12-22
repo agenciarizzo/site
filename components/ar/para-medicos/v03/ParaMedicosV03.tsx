@@ -10,7 +10,7 @@ import { paredeKit, type CodigoKit } from "@/lib/athos/kit-zero-friccao";
 import { ANCORA_MONTAR, CHAMADAS_PARA_MEDICOS, HERO_PARA_MEDICOS } from "@/content/para-medicos";
 import { ASSINATURA_V03 } from "@/content/para-medicos-v03";
 import { BotaoMontar, QuemProcura, RizzoosPorDentro } from "../ParaMedicos";
-import { Montagem } from "../Montagem";
+import { Passagem } from "./Passagem";
 
 /** O avião da entrada do RizzoOS e dos banners (rizzo-os → src/components/login/voo/desenho.ts), verbatim. */
 const AVIAO_D =
@@ -55,13 +55,13 @@ function Bilhete({ cor, children }: { cor: Cor; children: ReactNode }) {
   );
 }
 
-export function TopoV03() {
+export function TopoV03({ comBotao = true }: { comBotao?: boolean }) {
   return (
     <header className="pm-topo">
       <Link className="pm-logo" href="/" aria-label="Agência Rizzo, página inicial">
         <Image src="/logo_fundo_escuro_horizontal.png" alt="Agência Rizzo, marketing médico digital" width={176} height={22} priority />
       </Link>
-      <BotaoMontar lugar="topo" className="btn pm-topo-cta" />
+      {comBotao && <BotaoMontar lugar="topo" className="btn pm-topo-cta" />}
     </header>
   );
 }
@@ -90,7 +90,7 @@ export function HeroV03() {
           <Azulejo codigo="T05-CA" semente={1968} cols={12} rows={3} className="v3-encaixa" />
         </div>
         <div className="v3-canhoto pm-cartao" id={ANCORA_MONTAR}>
-          <Montagem />
+          <Passagem />
           <span className="v3-barras" aria-hidden />
         </div>
       </div>
@@ -132,6 +132,19 @@ export function FechoV03() {
         </div>
         <Azulejo codigo="T06-BC" semente={1960} cols={6} rows={4} />
       </section>
+    </Bilhete>
+  );
+}
+
+/** O fim do pedido: o cartão de embarque, na dupla do ticket 4. */
+export function CartaoEmbarque({ children }: { children: ReactNode }) {
+  return (
+    <Bilhete cor="ca">
+      <section className="v3-embarque">
+        <Rota />
+        {children}
+      </section>
+      <Azulejo codigo="T05-CA" semente={1968} cols={20} rows={2} />
     </Bilhete>
   );
 }
