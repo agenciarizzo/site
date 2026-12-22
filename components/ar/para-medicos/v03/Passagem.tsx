@@ -1,16 +1,16 @@
 // O PEDIDO COMO PASSAGEM (dono, 2026-12-22; rizzo-os → docs/AR_LANDING_CAMPANHA_MAPA.md §11): três
 // passos no canhoto do bilhete. Destino (os quatro serviços da peça) · Origem (especialidade,
-// cidade e pra quem é) · Passageiro (contato e registro). Sai o cartão de embarque.
+// cidade e pra quem é) · Passageiro (contato). Sai o cartão de embarque.
 //
 // Usa o MESMO script da montagem (montagem.inline.ts): os passos, a conferência e os eventos são os
 // de lá, pelos mesmos `data-*`. Server component, zero "use client". Sem JS, os três grupos
 // aparecem juntos e o envio funciona igual.
 //
-// E-mail e CRM ou CNPJ seguem no último passo porque a edge `proposta-entrada` do RizzoOS os exige:
-// é pro e-mail que a proposta vai. Tirar daqui pede mudança lá antes.
+// Sem CRM nem CNPJ (dono, 2026-12-22: "o mais importante é telefone e e-mail. mais campo, menos
+// conversão"): a edge `proposta-entrada` do RizzoOS os aceita vazios desde o mesmo dia.
 import Link from "next/link";
 import { ROTA_PRIVACIDADE } from "@/lib/nav";
-import { MONTAGEM, UFS_MONTAGEM } from "@/content/para-medicos";
+import { MONTAGEM } from "@/content/para-medicos";
 import { DESTINOS_V03, PASSAGEM_V03, ROTA_ENVIAR_V03, ROTA_PARA_MEDICOS_V03 } from "@/content/para-medicos-v03";
 import { MONTAGEM_CEDO_JS } from "../montagem.inline";
 import { DESTINO_JS } from "./passagem.inline";
@@ -49,7 +49,6 @@ function Titulo({ passo }: { passo: { rotulo: string; pergunta: string } }) {
 export function Passagem() {
   const p = PASSAGEM_V03;
   const c = MONTAGEM.passos.contato;
-  const r = MONTAGEM.passos.registro;
   return (
     <>
       <form id="pm-form" className="pm-form" method="post" action={ROTA_ENVIAR_V03} aria-label="Pedir proposta">
@@ -129,35 +128,6 @@ export function Passagem() {
             <span>{c.email}</span>
             <input type="email" name="email" autoComplete="email" required maxLength={160} />
           </label>
-          <div data-so="medico">
-            <div className="pm-dupla">
-              <label className="pm-campo">
-                <span>{r.crm}</span>
-                <input type="text" name="crm" inputMode="numeric" pattern="[0-9.\- ]{1,10}" maxLength={10} autoComplete="off" />
-              </label>
-              <label className="pm-campo pm-uf">
-                <span>{r.uf}</span>
-                <select name="uf" defaultValue="">
-                  <option value="" disabled>
-                    UF
-                  </option>
-                  {UFS_MONTAGEM.map((uf) => (
-                    <option key={uf} value={uf}>
-                      {uf}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-            <p className="pm-nota">{r.notaMedico}</p>
-          </div>
-          <div data-so="clinica">
-            <label className="pm-campo">
-              <span>{r.cnpj}</span>
-              <input type="text" name="cnpj" inputMode="numeric" maxLength={18} autoComplete="off" placeholder="00.000.000/0000-00" />
-            </label>
-            <p className="pm-nota">{r.notaClinica}</p>
-          </div>
           <label className="pm-noticias">
             <input type="checkbox" name="aceita_noticias" value="sim" />
             <span>{MONTAGEM.noticias}</span>

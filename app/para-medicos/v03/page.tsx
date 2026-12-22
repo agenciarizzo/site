@@ -10,7 +10,7 @@ import "../../home-diagonal.css";
 import "@/components/ar/para-medicos/para-medicos.css";
 import "@/components/ar/para-medicos/v03/v03.css";
 import { HERO_PARA_MEDICOS, META_PARA_MEDICOS, WA_PARA_MEDICOS } from "@/content/para-medicos";
-import { ROTA_PARA_MEDICOS_V03, TRILHOS_V03 } from "@/content/para-medicos-v03";
+import { ROTA_PARA_MEDICOS_V03, SAIR_V03, TRILHOS_V03 } from "@/content/para-medicos-v03";
 import { Rodape } from "@/components/ar/home/Fecho";
 import { Fatos, JanelaSair, Selos, Servicos } from "@/components/ar/para-medicos/ParaMedicos";
 import { FechoV03, HeroV03, QuemProcuraV03, RizzoosV03, TopoV03 } from "@/components/ar/para-medicos/v03/ParaMedicosV03";
@@ -43,7 +43,7 @@ export default function ParaMedicosV03() {
         <FechoV03 />
       </main>
       <Rodape waText={WA_PARA_MEDICOS} rota={ROTA_PARA_MEDICOS_V03} />
-      <JanelaSair />
+      <JanelaSair texto={SAIR_V03} />
       <script dangerouslySetInnerHTML={{ __html: MONTAGEM_JS + GUARDA_CARTAO_JS }} />
     </div>
   );

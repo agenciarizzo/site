@@ -7,8 +7,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { paredeKit, type CodigoKit } from "@/lib/athos/kit-zero-friccao";
-import { ANCORA_MONTAR, CHAMADAS_PARA_MEDICOS, HERO_PARA_MEDICOS } from "@/content/para-medicos";
-import { ASSINATURA_V03 } from "@/content/para-medicos-v03";
+import { ANCORA_MONTAR, HERO_PARA_MEDICOS } from "@/content/para-medicos";
+import { ASSINATURA_V03, FECHO_V03 } from "@/content/para-medicos-v03";
 import { BotaoMontar, QuemProcura, RizzoosPorDentro } from "../ParaMedicos";
 import { Passagem } from "./Passagem";
 
@@ -126,7 +126,7 @@ export function FechoV03() {
         <div>
           <Rota />
           <h2 id="h-fecho" className="h2">
-            {CHAMADAS_PARA_MEDICOS.fecho}
+            {FECHO_V03}
           </h2>
           <BotaoMontar lugar="fecho" />
         </div>

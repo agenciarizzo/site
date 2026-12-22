@@ -20,10 +20,8 @@ export const GUARDA_CARTAO_JS = `
   if (!f) return;
   // O MONTAGEM_JS confere o WhatsApp a cada passo, e aqui ele só aparece no último: sem limpar ao
   // digitar, o aviso de quando estava vazio ficava preso e o navegador barrava o envio.
-  ['whatsapp','cnpj'].forEach(function(n){
-    var c = f.querySelector('[name="' + n + '"]');
-    if (c) c.addEventListener('input', function(){ c.setCustomValidity(''); });
-  });
+  var w = f.querySelector('[name="whatsapp"]');
+  if (w) w.addEventListener('input', function(){ w.setCustomValidity(''); });
   f.addEventListener('submit', function(e){
     if (e.defaultPrevented) return;
     try{

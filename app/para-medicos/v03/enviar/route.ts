@@ -3,8 +3,7 @@
 // mudar. Diferenças: traduz os quatro serviços da peça pros blocos do funil, manda especialidade e
 // cidade, e volta pra v03. Se a v03 tomar o lugar da atual, fica só uma.
 //
-// ⚠️ A edge `proposta-entrada` ainda IGNORA `especialidade` e `cidade` (só guarda os campos que
-// conhece). Antes de pôr no ar, ela precisa gravar os dois (rizzo-os, conversa própria de supabase).
+// Sem CRM nem CNPJ: a edge `proposta-entrada` os aceita vazios e grava especialidade e cidade (22/12).
 import { NextResponse, type NextRequest } from "next/server";
 import { DESTINOS_V03, ROTA_PARA_MEDICOS_V03, ROTA_RECEBIDO_V03 } from "@/content/para-medicos-v03";
 
@@ -67,7 +66,6 @@ export async function POST(req: NextRequest) {
     email: campo(d, "email", 160),
     whatsapp: campo(d, "whatsapp", 20),
     tipo,
-    ...(tipo === "medico" ? { crm: campo(d, "crm", 10), uf: campo(d, "uf", 2) } : { cnpj: campo(d, "cnpj", 18) }),
     blocos,
     aceita_noticias: d.get("aceita_noticias") === "sim",
     pagina: ROTA_PARA_MEDICOS_V03,

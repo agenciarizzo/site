@@ -424,7 +424,8 @@ export function FechoMontar() {
   );
 }
 
-export function JanelaSair() {
+/** `texto` (v03): a frase da janela, quando o pedido da página não é a montagem de quatro passos. */
+export function JanelaSair({ texto }: { texto?: string } = {}) {
   const j = JANELA_SAIR;
   return (
     <dialog id="pm-sair" className="pm-sair" aria-labelledby="pm-sair-t">
@@ -434,7 +435,7 @@ export function JanelaSair() {
       <p className="pm-sair-t" id="pm-sair-t">
         {j.titulo}
       </p>
-      <p>{j.texto}</p>
+      <p>{texto ?? j.texto}</p>
       <div className="pm-sair-acoes">
         <BotaoMontar lugar="janela-sair" />
         <button type="button" className="pm-volta" data-fecha>
