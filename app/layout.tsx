@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { INDEXABLE, SITE_URL, ORG_JSONLD } from "@/lib/site";
 import { Medicao } from "@/components/Medicao";
@@ -8,7 +8,9 @@ import { PortaoGesto } from "@/components/PortaoGesto";
 import { Analytics } from "@vercel/analytics/next";
 import { OG_BASE } from "@/lib/og-rota";
 
-// Tipografia oficial da Linha Athos (self-hosted via next/font — zero request externo):
+// Tipografia oficial da Linha Athos, com os arquivos NO REPO (app/fontes, licença OFL). Até
+// 2026-12-22 o build baixava as duas do Google a cada deploy, e um deploy de produção caiu por
+// isso. São os mesmos woff2 variáveis (subconjunto latino) que o next/font/google servia:
 // Geist (display e corpo) · JetBrains Mono (kickers). Rockwell só no logo real.
 // Roboto Slab SAIU em 2026-09-20 (handoff do Claude Design, decisão do cliente):
 // o papel de display passa a ser servido por Geist — `--font-slab` no
@@ -20,13 +22,21 @@ import { OG_BASE } from "@/lib/og-rota";
 // face carregada — peso sintético, que esta lista corrige de graça. Peso
 // sintético está proibido: sem a face real o navegador "engrossa"/"afina" o
 // vizinho e a letra sai deformada.
-const geist = Geist({
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
+const geist = localFont({
+  src: "./fontes/geist-latin.woff2",
+  weight: "200 800",
   variable: "--font-geist",
   display: "swap",
 });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-mono", display: "swap" });
+// Só 400 e 700, como antes: a faixa inteira faria um 600 pedido no CSS sair mais fino que hoje.
+const mono = localFont({
+  src: [
+    { path: "./fontes/jetbrains-mono-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fontes/jetbrains-mono-latin.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
