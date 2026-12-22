@@ -102,7 +102,7 @@ export function Rodape({ waText, rota }: { waText?: string; rota?: string }) {
             <br />
             {RODAPE.horario}
           </p>
-          <IconesSociais className="rodape-sociais" />
+          <IconesSociais className="rodape-sociais" rodape />
         </div>
 
         <div className="rodape-col">

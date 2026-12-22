@@ -258,7 +258,7 @@ export function FooterMapa({ atual, proxima }: { atual?: string; proxima: [CardR
               © {new Date().getFullYear()} Agência Rizzo · CNPJ {CNPJ}
             </div>
             <div className="links">
-              <IconesSociais className="legal-redes" />
+              <IconesSociais className="legal-redes" rodape />
               <Link href="/politica-privacidade">Política de privacidade</Link>
               <Link href="/politica-privacidade#termos">Termos de uso</Link>
             </div>
