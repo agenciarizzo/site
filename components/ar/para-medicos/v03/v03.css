@@ -1,5 +1,6 @@
 /* A v03 da /para-medicos: a cor do kit "Zero fricção" por cima da folha da atual.
-   Só amarelo #FFD200, chumbo, papel, branco e teal; sem ouro e sem navy. */
+   Só amarelo #FFD200, chumbo, papel, branco e teal; sem ouro e sem navy. Nenhuma letra em
+   amarelo (dono, 2026-12-22): ele fica no azulejo, no fundo e no botão. */
 
 /* topo e herói: o bilhete CA (chumbo com amarelo) */
 .dg.v3 .pm-topo {
@@ -33,9 +34,6 @@
   display: block;
   font-weight: inherit;
   white-space: nowrap;
-}
-.dg.v3 .v3-assinatura b {
-  color: var(--amarelo);
 }
 .dg.v3 .pm-hero h1 {
   margin-top: clamp(24px, 2.6vw, 40px);
@@ -244,7 +242,7 @@
 }
 .dg.v3 .pm-os > .rot,
 .dg.v3 .pm-tela figcaption b {
-  color: var(--amarelo);
+  color: var(--papel);
 }
 .dg.v3 .pm-os-texto,
 .dg.v3 .pm-os-nota,
@@ -272,6 +270,14 @@
 }
 .dg.v3 .pm-sair {
   border-radius: 6px;
+}
+
+/* rodapé geral e aviso de cookies: a letra amarela vira papel só nesta página */
+.dg.v3 .rodape-col h3 {
+  color: var(--papel);
+}
+body:has(.dg.v3) .consent-aceita {
+  color: #fff;
 }
 
 @media (max-width: 900px) {
