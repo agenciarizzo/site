@@ -6,6 +6,9 @@ export const ROTA_PARA_MEDICOS_V03 = "/para-medicos/v03";
 
 export const ASSINATURA_V03 = { nome: "Agência Rizzo.", mote: "Zero fricção." };
 
+/** O que faz ser zero fricção (frase do dono, 2026-12-22), em três tempos: cada um entra na sua vez. */
+export const ZERO_FRICCAO_V03 = ["Peça,", "aprove", "e acompanhe em um clique."];
+
 /** O envio e o fim da v03: rotas próprias, pra a /para-medicos do anúncio não mudar. */
 export const ROTA_ENVIAR_V03 = "/para-medicos/v03/enviar";
 export const ROTA_RECEBIDO_V03 = "/para-medicos/v03/recebido";

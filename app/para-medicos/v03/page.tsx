@@ -3,7 +3,7 @@
 // Mesmas seções (com 4 trilhos de trabalhos no lugar de 8) e mesmos textos no corpo; o pedido virou
 // uma passagem em três passos (Passagem.tsx), com rota de envio e página do fim próprias. Muda o
 // desenho: os blocos são os quatro tickets dos banners. Saem o voo de drone e o relevo do Teatro.
-// Da v02 vêm as setas e a galeria dos trilhos, os vídeos, as redes no topo, os lasers e a vinheta do fecho.
+// Da v02 vêm as setas e a galeria dos trilhos, os vídeos, as redes no topo e a vinheta do fecho.
 //
 // Fora do Google (noindex, fora do sitemap e da malha do checar-navegacao).
 import type { Metadata } from "next";

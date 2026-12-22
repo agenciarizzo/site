@@ -8,14 +8,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { paredeKit, type CodigoKit } from "@/lib/athos/kit-zero-friccao";
 import { ANCORA_MONTAR, HERO_PARA_MEDICOS, WA_PARA_MEDICOS } from "@/content/para-medicos";
-import { ASSINATURA_V03, FECHO_V03, PARCEIROS_V03 } from "@/content/para-medicos-v03";
+import { ASSINATURA_V03, FECHO_V03, PARCEIROS_V03, ZERO_FRICCAO_V03 } from "@/content/para-medicos-v03";
 import { SELOS } from "@/content/landing-v3";
 import { SBH_PARCERIA } from "@/content/home";
 import { IconeWhats } from "@/components/athos/IconeWhats";
 import { IconesSociais } from "@/components/athos/IconesSociais";
 import { CTA_WHATSAPP, ROTA_PORTAO } from "@/lib/nav";
 import { BotaoMontar, QuemProcura, RizzoosPorDentro } from "../ParaMedicos";
-import { Lasers } from "../v02/ParaMedicosV02";
 import { Passagem } from "./Passagem";
 
 /** O avião da entrada do RizzoOS e dos banners (rizzo-os → src/components/login/voo/desenho.ts), verbatim. */
@@ -114,21 +113,63 @@ function Parceiros() {
   );
 }
 
-/** O herói é o ticket 4 (T05-CA): chumbo, com letra, azulejo e moldura amarelos. O canhoto é a montagem. */
+/** A abertura (dono, 2026-12-22): o hangar, feito dos arcos do azulejo, abre as portas e o avião decola. Duas
+ *  rotas: na tela larga ele sobe ao lado do texto; no celular, dentro da própria faixa. */
+const ROTAS = {
+  larga: "M300 232H700C900 232 1040 150 1085 -120",
+  celular: "M300 232H690C860 232 960 190 1090 84",
+};
+function Decolagem() {
+  return (
+    <svg className="v3-cena" viewBox="0 0 1200 300" aria-hidden focusable="false">
+      <clipPath id="v3-vao">
+        <path d="M130 300A170 170 0 0 1 470 300Z" />
+      </clipPath>
+      <g className="v3-portas" clipPath="url(#v3-vao)">
+        {[130, 300].map((x) => (
+          <path key={x} d={[0, 1, 2, 3, 4].map((k) => `M${x + 2 + k * 34} 120h30v180h-30z`).join("")} />
+        ))}
+      </g>
+      <g className="v3-hangar">
+        <path d="M22 300A278 278 0 0 1 300 22" />
+        <path d="M294 22.1A278 278 0 0 1 578 300" />
+        <path d="M110 300A190 190 0 0 1 300 110" />
+        <path d="M294 110.1A190 190 0 0 1 490 300" />
+      </g>
+      {(["larga", "celular"] as const).map((tela) => (
+        <g key={tela} className={`v3-voo v3-voo-${tela}`}>
+          <path className="v3-rastro" d={ROTAS[tela]} pathLength={1} />
+          <g className="v3-aviao" style={{ offsetPath: `path("${ROTAS[tela]}")` }}>
+            <path transform="rotate(90) scale(1.5) translate(-50 -50)" d={AVIAO_D} />
+          </g>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** A abertura roda uma vez por visita: na segunda carga a capa já chega montada. */
+const CAPA_JS = `try{if(sessionStorage.getItem("v3capa"))document.documentElement.setAttribute("data-capa","pronta");sessionStorage.setItem("v3capa","1")}catch(e){}`;
+
+/** O herói é a capa: a moldura amarela fecha na tela, em qualquer aparelho. Chumbo com amarelo (ticket 4),
+ *  e o canhoto é a montagem, livre desde o primeiro instante. A animação é CSS puro. */
 export function HeroV03() {
   const h = HERO_PARA_MEDICOS;
   return (
     <section className="v3-moldura v3-ca v3-heroi" aria-labelledby="h1">
+      <script dangerouslySetInnerHTML={{ __html: CAPA_JS }} />
       <div className="v3-bilhete">
-        <Lasers />
         <div className="v3-corpo">
-          <Rota />
           <Assinatura />
+          <p className="v3-zero">
+            {ZERO_FRICCAO_V03.map((t) => (
+              <span key={t}>{t} </span>
+            ))}
+          </p>
           <h1 id="h1">
             {h.titulo} <span>{h.destaque}</span>
           </h1>
-          <p className="pm-lede">{h.lede}</p>
-          <Azulejo codigo="T05-CA" semente={1968} cols={12} rows={3} className="v3-encaixa" />
+          <Decolagem />
         </div>
         <div className="v3-canhoto pm-cartao" id={ANCORA_MONTAR}>
           <Passagem />
