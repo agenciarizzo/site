@@ -4135,6 +4135,13 @@ body:has(.portao-v3) .consent {
   align-items: flex-start;
   gap: 20px;
 }
+/* a mesma quebra da capa do vídeo: "Clique não senta / na cadeira." */
+.dg .cod-vid .h2 {
+  text-wrap: wrap;
+}
+.dg .cod-vid .leve {
+  display: block;
+}
 .dg .cod-vid-prosa {
   margin: 0;
   max-width: 50ch;
