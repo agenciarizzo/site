@@ -85,6 +85,23 @@ export const VIDEOS_CASA = {
       sha256: "2b9bc494f3ec848d62012e93f65f0f0a3141f939c14860d7cd60ecc9b9cc8af0",
     },
   },
+  // 2026-12-23 — pedido do cliente: "publique esse e coloque no site e landing". O Raphael explica os
+  // Códigos da semana, na linha do ticket; entra na home e na /para-medicos (content/video-codigos.ts). O MP4 é
+  // a própria entrega aprovada, byte a byte (1080×1920): é o arquivo que as redes baixam, com a capa em
+  // `codigos-da-semana-capa.jpg`. No navegador o WebM de 720 vem antes. A capa é a aprovada para as redes, não o quadro 0.
+  "codigos-da-semana": {
+    mp4: "/video/casa/codigos-da-semana.mp4",
+    webm: "/video/casa/codigos-da-semana.webm",
+    poster: "/video/casa/codigos-da-semana.webp",
+    alt: "Vídeo em que Raphael Rizzo explica os Códigos da semana: a mensagem do paciente que veio do anúncio do Google traz um código, a clínica marca os que viraram consulta e as campanhas são otimizadas para esse perfil de público",
+    largura: 1080,
+    altura: 1920,
+    segundos: 43,
+    origem: {
+      arquivo: "ar-codigos-da-semana-linha-do-ticket-amostra-4-sem-pergunta.mp4 (entrega de 2026-12-23, canal ar)",
+      sha256: "7c803536f8a6445504caa540d9237b1625b0231bae523f6cce221ffde23e5f60",
+    },
+  },
 } satisfies Record<string, VideoCasa>;
 
 export type IdVideoCasa = keyof typeof VIDEOS_CASA;
