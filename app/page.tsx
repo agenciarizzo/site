@@ -36,6 +36,7 @@ import { Topo } from "@/components/ar/home/Topo";
 import { Hero } from "@/components/ar/home/Hero";
 import { Autoridade, Clientes } from "@/components/ar/home/Prova";
 import { Servicos } from "@/components/ar/home/Oferta";
+import { VideoCodigos } from "@/components/ar/home/VideoCodigos";
 import { Cases, Resultado } from "@/components/ar/home/Cases";
 import { RizzoOS } from "@/components/ar/home/RizzoOS";
 import { Depoimentos, Sobre, Cidades, Vinheta } from "@/components/ar/home/Casa";
@@ -70,6 +71,8 @@ export default function Home() {
       <PortfolioSites />
       <Chamada texto="Peça desse nível, com o seu nome, todo mês." waText={WA_HOME} />
       <Servicos />
+      {/* O vídeo dos Códigos da semana (dono, 2026-12-23), com a porta da home ao lado. */}
+      <VideoCodigos />
       <Cases />
       <Resultado />
       {/* As 3 chamadas: uma por VAZIO medido, sempre logo depois de um bloco de

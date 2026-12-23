@@ -29,6 +29,7 @@ import { Depoimentos, Sobre } from "@/components/ar/home/Casa";
 import { Rodape } from "@/components/ar/home/Fecho";
 import { JanelaSair, Servicos } from "@/components/ar/para-medicos/ParaMedicos";
 import { FechoV03, HeroV03, QuemProcuraV03, TopoV03 } from "@/components/ar/para-medicos/v03/ParaMedicosV03";
+import { VideoV03 } from "@/components/ar/para-medicos/v03/VideoV03";
 import { ClientesV03, FrentesV03, RizzoosV03 } from "@/components/ar/para-medicos/v03/Autoridade";
 import { MONTAGEM_JS } from "@/components/ar/para-medicos/montagem.inline";
 import { GUARDA_CARTAO_JS } from "@/components/ar/para-medicos/v03/passagem.inline";
@@ -54,6 +55,7 @@ export default function ParaMedicos() {
       <main>
         <HeroV03 />
         <TopoV03 />
+        <VideoV03 />
         <Depoimentos />
         <FrentesV03 />
         <Servicos so={TRILHOS_V03} trilho={{ videos: VIDEOS_V02, setas: true }} semTitulo />
