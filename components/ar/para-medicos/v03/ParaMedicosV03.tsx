@@ -8,13 +8,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { paredeKit, type CodigoKit } from "@/lib/athos/kit-zero-friccao";
 import { ANCORA_MONTAR, HERO_PARA_MEDICOS, WA_PARA_MEDICOS } from "@/content/para-medicos";
-import { ASSINATURA_V03, FECHO_V03, PARCEIROS_V03 } from "@/content/para-medicos-v03";
+import { APRESENTADORA_V03, ASSINATURA_V03, FECHO_V03, PARCEIROS_V03 } from "@/content/para-medicos-v03";
 import { SELOS } from "@/content/landing-v3";
 import { SBH_PARCERIA } from "@/content/home";
 import { IconeWhats } from "@/components/athos/IconeWhats";
 import { IconesSociais } from "@/components/athos/IconesSociais";
 import { CTA_WHATSAPP, ROTA_PORTAO } from "@/lib/nav";
 import { BotaoMontar, QuemProcura } from "../ParaMedicos";
+import { Apresentadora, ApresentadoraFim } from "./Apresentadora";
 import { Passagem } from "./Passagem";
 
 /** O avião da entrada do RizzoOS e dos banners (rizzo-os → src/components/login/voo/desenho.ts), verbatim. */
@@ -127,6 +128,7 @@ export function HeroV03() {
           </h1>
           <p className="pm-lede">{h.lede}</p>
           <Azulejo codigo="T05-CA" semente={1968} cols={12} rows={3} className="v3-encaixa" />
+          {APRESENTADORA_V03.noHeroi && <Apresentadora />}
         </div>
         <div className="v3-canhoto pm-cartao" id={ANCORA_MONTAR}>
           <Passagem />
@@ -167,7 +169,7 @@ export function FechoV03() {
   );
 }
 
-/** O fim do pedido: o cartão de embarque, na dupla do ticket 4. */
+/** O fim do pedido: o cartão de embarque, na dupla do ticket 4, com a apresentadora sorrindo. */
 export function CartaoEmbarque({ children }: { children: ReactNode }) {
   return (
     <Bilhete cor="ca">
@@ -175,6 +177,7 @@ export function CartaoEmbarque({ children }: { children: ReactNode }) {
         <Rota />
         {children}
       </section>
+      <ApresentadoraFim />
       <Azulejo codigo="T05-CA" semente={1968} cols={20} rows={2} />
     </Bilhete>
   );

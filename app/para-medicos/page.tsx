@@ -22,6 +22,7 @@ import "@/components/ar/para-medicos/para-medicos.css";
 import "@/components/ar/para-medicos/v02/v02.css";
 import "@/components/ar/para-medicos/v03/v03.css";
 import "@/components/ar/para-medicos/v03/autoridade.css";
+import "@/components/ar/para-medicos/v03/apresentadora.css";
 import { HERO_PARA_MEDICOS, META_PARA_MEDICOS, ROTA_PARA_MEDICOS, WA_PARA_MEDICOS } from "@/content/para-medicos";
 import { SAIR_V03, TRILHOS_V03 } from "@/content/para-medicos-v03";
 import { VIDEOS_V02 } from "@/content/para-medicos-v02";
