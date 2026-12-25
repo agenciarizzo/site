@@ -47,3 +47,10 @@ export const CARTAO_JS = `
   }catch(e){}
 })();
 `;
+
+/** O avião decola só com o envio confirmado: o mesmo cookie que libera a conversão. Roda ANTES do RECEBIDO_JS, que o apaga. */
+export const DECOLA_JS = `
+(function(){
+  if (/(?:^|;\\s*)pm_enviado=1/.test(document.cookie)) document.documentElement.setAttribute('data-decola', '');
+})();
+`;

@@ -10,12 +10,13 @@ import Link from "next/link";
 import "../../home-diagonal.css";
 import "@/components/ar/para-medicos/para-medicos.css";
 import "@/components/ar/para-medicos/v03/v03.css";
+import "@/components/ar/para-medicos/v03/apresentadora.css";
 import { RECEBIDO_PARA_MEDICOS, ROTA_PARA_MEDICOS, ROTA_RECEBIDO_PARA_MEDICOS, WA_PARA_MEDICOS } from "@/content/para-medicos";
 import { CARTAO_V03, PASSAGEM_V03 } from "@/content/para-medicos-v03";
 import { Rodape } from "@/components/ar/home/Fecho";
 import { CartaoEmbarque, TopoV03 } from "@/components/ar/para-medicos/v03/ParaMedicosV03";
 import { RECEBIDO_JS } from "@/components/ar/para-medicos/montagem.inline";
-import { CARTAO_JS } from "@/components/ar/para-medicos/v03/passagem.inline";
+import { CARTAO_JS, DECOLA_JS } from "@/components/ar/para-medicos/v03/passagem.inline";
 
 export const metadata: Metadata = {
   title: CARTAO_V03.title,
@@ -46,7 +47,7 @@ export default function Recebido() {
         </CartaoEmbarque>
       </main>
       <Rodape waText={WA_PARA_MEDICOS} rota={ROTA_PARA_MEDICOS} />
-      <script dangerouslySetInnerHTML={{ __html: CARTAO_JS + RECEBIDO_JS }} />
+      <script dangerouslySetInnerHTML={{ __html: CARTAO_JS + DECOLA_JS + RECEBIDO_JS }} />
     </div>
   );
 }

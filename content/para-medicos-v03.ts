@@ -74,3 +74,17 @@ export const SAIR_V03 = "São três passos e ela chega no seu e-mail.";
 /** A barra de autoridade do herói: parceiro do Google e recomendada pelo SBH
  *  (dono, 2026-12-22). A Meta entra quando a casa tiver o selo dela. */
 export const PARCEIROS_V03 = { google: "Parceiro", sbh: "Recomendado por" };
+
+/**
+ * A apresentadora (dono, 2026-12-25: "Levar para a página"). No herói ela estende a mão pro formulário, e cada
+ * serviço marcado vira um bilhete na mão dela; no fim, com o envio confirmado, ela sorri e o avião decola.
+ * `noHeroi` desliga só o herói: é a chave da comparação, uma semana com ela e uma sem.
+ * `mao` é a ordem da pilha, de cima pra baixo: o bilhete mais largo não fica na altura do rosto.
+ */
+export const APRESENTADORA_V03 = {
+  noHeroi: true,
+  alt: "Apresentadora da Agência Rizzo, de uniforme, com a mão estendida para o formulário",
+  altFim: "Apresentadora da Agência Rizzo, de uniforme, sorrindo",
+  bilhete: "Proposta em 1 minuto",
+  mao: ["redes", "trafego", "site", "videos"],
+};

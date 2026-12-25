@@ -1,0 +1,237 @@
+/* A apresentadora da /para-medicos (dono, 2026-12-25). Tudo aqui depende de `.v3-ela` existir: sem ela
+   (APRESENTADORA_V03.noHeroi = false), o herói volta a ser o de v03.css, sem mudança nenhuma. */
+.dg.v3 .v3-ela-foto {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.dg.v3 .v3-ela-foto img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* os bilhetes: um por serviço marcado no formulário, com meio furo em cada ponta */
+.dg.v3 .v3-mao {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dg.v3 .v3-mao li,
+.dg.v3 .v3-ela-bilhete {
+  --meio-furo: 4px;
+  background: var(--tinta);
+  color: var(--chao);
+  border-radius: 4px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  mask:
+    radial-gradient(circle var(--meio-furo) at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--meio-furo) at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+}
+.dg.v3 .v3-mao li {
+  display: none;
+  box-shadow: inset 0 0 0 1.5px var(--chao);
+  animation: v3-mao 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards;
+}
+@keyframes v3-mao {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-8deg) scale(0.8);
+  }
+}
+.dg.v3 .v3-heroi:has([name="bloco"][value="site"]:checked) [data-mao="site"],
+.dg.v3 .v3-heroi:has([name="bloco"][value="trafego"]:checked) [data-mao="trafego"],
+.dg.v3 .v3-heroi:has([name="bloco"][value="redes"]:checked) [data-mao="redes"],
+.dg.v3 .v3-heroi:has([name="bloco"][value="videos"]:checked) [data-mao="videos"] {
+  display: block;
+}
+
+.dg.v3 .v3-corpo:has(> .v3-ela) {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* ── computador: em pé sobre o azulejo, com a mão no picote ──────────────── */
+@media (min-width: 901px) {
+  /* a largura é o que sobra ao lado do texto e do título, até onde a altura da tela deixa */
+  .dg.v3 .v3-heroi .v3-ela {
+    --texto: max(588px, calc(6.6 * min(7.3vw, 13.6svh, 124px)));
+    --ela: clamp(225px, min(calc(100cqw + var(--lado) + 16px - var(--texto)), calc((100svh - 2 * var(--canto) - 86px) / 1.84)), 470px);
+    position: absolute;
+    right: -20px;
+    bottom: 0;
+    z-index: 2;
+    width: var(--ela);
+    height: min(calc(var(--ela) * 1.84), calc(100% - 78px));
+    pointer-events: none;
+  }
+  .dg.v3 .v3-heroi .v3-corpo:has(> .v3-ela) .pm-lede {
+    max-width: min(600px, calc(100cqw + var(--lado) - 218px));
+  }
+  .dg.v3 .v3-ela-bilhete {
+    display: none;
+  }
+  /* a pilha apoia na palma, a 72,8% da largura dela */
+  .dg.v3 .v3-mao {
+    position: absolute;
+    right: 1.5%;
+    top: calc(var(--ela) * 0.728);
+    transform: translateY(-100%);
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+    font-size: clamp(11.5px, calc(var(--ela) * 0.049), 17px);
+  }
+  /* o nome comprido quebra em duas linhas: não cobre o logo da camisa */
+  .dg.v3 .v3-mao li {
+    box-sizing: border-box;
+    max-width: 8.4em;
+    padding: 0.45em 0.55em;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+/* tela alta: quem chega perto do texto é a cabeça, que começa a 20% da largura dela, então cabe maior */
+@media (min-width: 1200px) and (min-height: 760px) {
+  .dg.v3 .v3-heroi .v3-ela {
+    --ela: clamp(225px, min(calc((100cqw + var(--lado) + 16px - var(--texto)) / 0.8), calc((100svh - 2 * var(--canto) - 86px) / 1.84)), 470px);
+  }
+}
+/* o título chega perto dela: ela fica abaixo dele */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .dg.v3 .v3-heroi .v3-ela {
+    height: min(calc(var(--ela) * 1.84), calc(100% - 250px));
+  }
+}
+
+/* ── celular: no lugar da faixa de azulejos, com o bilhete na mão ─────────── */
+@media (max-width: 900px) {
+  .dg.v3 .v3-heroi .v3-bilhete:has(.v3-ela) {
+    grid-template-rows: auto 1fr;
+  }
+  .dg.v3 .v3-heroi .v3-corpo:has(> .v3-ela) .v3-azulejo {
+    display: none;
+  }
+  .dg.v3 .v3-heroi .v3-corpo:has(> .v3-ela) h1 {
+    margin-bottom: 10px;
+  }
+  .dg.v3 .v3-heroi .v3-ela {
+    position: relative;
+    flex: none;
+    height: 112px;
+  }
+  .dg.v3 .v3-heroi .v3-ela-foto {
+    right: auto;
+    left: -6px;
+    width: 132px;
+  }
+  .dg.v3 .v3-ela-bilhete {
+    --meio-furo: 6px;
+    position: absolute;
+    left: 112px;
+    right: 0;
+    bottom: 13px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  /* escolheu um serviço: a pessoa já está no formulário, e a mão passa a mostrar os escolhidos */
+  .dg.v3 .v3-heroi:has([name="bloco"]:checked) .v3-ela-bilhete {
+    visibility: hidden;
+  }
+  .dg.v3 .v3-mao {
+    position: absolute;
+    left: 112px;
+    right: -8px;
+    bottom: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .dg.v3 .v3-mao li {
+    padding: 7px 9px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 374px) {
+  .dg.v3 .v3-ela-bilhete {
+    padding: 0 12px;
+    font-size: 15px;
+  }
+}
+/* celular baixo: o formulário inteiro na primeira tela vale mais que ela */
+@media (max-width: 900px) and (max-height: 650px) {
+  .dg.v3 .v3-heroi .v3-ela {
+    display: none;
+  }
+}
+
+/* ── o fim: ela sorri, e o avião decola quando o envio foi confirmado ─────── */
+.dg.v3 .v3-ela-fim {
+  position: absolute;
+  z-index: 2;
+}
+@media (min-width: 901px) {
+  .dg.v3 .v3-ela-fim {
+    right: var(--lado);
+    bottom: 0;
+    width: 280px;
+    height: min(515px, calc(100% - 24px));
+  }
+  .dg.v3 .v3-corpo:has(> .v3-ela-fim) .v3-embarque {
+    padding-right: calc(var(--lado) + 310px);
+  }
+}
+@media (max-width: 900px) {
+  .dg.v3 .v3-ela-fim {
+    position: relative;
+    width: 200px;
+    height: 170px;
+    margin: -12px 0 0 calc(var(--lado) - 8px);
+  }
+}
+[data-decola] .dg.v3 .v3-embarque .v3-rota svg {
+  animation: v3-decola 1.5s 0.5s cubic-bezier(0.45, 0, 0.7, 0.4) forwards;
+}
+[data-decola] .dg.v3 .v3-embarque .v3-rota i {
+  transform-origin: 0 50%;
+  animation: v3-pista 1.5s 0.5s cubic-bezier(0.45, 0, 0.7, 0.4) forwards;
+}
+/* recua na pista, corre e sobe */
+@keyframes v3-decola {
+  30% {
+    transform: translateX(-20cqw);
+  }
+  68% {
+    transform: translateX(-3cqw);
+  }
+  100% {
+    transform: translate(9cqw, -120px) rotate(-24deg);
+    opacity: 0;
+  }
+}
+@keyframes v3-pista {
+  30% {
+    transform: scaleX(0.66);
+  }
+  68%,
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg.v3 .v3-mao li,
+  [data-decola] .dg.v3 .v3-embarque .v3-rota :is(svg, i) {
+    animation: none;
+  }
+}
