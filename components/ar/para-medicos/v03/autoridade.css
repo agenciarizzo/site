@@ -323,3 +323,124 @@
     scroll-snap-align: start;
   }
 }
+
+/* Telas no molde dos prints de loja de app (dono, 2026-12-26): celular no amarelo, TV no chumbo. */
+.dg .pm-loja li.lj-tela {
+  flex: 0 0 clamp(248px, 21.5vw, 300px);
+  width: clamp(248px, 21.5vw, 300px);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #323c46;
+  color: #fbf9f3;
+}
+.dg .pm-loja li.lj-tela-celular {
+  background: #ffd200;
+  color: #323c46;
+}
+.dg .pm-loja figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  margin: 0;
+}
+.dg .pm-loja figcaption {
+  flex: 1;
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 22px 18px 18px;
+  text-align: center;
+  color: inherit;
+}
+.dg .pm-loja figcaption b {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(20px, 1.6vw, 23px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: inherit;
+}
+.dg .pm-loja figcaption span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: inherit;
+}
+.dg .lj-tela-palco {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+.dg .pm-loja .lj-tela-palco :is(img, video) {
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+.dg .pm-loja .lj-tela-celular .lj-tela-palco :is(img, video) {
+  left: 8%;
+  width: 84%;
+  border: 6px solid #323c46;
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  object-position: top;
+  background: #323c46;
+}
+.dg .lj-tela-play {
+  position: absolute;
+  z-index: 2;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffd200;
+  color: #323c46;
+  cursor: pointer;
+}
+.dg .lj-tela-celular .lj-tela-play {
+  right: calc(8% + 18px);
+}
+.dg .lj-tela-palco[data-tocando] .lj-tela-play {
+  opacity: 0;
+}
+.dg .lj-tela-play:focus-visible {
+  opacity: 1;
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.dg .lj-tela-palco[data-tocando] .lj-tela-play {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.dg .pm-trilho-caixa:has(.pm-loja) .pm-seta {
+  top: calc(50% - 26px);
+}
+.dg .pm-loja-nota {
+  margin: 8px 0 0;
+  padding: 0 var(--lado);
+  color: var(--cinza-texto);
+  font-size: 13px;
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .dg .pm-loja li.lj-tela {
+    flex-basis: 74%;
+    width: 74%;
+  }
+}

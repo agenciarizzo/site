@@ -18,6 +18,8 @@
 // · QuemProcura, Selos, FechoMontar, JanelaSair.
 //
 // SSG, zero "use client". O JS é um `<script>` cru (montagem.inline.ts), justificado lá.
+import { TelasLoja } from "@/components/ar/para-medicos/TelasLoja";
+import type { TelaLoja } from "@/content/telas-loja";
 import Image from "next/image";
 import Link from "next/link";
 import { CTA_PROPOSTA } from "@/lib/nav";
@@ -118,7 +120,7 @@ type Item = { tipo: "peca"; chave: string; p: PecaPortfolio } | { tipo: "video";
  *    e cada peça abre GRANDE no lightbox da casa (PecaLightbox, `:target`, zero JS), com as
  *    setas andando pelas peças da mesma categoria (galeria). Peça de site com endereço no
  *    cadastro (lib/enderecos.ts, regra 9) ganha "Ver o site" na legenda e no lightbox. */
-export type OpcoesTrilho = { videos?: Record<string, Video>; setas?: boolean };
+export type OpcoesTrilho = { videos?: Record<string, Video>; setas?: boolean; telas?: Record<string, { telas: TelaLoja[]; nota: string }> };
 
 /**
  * As peças de uma categoria, do acervo: as mais novas primeiro (o registro cresce
@@ -169,7 +171,10 @@ const siteDa = (p: PecaPortfolio) => (p.servico === "Site" ? enderecoDe(p.client
 function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: OpcoesTrilho }) {
   const itens = itensDa(cat, opcoes.videos);
   const idTrilho = `trilho-${cat.id}`;
-  const lista = (
+  const loja = opcoes.telas?.[cat.id];
+  const lista = loja ? (
+    <TelasLoja telas={loja.telas} id={idTrilho} titulo={cat.titulo} />
+  ) : (
     <ul className="pm-trilho" id={opcoes.setas ? idTrilho : undefined} tabIndex={0} aria-label={`Trabalhos de ${cat.titulo}`}>
       {itens.map((it) => {
         const d = it.tipo === "peca" ? it.p : it.v;
@@ -203,7 +208,7 @@ function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: Opco
       })}
     </ul>
   );
-  const pecas = itens.flatMap((it) => (it.tipo === "peca" ? [it.p] : []));
+  const pecas = loja ? [] : itens.flatMap((it) => (it.tipo === "peca" ? [it.p] : []));
   // `#fechar` não existe na página, de propósito: tira o `:target` da peça sem mover a rolagem (dono,
   // 2026-12-22). Com a âncora da seção, fechar a peça pulava a página para o alto do trilho.
   const galeria = pecas.map((p, i) => (
@@ -234,6 +239,7 @@ function Trilho({ cat, opcoes = {} }: { cat: CategoriaParaMedicos; opcoes?: Opco
             <span aria-hidden>→</span>
           </button>
         </div>
+        {loja && <p className="pm-loja-nota">{loja.nota}</p>}
         {galeria}
       </div>
     );
