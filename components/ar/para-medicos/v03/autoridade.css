@@ -428,6 +428,13 @@
   height: 100%;
   border-radius: 0;
 }
+/* no clipe, menor e mais baixo: não cobre a palavra da placa */
+.dg .lj-tela-celular .lj-tela-play[data-clipe] {
+  right: calc(8% + 12px);
+  bottom: 8px;
+  width: 44px;
+  height: 44px;
+}
 .dg .lj-tela-palco[data-clipe-aberto] .lj-tela-play {
   display: none;
 }
