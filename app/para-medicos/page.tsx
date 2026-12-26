@@ -25,6 +25,8 @@ import "@/components/ar/para-medicos/v03/autoridade.css";
 import "@/components/ar/para-medicos/v03/apresentadora.css";
 import { HERO_PARA_MEDICOS, META_PARA_MEDICOS, ROTA_PARA_MEDICOS, WA_PARA_MEDICOS } from "@/content/para-medicos";
 import { SAIR_V03, TRILHOS_V03 } from "@/content/para-medicos-v03";
+import { TELAS_LOJA } from "@/content/telas-loja";
+import { TELAS_LOJA_JS } from "@/components/ar/para-medicos/TelasLoja";
 import { VIDEOS_V02 } from "@/content/para-medicos-v02";
 import { Depoimentos, Sobre } from "@/components/ar/home/Casa";
 import { Rodape } from "@/components/ar/home/Fecho";
@@ -59,7 +61,7 @@ export default function ParaMedicos() {
         <VideoV03 />
         <Depoimentos />
         <FrentesV03 />
-        <Servicos so={TRILHOS_V03} trilho={{ videos: VIDEOS_V02, setas: true }} semTitulo />
+        <Servicos so={TRILHOS_V03} trilho={{ videos: VIDEOS_V02, setas: true, telas: TELAS_LOJA }} semTitulo />
         <ClientesV03 />
         <RizzoosV03 />
         <Sobre />
@@ -68,7 +70,7 @@ export default function ParaMedicos() {
       </main>
       <Rodape waText={WA_PARA_MEDICOS} rota={ROTA_PARA_MEDICOS} />
       <JanelaSair texto={SAIR_V03} />
-      <script dangerouslySetInnerHTML={{ __html: MONTAGEM_JS + GUARDA_CARTAO_JS + TRILHO_V02_JS }} />
+      <script dangerouslySetInnerHTML={{ __html: MONTAGEM_JS + GUARDA_CARTAO_JS + TRILHO_V02_JS + TELAS_LOJA_JS }} />
     </div>
   );
 }
