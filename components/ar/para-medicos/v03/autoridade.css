@@ -428,6 +428,9 @@
   height: 100%;
   border-radius: 0;
 }
+.dg .lj-tela-palco[data-clipe-aberto] .lj-tela-play {
+  display: none;
+}
 .dg .pm-trilho-caixa:has(.pm-loja) .pm-seta {
   top: calc(50% - 26px);
 }
