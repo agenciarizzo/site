@@ -162,6 +162,7 @@ export function CartaMolde({ c, m }: { c: Carta; m: MoldeCarta }) {
       <Autoridade />
       <PosterMolde rotuloTopo={c.midia} numeros={numerosPoster} temNumeros={local} teseTitulo={m.teseTitulo} corpo={c.posicao[0]} casa={casa} t={t} />
       <MetodoMolde metodoTitulo={m.metodoTitulo} prosa={c.posicao.slice(1)} metodo={m.metodo} />
+      {m.clipe && <VideoCarta video={m.clipe} />}
       {m.video && <VideoCarta video={m.video} />}
       {local && grupos.length > 0 && <HistoricoMolde titulo={tituloHistorico} texto={rot.historicoTexto} grupos={grupos} />}
       <Clientes />

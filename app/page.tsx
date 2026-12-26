@@ -36,6 +36,7 @@ import { Topo } from "@/components/ar/home/Topo";
 import { Hero } from "@/components/ar/home/Hero";
 import { Autoridade, Clientes } from "@/components/ar/home/Prova";
 import { Servicos } from "@/components/ar/home/Oferta";
+import { Clipes } from "@/components/ar/home/Clipes";
 import { VideoCodigos } from "@/components/ar/home/VideoCodigos";
 import { Cases, Resultado } from "@/components/ar/home/Cases";
 import { RizzoOS } from "@/components/ar/home/RizzoOS";
@@ -61,6 +62,8 @@ export default function Home() {
       <Hero waText={WA_HOME} />
       <Autoridade />
       <Clientes />
+      {/* Os clipes de trabalho (dono, 2026-12-26) abrem o portfólio. */}
+      <Clipes />
       {/* 14 · PORTFÓLIO SUBIU (dono, 2026-12-07): "quero testar o portfolio antes.
           acho que não estão chegando até ele". Era o 14º de 16 blocos, depois de
           RizzoOS, depoimentos, sobre, cidades e vinheta. Teste: logo depois da

@@ -17,7 +17,8 @@
 // do play.
 export interface VideoCasa {
   mp4: string;
-  webm: string;
+  /** Só onde ele sai menor que o MP4 (os clipes de 28 s não têm). */
+  webm?: string;
   poster: string;
   /** O que o vídeo mostra, pro leitor de tela (lido pelo checar-texto). */
   alt: string;
@@ -101,6 +102,34 @@ export const VIDEOS_CASA = {
       arquivo: "ar-codigos-da-semana-linha-do-ticket-amostra-4-sem-pergunta.mp4 (entrega de 2026-12-23, canal ar)",
       sha256: "7c803536f8a6445504caa540d9237b1625b0231bae523f6cce221ffde23e5f60",
     },
+  },
+  // 2026-12-26: os clipes de trabalho da agência (dono). Só MP4: toca em todo navegador e aqui sai menor que o WebM.
+  "clipe-sites": {
+    mp4: "/video/casa/clipe-sites.mp4",
+    poster: "/video/casa/clipe-sites.webp",
+    alt: "Clipe de 28 segundos com sites de médicos e clínicas feitos pela Agência Rizzo, a resposta do Google que cita o site de um cliente e a curva de impressões na pesquisa",
+    largura: 720,
+    altura: 1280,
+    segundos: 28,
+    origem: { arquivo: "ar-clipe-sites-9x16-r3.mp4 (entrega de 2026-12-26, canal ar)", sha256: "9e05055e895c76e14a9ee8e8d74aca5cd59c9006477699f63bbd587c1c4cb714" },
+  },
+  "clipe-anuncios": {
+    mp4: "/video/casa/clipe-anuncios.mp4",
+    poster: "/video/casa/clipe-anuncios.webp",
+    alt: "Clipe de 28 segundos com anúncios feitos pela Agência Rizzo no Google, no Instagram e no Facebook, e os relatórios das campanhas",
+    largura: 720,
+    altura: 1280,
+    segundos: 28,
+    origem: { arquivo: "ar-clipe-anuncios-9x16-r2.mp4 (entrega de 2026-12-26, canal ar)", sha256: "c3483eb8babb94bd364eae27b5cab55342a4988eb4225052a427a0670e3e481c" },
+  },
+  "clipe-tv-recepcao": {
+    mp4: "/video/casa/clipe-tv-recepcao.mp4",
+    poster: "/video/casa/clipe-tv-recepcao.webp",
+    alt: "Clipe de 28 segundos com a TV da recepção: trânsito, previsão do tempo, chamada de senha, encaixe disponível e conteúdo da clínica",
+    largura: 720,
+    altura: 1280,
+    segundos: 28,
+    origem: { arquivo: "ar-clipe-tv-recepcao-9x16-r2.mp4 (entrega de 2026-12-26, canal ar)", sha256: "8899676c18fd85b7e11ba52d1470b3e7de7b2f91af2003237386e52377995756" },
   },
 } satisfies Record<string, VideoCasa>;
 
