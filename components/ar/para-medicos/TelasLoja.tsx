@@ -29,7 +29,8 @@ export function TelasLoja({ telas, id, titulo }: { telas: TelaLoja[]; id: string
   );
 }
 
-/** Toque: põe o vídeo por cima da imagem e toca. Segundo toque: pausa e volta o botão. */
+/** Toque: põe o vídeo por cima da imagem e toca. Segundo toque, ou toque em outra tela: o vídeo sai e a
+ *  imagem volta inteira (um gráfico parado no meio mostraria número errado). */
 export const TELAS_LOJA_JS = `
 (function(){
   document.addEventListener('click', function(e){
@@ -42,7 +43,7 @@ export const TELAS_LOJA_JS = `
       v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       v.src = b.getAttribute('data-video');
       v.addEventListener('playing', function(){ palco.setAttribute('data-tocando', ''); });
-      v.addEventListener('pause', function(){ palco.removeAttribute('data-tocando'); });
+      v.addEventListener('pause', function(){ palco.removeAttribute('data-tocando'); if (v.parentNode) v.parentNode.removeChild(v); });
       palco.insertBefore(v, b);
     }
     if (v.paused) {
