@@ -4173,3 +4173,84 @@ body:has(.portao-v3) .consent {
     width: min(100%, 300px);
   }
 }
+
+/* ═══════════════════════════════════ OS CLIPES DE TRABALHO (2026-12-26) ══ */
+.dg .clp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 860px);
+  gap: 32px clamp(32px, 4vw, 72px);
+  align-items: center;
+  background: var(--chumbo);
+  color: #fff;
+  padding: clamp(64px, 6vw, 88px) var(--lado);
+}
+.dg .clp-cabeca,
+.dg .clp-cabeca > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dg .clp-cabeca .rot {
+  color: var(--amarelo);
+}
+.dg .clp .leve {
+  display: block;
+}
+.dg .clp-lede {
+  margin: 0;
+  max-width: 320px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--bege);
+  text-wrap: pretty;
+}
+.dg .clp-faixa {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.dg .clp-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #232b33;
+}
+.dg .clp-faixa a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 6px;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--amarelo);
+}
+.dg .clp-faixa a:hover,
+.dg .clp-faixa a:focus-visible {
+  text-decoration: underline;
+}
+@media (max-width: 1024px) {
+  .dg .clp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dg .clp-faixa {
+    display: flex;
+    gap: 14px;
+    margin: 0 calc(var(--lado) * -1);
+    padding: 0 var(--lado) 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: var(--lado);
+  }
+  .dg .clp-faixa li {
+    flex: none;
+    width: min(62vw, 260px);
+    scroll-snap-align: start;
+  }
+}

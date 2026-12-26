@@ -8,10 +8,10 @@ import type { MoldeCarta } from "@/content/cartas-molde";
 
 export function VideoCarta({ video }: { video: NonNullable<MoldeCarta["video"]> }) {
   return (
-    <section className="carta-vid" aria-labelledby="h-vid" data-topo="escuro">
+    <section className="carta-vid" aria-labelledby={`h-vid-${video.id}`} data-topo="escuro">
       <div className="carta-vid-texto">
         <p className="rot">Em vídeo</p>
-        <h2 id="h-vid" data-reveal>
+        <h2 id={`h-vid-${video.id}`} data-reveal>
           {video.titulo}
         </h2>
         <p className="cid-prosa">{video.texto}</p>

@@ -95,6 +95,8 @@ export interface MoldeCarta {
    * Pedido do cliente de 2026-10-11 (rizzo-os → docs/AR_DUAS_MARCHAS_3D_MAPA.md §14.8).
    */
   video?: { id: IdVideoCasa; titulo: string; texto: string };
+  /** O clipe de trabalhos do serviço (28 s), antes do `video` (dono, 2026-12-26). Mesma seção, mesmo desenho. */
+  clipe?: { id: IdVideoCasa; titulo: string; texto: string };
 }
 
 export const CARTAS_MOLDE: MoldeCarta[] = [
@@ -126,6 +128,11 @@ export const CARTAS_MOLDE: MoldeCarta[] = [
       },
     ],
     filtro: { tipo: "grupo", grupo: "Site" },
+    clipe: {
+      id: "clipe-sites",
+      titulo: "Sites no ar, e o Google citando cliente",
+      texto: "Sites novos de médicos e clínicas, a resposta do Google que cita o site de um cliente e a curva de impressões na pesquisa, mês a mês. Tudo em 28 segundos.",
+    },
     video: {
       id: "sete-sites",
       titulo: "Sete sites no ar, e o que cada um faz por trás da tela",
@@ -161,6 +168,11 @@ export const CARTAS_MOLDE: MoldeCarta[] = [
       },
     ],
     filtro: { tipo: "casa" },
+    clipe: {
+      id: "clipe-anuncios",
+      titulo: "Anúncios que rodaram, em 28 segundos",
+      texto: "Busca, display e vídeo de campanhas de clientes, com os relatórios que mostram cliques e conversas no WhatsApp.",
+    },
   },
   {
     slug: "meta-ads",
@@ -190,6 +202,11 @@ export const CARTAS_MOLDE: MoldeCarta[] = [
       },
     ],
     filtro: { tipo: "casa" },
+    clipe: {
+      id: "clipe-anuncios",
+      titulo: "Anúncios que rodaram, em 28 segundos",
+      texto: "Vídeos e carrosséis de campanhas de clientes no Instagram e no Facebook, com os relatórios que mostram cliques e conversas no WhatsApp.",
+    },
   },
   {
     slug: "redes-sociais",
@@ -283,6 +300,11 @@ export const CARTAS_MOLDE: MoldeCarta[] = [
       },
     ],
     filtro: { tipo: "servico", servico: "TV interna" },
+    clipe: {
+      id: "clipe-tv-recepcao",
+      titulo: "A TV da recepção, ligada",
+      texto: "Trânsito, previsão do tempo, chamada de senha, encaixe disponível e o conteúdo da própria clínica na mesma tela. Veja em 28 segundos.",
+    },
   },
   {
     slug: "clinicas-e-consultorios",
