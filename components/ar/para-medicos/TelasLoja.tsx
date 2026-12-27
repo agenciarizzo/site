@@ -15,7 +15,7 @@ export function TelasLoja({ telas, id, titulo }: { telas: TelaLoja[]; id: string
             <div className="lj-tela-palco">
               <img src={t.imagem} alt={t.alt} width={t.largura} height={t.altura} loading="lazy" decoding="async" />
               {t.video && (
-                <button type="button" className="lj-tela-play" data-video={t.video} data-clipe={t.clipe ? t.alt : undefined} aria-label={t.clipe ? `Ver o clipe com som: ${t.frase}` : `Ver em movimento: ${t.frase}`}>
+                <button type="button" className="lj-tela-play" data-video={t.video} data-clipe={t.clipe ? t.alt : undefined} aria-label={t.clipe ? `Ver o vídeo: ${t.frase}` : `Ver em movimento: ${t.frase}`}>
                   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                     <path d="M7 4l13 8-13 8z" fill="currentColor" />
                   </svg>
@@ -57,13 +57,18 @@ export const TELAS_LOJA_JS = `
       }
       v.src = b.getAttribute('data-video');
       palco.insertBefore(v, b);
-      if (clipe) v.focus();
+      if (clipe) v.focus({ preventScroll: true });
     }
     if (v.paused) {
       var outros = document.querySelectorAll('.lj-tela-palco video');
       for (var i = 0; i < outros.length; i++) if (outros[i] !== v) { outros[i].pause(); tira(outros[i]); }
       var p = v.play(); if (p && p.catch) p.catch(function(){});
     } else v.pause();
+  });
+  document.addEventListener('fullscreenchange', function(){
+    if (document.fullscreenElement) return;
+    var v = document.querySelectorAll('.lj-tela-palco[data-clipe-aberto] video');
+    for (var i = 0; i < v.length; i++) if (v[i].ended) v[i].dispatchEvent(new Event('ended'));
   });
 })();
 `;

@@ -1469,3 +1469,19 @@ article.portao-corpo { padding-top: 0.4rem; }
   .consent-acoes { width: 100%; }
   .consent-aceita, .consent-recusa { flex: 1; justify-content: center; }
 }
+
+/* Vídeo em tela cheia: inteiro, sem o recorte, a borda nem o canto da moldura da página. O estilo
+   do navegador para tela cheia perde para o `object-fit: cover` do site (dono, 2026-12-27). */
+video:fullscreen {
+  object-fit: contain !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #000 !important;
+}
+video:-webkit-full-screen {
+  object-fit: contain !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+}
