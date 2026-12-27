@@ -42,12 +42,14 @@ export const TELAS_LOJA_JS = `
     function tira(x){
       var p = x.parentNode; if (!p) return;
       p.removeAttribute('data-tocando'); p.removeAttribute('data-clipe-aberto'); p.removeChild(x);
+      x.removeAttribute('src'); x.load(); // para de baixar: sem isso, o próximo vídeo espera este terminar
     }
     if (!v) {
       v = document.createElement('video');
       v.playsInline = true; v.setAttribute('playsinline', '');
+      v.poster = palco.querySelector('img').currentSrc;
       if (clipe) {
-        v.controls = true; v.poster = palco.querySelector('img').currentSrc; v.setAttribute('aria-label', clipe);
+        v.controls = true; v.setAttribute('aria-label', clipe);
         v.addEventListener('ended', function(){ if (!document.fullscreenElement) tira(v); });
         palco.setAttribute('data-clipe-aberto', '');
       } else {
