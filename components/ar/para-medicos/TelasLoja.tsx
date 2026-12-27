@@ -15,7 +15,7 @@ export function TelasLoja({ telas, id, titulo }: { telas: TelaLoja[]; id: string
             <div className="lj-tela-palco">
               <img src={t.imagem} alt={t.alt} width={t.largura} height={t.altura} loading="lazy" decoding="async" />
               {t.video && (
-                <button type="button" className="lj-tela-play" data-video={t.video} aria-label={`Ver em movimento: ${t.frase}`}>
+                <button type="button" className="lj-tela-play" data-video={t.video} data-clipe={t.clipe ? t.alt : undefined} aria-label={t.clipe ? `Ver o clipe com som: ${t.frase}` : `Ver em movimento: ${t.frase}`}>
                   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                     <path d="M7 4l13 8-13 8z" fill="currentColor" />
                   </svg>
@@ -30,25 +30,38 @@ export function TelasLoja({ telas, id, titulo }: { telas: TelaLoja[]; id: string
 }
 
 /** Toque: põe o vídeo por cima da imagem e toca. Segundo toque, ou toque em outra tela: o vídeo sai e a
- *  imagem volta inteira (um gráfico parado no meio mostraria número errado). */
+ *  imagem volta inteira (um gráfico parado no meio mostraria número errado).
+ *  O clipe (data-clipe) toca com som e com os controles do navegador; a capa volta quando ele acaba ou
+ *  quando outra tela começa. */
 export const TELAS_LOJA_JS = `
 (function(){
   document.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.lj-tela-play') : null;
     if (!b) return;
-    var palco = b.parentNode, v = palco.querySelector('video');
+    var palco = b.parentNode, v = palco.querySelector('video'), clipe = b.getAttribute('data-clipe');
+    function tira(x){
+      var p = x.parentNode; if (!p) return;
+      p.removeAttribute('data-tocando'); p.removeAttribute('data-clipe-aberto'); p.removeChild(x);
+    }
     if (!v) {
       v = document.createElement('video');
-      v.muted = true; v.loop = true; v.playsInline = true;
-      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.playsInline = true; v.setAttribute('playsinline', '');
+      if (clipe) {
+        v.controls = true; v.poster = palco.querySelector('img').currentSrc; v.setAttribute('aria-label', clipe);
+        v.addEventListener('ended', function(){ if (!document.fullscreenElement) tira(v); });
+        palco.setAttribute('data-clipe-aberto', '');
+      } else {
+        v.muted = true; v.loop = true; v.setAttribute('muted', '');
+        v.addEventListener('playing', function(){ palco.setAttribute('data-tocando', ''); });
+        v.addEventListener('pause', function(){ tira(v); });
+      }
       v.src = b.getAttribute('data-video');
-      v.addEventListener('playing', function(){ palco.setAttribute('data-tocando', ''); });
-      v.addEventListener('pause', function(){ palco.removeAttribute('data-tocando'); if (v.parentNode) v.parentNode.removeChild(v); });
       palco.insertBefore(v, b);
+      if (clipe) v.focus();
     }
     if (v.paused) {
       var outros = document.querySelectorAll('.lj-tela-palco video');
-      for (var i = 0; i < outros.length; i++) if (outros[i] !== v) outros[i].pause();
+      for (var i = 0; i < outros.length; i++) if (outros[i] !== v) { outros[i].pause(); tira(outros[i]); }
       var p = v.play(); if (p && p.catch) p.catch(function(){});
     } else v.pause();
   });

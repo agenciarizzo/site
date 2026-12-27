@@ -12,15 +12,20 @@ export type TelaLoja = {
   altura: number;
   alt: string;
   video?: string;
+  /** Clipe de 28 s da categoria: toca com som e controles, uma vez, a partir do toque. */
+  clipe?: boolean;
 };
 const T = "/para-medicos/telas/";
 /** Celular, com a imagem já na proporção exata da moldura. */
 const cheio = { aparelho: "celular", largura: 540, altura: 886 } as const;
+/** O clipe de trabalhos abre a fileira (dono, 2026-12-26). O MP4 é o mesmo da home (content/videos-casa.ts). */
+const clipe = { ...cheio, clipe: true, linha: "Clipe de 28 segundos, com som" } as const;
 const tv = { aparelho: "tv", largura: 600, altura: 800 } as const;
 
 export const TELAS_LOJA: Record<string, { telas: TelaLoja[]; nota: string }> = {
   videos: {
     telas: [
+      { ...clipe, id: "clipe-tv", frase: "A TV da recepção, ligada", imagem: `${T}tela-clipe-tv-recepcao.webp`, video: "/video/casa/clipe-tv-recepcao.mp4", alt: "Apresentadora da Agência Rizzo com uma placa de embarque: TV da recepção" },
       { ...cheio, id: "mascote", frase: "Reels sem você gravar toda semana", linha: "Mascote em 3D · Vacinação, Pará", imagem: `${T}tela-mascote.webp`, video: `${T}tela-mascote.mp4`, alt: "Celular com um reel do mascote em 3D de um centro médico: um pássaro de jaleco branco que pousa no balcão da sala de vacinas, abre as asas e acena" },
       { ...tv, id: "transito", frase: "O trânsito da volta para casa, ao vivo", linha: "Clínica médica · Brasília/DF", imagem: `${T}tela-transito.webp`, video: `${T}tela-transito.mp4`, alt: "TV em pé na recepção com o tempo de carro da clínica até cinco regiões de Brasília" },
       { ...tv, id: "senha", frase: "A recepção chama a senha pela TV", linha: "Tela de exemplo", imagem: `${T}tela-senha.webp`, video: `${T}tela-senha.mp4`, alt: "TV em pé na recepção chamando a senha A042 para o Consultório 3" },
@@ -31,6 +36,7 @@ export const TELAS_LOJA: Record<string, { telas: TelaLoja[]; nota: string }> = {
   },
   sites: {
     telas: [
+      { ...clipe, id: "clipe-sites", frase: "Sites novos, de várias especialidades", imagem: `${T}tela-clipe-sites.webp`, video: "/video/casa/clipe-sites.mp4", alt: "Apresentadora da Agência Rizzo com uma placa de embarque: Sites no ar" },
       { ...cheio, id: "google", frase: "O Google cita o site na resposta", linha: "Urologia · Brasília/DF", imagem: `${T}tela-google.webp`, alt: "Celular com uma pesquisa no Google em que o site de um urologista aparece como fonte da resposta" },
       { ...cheio, id: "impressoes", frase: "Mais vezes no Google, mês a mês", linha: "Urologia · Porto Alegre/RS", imagem: `${T}tela-impressoes.webp`, video: `${T}tela-impressoes.mp4`, alt: "Relatório com as vezes que um site de urologia apareceu no Google por mês: 135 em março e 8.188 em dezembro de 2026, até o dia 24" },
       { ...tv, id: "dupla", frase: "O mesmo cuidado no computador e no celular", linha: "Dermatologia · Goiânia/GO", imagem: `${T}tela-dupla.webp`, alt: "Site de dermatologia aberto no computador e no celular" },
@@ -54,6 +60,7 @@ export const TELAS_LOJA: Record<string, { telas: TelaLoja[]; nota: string }> = {
   },
   campanha: {
     telas: [
+      { ...clipe, id: "clipe-anuncios", frase: "Anúncios que já rodaram", imagem: `${T}tela-clipe-anuncios.webp`, video: "/video/casa/clipe-anuncios.mp4", alt: "Apresentadora da Agência Rizzo com uma placa de embarque: Anúncios no ar" },
       { ...cheio, id: "busca", frase: "O anúncio aparece para quem já procura", linha: "Vacinação · Pará", imagem: `${T}tela-busca.webp`, alt: "Celular com um anúncio de vacinação no topo da pesquisa do Google" },
       { ...cheio, id: "cliques", frase: "Os cliques do anúncio, mês a mês", linha: "Cardiologia · Pará", imagem: `${T}tela-cliques.webp`, video: `${T}tela-cliques.mp4`, alt: "Relatório com os cliques de anúncio por mês em 2026: 1.108 em agosto, 1.232 em setembro, 1.416 em outubro e 2.373 em novembro" },
       { ...cheio, id: "pressao", frase: "Vídeo feito para virar anúncio", linha: "Cardiologia · Pará", imagem: `${T}tela-pressao.webp`, alt: "Celular com um vídeo de anúncio sobre pressão alta" },
