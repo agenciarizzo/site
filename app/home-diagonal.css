@@ -4176,15 +4176,18 @@ body:has(.portao-v3) .consent {
 
 /* ═══════════════════════════════════ OS CLIPES DE TRABALHO (2026-12-26) ══ */
 .dg .clp {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 860px);
-  gap: 32px clamp(32px, 4vw, 72px);
-  align-items: center;
   background: var(--chumbo);
   color: #fff;
   padding: clamp(64px, 6vw, 88px) var(--lado);
 }
-.dg .clp-cabeca,
+.dg .clp-cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: 36px;
+}
 .dg .clp-cabeca > div {
   display: flex;
   flex-direction: column;
@@ -4209,7 +4212,7 @@ body:has(.portao-v3) .consent {
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 20px;
 }
 .dg .clp-player {
@@ -4236,9 +4239,6 @@ body:has(.portao-v3) .consent {
   text-decoration: underline;
 }
 @media (max-width: 1024px) {
-  .dg .clp {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .dg .clp-faixa {
     display: flex;
     gap: 14px;

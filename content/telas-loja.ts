@@ -27,6 +27,7 @@ const tv = { aparelho: "tv", largura: 600, altura: 800 } as const;
 export const TELAS_LOJA: Record<string, { telas: TelaLoja[]; nota: string }> = {
   videos: {
     telas: [
+      { ...clipe, id: "clipe-reels", frase: "Reels, do médico ao mascote em 3D", imagem: `${T}tela-clipe-reels.webp`, video: "/video/casa/clipe-reels.mp4", alt: "Apresentadora da Agência Rizzo com uma placa de embarque: Reels novos" },
       { ...clipe, id: "clipe-tv", frase: "A TV da recepção, ligada", imagem: `${T}tela-clipe-tv-recepcao.webp`, video: "/video/casa/clipe-tv-recepcao.mp4", alt: "Apresentadora da Agência Rizzo com uma placa de embarque: TV da recepção" },
       { ...cheio, id: "mascote", frase: "Reels sem você gravar toda semana", linha: "Mascote em 3D · Vacinação, Pará", imagem: `${T}tela-mascote.webp`, video: `${T}tela-mascote.mp4`, alt: "Celular com um reel do mascote em 3D de um centro médico: um pássaro de jaleco branco que pousa no balcão da sala de vacinas, abre as asas e acena" },
       { ...reel("laringe"), frase: "Exame explicado em animação", linha: "Otorrinolaringologia · Brasília/DF", alt: "Reel animado sobre a nasofibroscopia, com o desenho do nariz e da faringe" },
@@ -57,6 +58,7 @@ export const TELAS_LOJA: Record<string, { telas: TelaLoja[]; nota: string }> = {
   },
   redes: {
     telas: [
+      { ...clipe, id: "clipe-artes", frase: "Artes, do post ao outdoor", imagem: `${T}tela-clipe-artes.webp`, video: "/video/casa/clipe-artes.mp4", alt: "Apresentadora da Agência Rizzo com uma placa de embarque: Artes novas" },
       { ...cheio, id: "vasectomia", frase: "Post que responde a dúvida do paciente", linha: "Urologia · Brasília/DF", imagem: `${T}tela-vasectomia.webp`, alt: "Post que pergunta se o clipe da vasectomia apita no aeroporto" },
       { ...cheio, id: "injecao", frase: "Carrossel que explica o procedimento", linha: "Oftalmologia · Brasília/DF", imagem: `${T}tela-injecao.webp`, alt: "Capa de carrossel sobre injeções intravítreas, com o desenho do olho por dentro" },
       { ...cheio, id: "fruta", frase: "O dia a dia do paciente vira assunto", linha: "Clínica médica · Brasília/DF", imagem: `${T}tela-fruta.webp`, alt: "Post sobre diabetes e fruta, com frutas variadas em fundo verde" },

@@ -131,6 +131,24 @@ export const VIDEOS_CASA = {
     segundos: 28,
     origem: { arquivo: "ar-clipe-tv-recepcao-9x16-r2.mp4 (entrega de 2026-12-26, canal ar)", sha256: "8899676c18fd85b7e11ba52d1470b3e7de7b2f91af2003237386e52377995756" },
   },
+  "clipe-reels": {
+    mp4: "/video/casa/clipe-reels.mp4",
+    poster: "/video/casa/clipe-reels.webp",
+    alt: "Clipe de 28 segundos com Reels feitos pela Agência Rizzo: médicos em vídeo, mascote em 3D, joguinho de vacina, massinha em 3D e animações de saúde",
+    largura: 720,
+    altura: 1280,
+    segundos: 28,
+    origem: { arquivo: "ar-clipe-reels-9x16-r4.mp4 (entrega de 2026-12-27, canal ar)", sha256: "94a9fa2286f89a96ab3ccd83c4ea5c5e687a5414083d6ea7ea80d3e52ec34ca9" },
+  },
+  "clipe-artes": {
+    mp4: "/video/casa/clipe-artes.mp4",
+    poster: "/video/casa/clipe-artes.webp",
+    alt: "Clipe de 28 segundos com artes feitas pela Agência Rizzo: outdoor, porta do aeroporto, sacola, pasta, posts, stories e destaques do Instagram",
+    largura: 720,
+    altura: 1280,
+    segundos: 28,
+    origem: { arquivo: "ar-clipe-artes-9x16-r3.mp4 (entrega de 2026-12-27, canal ar)", sha256: "1736c06a9e529440f98d14ec0f62b77adae3d459a04a52ffab7385a0856aa332" },
+  },
 } satisfies Record<string, VideoCasa>;
 
 export type IdVideoCasa = keyof typeof VIDEOS_CASA;
