@@ -46,8 +46,9 @@ export const TELAS_LOJA_JS = `
     if (!v) {
       v = document.createElement('video');
       v.playsInline = true; v.setAttribute('playsinline', '');
+      v.poster = palco.querySelector('img').currentSrc;
       if (clipe) {
-        v.controls = true; v.poster = palco.querySelector('img').currentSrc; v.setAttribute('aria-label', clipe);
+        v.controls = true; v.setAttribute('aria-label', clipe);
         v.addEventListener('ended', function(){ if (!document.fullscreenElement) tira(v); });
         palco.setAttribute('data-clipe-aberto', '');
       } else {
