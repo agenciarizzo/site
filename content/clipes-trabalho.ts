@@ -15,7 +15,9 @@ export const CLIPES_TRABALHO: {
   lede: "Escolha um clipe e veja o que a agência entrega.",
   itens: [
     { id: "clipe-sites", nome: "Site e SEO", href: "/cartas/site-seo" },
+    { id: "clipe-reels", nome: "Vídeo", href: "/cartas/video" },
     { id: "clipe-anuncios", nome: "Anúncios", href: "/cartas/google-ads" },
+    { id: "clipe-artes", nome: "Redes sociais", href: "/cartas/redes-sociais" },
     { id: "clipe-tv-recepcao", nome: "TV da recepção", href: "/cartas/tv-corporativa" },
   ],
 };

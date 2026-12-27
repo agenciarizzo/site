@@ -236,6 +236,11 @@ export const CARTAS_MOLDE: MoldeCarta[] = [
       },
     ],
     filtro: { tipo: "grupo", grupo: "Redes" },
+    clipe: {
+      id: "clipe-artes",
+      titulo: "Artes, do post ao outdoor",
+      texto: "Posts, stories, destaques do Instagram, sacola, pasta, outdoor e até a porta do aeroporto: trabalhos do nosso time de design, em 28 segundos.",
+    },
     video: {
       id: "duas-marchas",
       titulo: "Duas Marchas: você escolhe a marcha de cada semana",
@@ -271,6 +276,11 @@ export const CARTAS_MOLDE: MoldeCarta[] = [
       },
     ],
     filtro: { tipo: "casa" },
+    clipe: {
+      id: "clipe-reels",
+      titulo: "Reels, do médico ao mascote em 3D",
+      texto: "Médicos em vídeo, um mascote que apresenta a vacinação, um joguinho, massinha em 3D e animações que explicam saúde em poucos segundos. Veja em 28 segundos.",
+    },
   },
   {
     slug: "tv-corporativa",
