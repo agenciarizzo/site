@@ -42,6 +42,7 @@ export const TELAS_LOJA_JS = `
     function tira(x){
       var p = x.parentNode; if (!p) return;
       p.removeAttribute('data-tocando'); p.removeAttribute('data-clipe-aberto'); p.removeChild(x);
+      x.removeAttribute('src'); x.load(); // para de baixar: sem isso, o próximo vídeo espera este terminar
     }
     if (!v) {
       v = document.createElement('video');
