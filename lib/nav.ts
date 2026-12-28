@@ -5,8 +5,8 @@
 // entra ADICIONANDO uma linha em `MENU_TOPO` (ou nenhuma, se ela vive só no
 // rodapé-mapa) — ninguém mexe no componente pra publicar página.
 //
-// A porta principal é o WhatsApp comercial, o do Raphael, (62) 99544-2347
-// (desde 2026-12-07; antes, o 6600 do Mateus, que virou concierge), e ela passa
+// A porta principal é o WhatsApp comercial, o do Mateus, (62) 99258-6600
+// (de volta desde 2026-12-28; de 2026-12-07 até ali foi o do Raphael), e ela passa
 // OBRIGATORIAMENTE pelo portão. Porta única de 2026-11-19 a 2026-12-03 (§52);
 // em 2026-12-03 o dono trouxe de volta o "Montar proposta" (o qualificador do
 // app, `PROPOSTA_URL`) como porta SECUNDÁRIA, ao lado do WhatsApp. Em
